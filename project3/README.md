@@ -49,7 +49,9 @@ Python implementa o pipeline e a avaliação. NLTK gera candidatos sintáticos n
 
 ## Resultados
 
-A demonstração manual usa o caso `PMC4073451_01` e contém seis menções e quatro relações clínicas. O protocolo inicial reserva 11 excertos de artigos distintos para teste e sete casos para desenvolvimento. A referência de teste está disponível para revisão independente. A importação do ZIP oficial recuperou seis exemplos, um por tipo mapeado. A execução com um modelo instalado e as métricas comparativas permanecem pendentes. A demonstração manual verifica o caminho entre a exportação e a aplicação.
+A execução do `evaluate` com Qwen2.5 7B comparou as três variantes nos mesmos 11 excertos. O F1 de entidades foi de 39,1% no modo direto, 41,8% no híbrido e 61,4% no híbrido com MACCROBAT. O F1 de relações foi de 0%, 0% e 30,0%, respectivamente. As três relações corretas vieram do excerto `PMC4630775_01`. [Relatório da avaliação](data/processed/evaluate/report.json) · [Configuração da execução](data/processed/evaluate/run.json)
+
+O [passo a passo do pipeline](passo-a-passo-maccrobat.md) acompanha esse excerto desde a seleção dos candidatos até a avaliação. A demonstração manual usa o caso `PMC4073451_01` e contém seis menções e quatro relações clínicas.
 
 ### Aplicação
 
