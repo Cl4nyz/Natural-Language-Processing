@@ -1,0 +1,18 @@
+{
+  "case_id": "PMC4073451_01",
+  "text": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+  "entities": [
+    ["extraoral view", "Exam", "confirmed"],
+    ["slight swelling", "Finding", "confirmed"],
+    ["right mandible", "Anatomy", "confirmed"],
+    ["intraoral examination", "Exam", "confirmed"],
+    ["alterations", "Finding", "negated"],
+    ["oral mucosa", "Anatomy", "confirmed"]
+  ],
+  "relations": [
+    [1, 2, "REVEALS", "confirmed"],
+    [2, 3, "LOCATED_AT", "confirmed"],
+    [4, 5, "REVEALS", "negated"],
+    [5, 6, "LOCATED_AT", "negated"]
+  ]
+}

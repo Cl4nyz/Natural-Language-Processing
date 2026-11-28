@@ -1,0 +1,7 @@
+{
+  "development": [
+    "PMC9387390_01", "PMC4073451_01", "PMC6083636_01", "PMC2700431_01",
+    "PMC11723754_01", "PMC10710131_01", "PMC10488652_01"
+  ],
+  "test": "IDs em reference.json (um excerto por artigo)"
+}

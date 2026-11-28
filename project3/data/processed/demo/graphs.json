@@ -1,0 +1,218 @@
+[
+  {
+    "case_id": "PMC4073451_01",
+    "article_id": "PMC4073451",
+    "text": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+    "original_start": 263,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Paciente"
+      },
+      {
+        "id": "n1",
+        "type": "Exam",
+        "label": "extraoral view",
+        "span": [
+          4,
+          18
+        ],
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Finding",
+        "label": "slight swelling",
+        "span": [
+          26,
+          41
+        ],
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "id": "n3",
+        "type": "Anatomy",
+        "label": "right mandible",
+        "span": [
+          55,
+          69
+        ],
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "id": "n4",
+        "type": "Exam",
+        "label": "intraoral examination",
+        "span": [
+          78,
+          99
+        ],
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "id": "n5",
+        "type": "Finding",
+        "label": "alterations",
+        "span": [
+          110,
+          121
+        ],
+        "status": "negated",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "id": "n6",
+        "type": "Anatomy",
+        "label": "oral mucosa",
+        "span": [
+          125,
+          136
+        ],
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "UNDERWENT_EXAM",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n2",
+        "type": "HAS_FINDING",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n3",
+        "type": "RELATED_ANATOMY",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n4",
+        "type": "UNDERWENT_EXAM",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n5",
+        "type": "HAS_FINDING",
+        "status": "negated",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n6",
+        "type": "RELATED_ANATOMY",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "n1",
+        "target": "n2",
+        "type": "REVEALS",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "n2",
+        "target": "n3",
+        "type": "LOCATED_AT",
+        "status": "confirmed",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "n4",
+        "target": "n5",
+        "type": "REVEALS",
+        "status": "negated",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      },
+      {
+        "source": "n5",
+        "target": "n6",
+        "type": "LOCATED_AT",
+        "status": "negated",
+        "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.",
+        "evidence_span": [
+          0,
+          137
+        ]
+      }
+    ],
+    "issues": []
+  }
+]

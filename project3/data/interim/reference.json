@@ -1,0 +1,52 @@
+{
+  "PMC11259348_01": {
+    "text": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+    "entities": [["fever", "Symptom", "confirmed"], ["loose stools", "Symptom", "confirmed"], ["dark color urine", "Symptom", "confirmed"], ["PCH", "Diagnosis", "confirmed"], ["positive", "ExamResult", "confirmed"], ["Donath-Landsteiner test", "Exam", "confirmed"]],
+    "relations": [[6, 5, "HAS_RESULT", "confirmed"]]
+  },
+  "PMC4630775_01": {
+    "text": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+    "entities": [["desquamation", "Finding", "confirmed"], ["palm", "Anatomy", "confirmed"], ["leathery appearance", "Finding", "confirmed"], ["skin", "Anatomy", "confirmed"], ["right dorsal hand", "Anatomy", "confirmed"], ["circumferential forearm", "Anatomy", "confirmed"], ["frank ischemia", "Finding", "confirmed"], ["thumb", "Anatomy", "confirmed"]],
+    "relations": [[1, 2, "LOCATED_AT", "confirmed"], [3, 4, "LOCATED_AT", "confirmed"], [3, 5, "LOCATED_AT", "confirmed"], [3, 6, "LOCATED_AT", "confirmed"], [7, 8, "LOCATED_AT", "confirmed"]]
+  },
+  "PMC9532611_01": {
+    "text": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+    "entities": [["hypokalemic", "Finding", "confirmed"], ["1.8 mmol/l", "ExamResult", "confirmed"], ["weakness", "Symptom", "confirmed"], ["hypertension", "Finding", "confirmed"], ["138/94 mmHg", "ExamResult", "confirmed"]]
+  },
+  "PMC5875137_01": {
+    "text": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+    "entities": [["breast cancer", "Diagnosis", "confirmed"], ["chest computed tomography (CT) scan", "Exam", "confirmed"], ["ascending aortic aneurysm", "Diagnosis", "confirmed"], ["6.5 cm", "ExamResult", "confirmed"], ["surgical correction", "Treatment", "uncertain"]],
+    "relations": [[2, 4, "HAS_RESULT", "confirmed"]]
+  },
+  "PMC11783470_01": {
+    "text": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+    "entities": [["dysphagia", "Symptom", "negated"], ["odynophagia", "Symptom", "negated"], ["heartburn", "Symptom", "negated"], ["nausea", "Symptom", "negated"], ["vomiting", "Symptom", "negated"], ["abdominal pain", "Symptom", "negated"], ["altered bowel habits", "Symptom", "negated"], ["melena", "Symptom", "negated"], ["hematochezia", "Symptom", "negated"], ["unintentional weight loss", "Symptom", "negated"]]
+  },
+  "PMC7102447_01": {
+    "text": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+    "entities": [["hypertension", "Diagnosis", "confirmed"], ["asthma", "Diagnosis", "confirmed"], ["minimally invasive bioprosthetic mitral valve replacement", "Treatment", "confirmed"], ["severe respiratory distress", "Finding", "confirmed"], ["emergent intubation", "Treatment", "confirmed"]],
+    "relations": [[5, 4, "TARGETS", "confirmed"]]
+  },
+  "PMC3917415_01": {
+    "text": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+    "entities": [["prednisolone", "Treatment", "confirmed"], ["cyclophosphamide", "Treatment", "confirmed"]]
+  },
+  "PMC2817501_01": {
+    "text": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+    "entities": [["physical examination", "Exam", "confirmed"], ["left hemiparesis", "Finding", "confirmed"], ["120/80 mmHg", "ExamResult", "confirmed"], ["92 beats/min", "ExamResult", "confirmed"], ["regular", "ExamResult", "confirmed"]],
+    "relations": [[1, 2, "REVEALS", "confirmed"], [1, 3, "HAS_RESULT", "confirmed"], [1, 4, "HAS_RESULT", "confirmed"], [1, 5, "HAS_RESULT", "confirmed"]]
+  },
+  "PMC3437073_01": {
+    "text": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+    "entities": [["gradually increasing mass", "Finding", "confirmed"], ["left lateral lower chest", "Anatomy", "confirmed"], ["upper abdomen", "Anatomy", "confirmed"]],
+    "relations": [[1, 2, "LOCATED_AT", "confirmed"], [1, 3, "LOCATED_AT", "confirmed"]]
+  },
+  "PMC11722600_01": {
+    "text": "She had no fever or genitourinary symptoms.",
+    "entities": [["fever", "Symptom", "negated"], ["genitourinary symptoms", "Symptom", "negated"]]
+  },
+  "PMC5833205_01": {
+    "text": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+    "entities": [["progressive generalized swelling", "Symptom", "confirmed"]]
+  }
+}
