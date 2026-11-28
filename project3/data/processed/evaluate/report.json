@@ -1,0 +1,5936 @@
+{
+  "direct": {
+    "failed_windows": 0,
+    "rejected_items": 22,
+    "nodes": 40,
+    "edges": 42,
+    "entities": {
+      "tp": 18,
+      "fp": 22,
+      "fn": 34,
+      "precision": 0.45,
+      "recall": 0.34615384615384615,
+      "f1": 0.391304347826087,
+      "assertion_accuracy_on_matches": 1.0,
+      "evidence_overlap_on_matches": 1.0,
+      "errors": [
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            22,
+            27,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "fever",
+              "span": [
+                22,
+                27
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            29,
+            41,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Symptom",
+              "label": "loose stools",
+              "span": [
+                29,
+                41
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            47,
+            63,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Symptom",
+              "label": "dark color urine",
+              "span": [
+                47,
+                63
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            83,
+            86,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Diagnosis",
+              "label": "PCH",
+              "span": [
+                83,
+                86
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            100,
+            108,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "positive",
+              "span": [
+                100,
+                108
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            109,
+            132,
+            "Exam"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Exam",
+              "label": "Donath-Landsteiner test",
+              "span": [
+                109,
+                132
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            27,
+            51,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "desquamation of the palm",
+              "span": [
+                27,
+                51
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            58,
+            89,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "leathery appearance of the skin",
+              "span": [
+                58,
+                89
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            148,
+            175,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Finding",
+              "label": "frank ischemia to the thumb",
+              "span": [
+                148,
+                175
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            27,
+            39,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "desquamation",
+              "span": [
+                27,
+                39
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            47,
+            51,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Anatomy",
+              "label": "palm",
+              "span": [
+                47,
+                51
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            58,
+            77,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Finding",
+              "label": "leathery appearance",
+              "span": [
+                58,
+                77
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            85,
+            89,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Anatomy",
+              "label": "skin",
+              "span": [
+                85,
+                89
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            148,
+            162,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n7",
+              "type": "Finding",
+              "label": "frank ischemia",
+              "span": [
+                148,
+                162
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            170,
+            175,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n8",
+              "type": "Anatomy",
+              "label": "thumb",
+              "span": [
+                170,
+                175
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            57,
+            93,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "12-year-old female-phenotype patient",
+              "span": [
+                57,
+                93
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            113,
+            146,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "hypokalemic (1.8 mmol/l) weakness",
+              "span": [
+                113,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            171,
+            197,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Finding",
+              "label": "hypertension (138/94 mmHg)",
+              "span": [
+                171,
+                197
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            113,
+            124,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "hypokalemic",
+              "span": [
+                113,
+                124
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            126,
+            136,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "1.8 mmol/l",
+              "span": [
+                126,
+                136
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            138,
+            146,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Symptom",
+              "label": "weakness",
+              "span": [
+                138,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            171,
+            183,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Finding",
+              "label": "hypertension",
+              "span": [
+                171,
+                183
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            185,
+            196,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "138/94 mmHg",
+              "span": [
+                185,
+                196
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            3,
+            20,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "83-year-old woman",
+              "span": [
+                3,
+                20
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            156,
+            181,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Finding",
+              "label": "ascending aortic aneurysm",
+              "span": [
+                156,
+                181
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            183,
+            206,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "maximum diameter 6.5 cm",
+              "span": [
+                183,
+                206
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            156,
+            181,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Diagnosis",
+              "label": "ascending aortic aneurysm",
+              "span": [
+                156,
+                181
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            200,
+            206,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "6.5 cm",
+              "span": [
+                200,
+                206
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            224,
+            243,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Treatment",
+              "label": "surgical correction",
+              "span": [
+                224,
+                243
+              ],
+              "status": "uncertain",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            2,
+            18,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "65-year-old male",
+              "span": [
+                2,
+                18
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            122,
+            134,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Anatomy",
+              "label": "mitral valve",
+              "span": [
+                122,
+                134
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            154,
+            187,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Diagnosis",
+              "label": "33 mm mosaic mitral porcine valve",
+              "span": [
+                154,
+                187
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            218,
+            245,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Symptom",
+              "label": "severe respiratory distress",
+              "span": [
+                218,
+                245
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            265,
+            275,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n7",
+              "type": "Treatment",
+              "label": "intubation",
+              "span": [
+                265,
+                275
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            89,
+            146,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Treatment",
+              "label": "minimally invasive bioprosthetic mitral valve replacement",
+              "span": [
+                89,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            218,
+            245,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Finding",
+              "label": "severe respiratory distress",
+              "span": [
+                218,
+                245
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            256,
+            275,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Treatment",
+              "label": "emergent intubation",
+              "span": [
+                256,
+                275
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            13,
+            38,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Treatment",
+              "label": "treated as an out-patient",
+              "span": [
+                13,
+                38
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            46,
+            78,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "daily prednisolone dose of 7.5mg",
+              "span": [
+                46,
+                78
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            83,
+            111,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "cyclophosphamide of 50mg/day",
+              "span": [
+                83,
+                111
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_negative",
+          "key": [
+            52,
+            64,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Treatment",
+              "label": "prednisolone",
+              "span": [
+                52,
+                64
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_negative",
+          "key": [
+            83,
+            99,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Treatment",
+              "label": "cyclophosphamide",
+              "span": [
+                83,
+                99
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            56,
+            82,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "blood pressure 120/80 mmHg",
+              "span": [
+                56,
+                82
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            84,
+            107,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "heart rate 92 beats/min",
+              "span": [
+                84,
+                107
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            4,
+            24,
+            "Exam"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Exam",
+              "label": "physical examination",
+              "span": [
+                4,
+                24
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            71,
+            82,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "120/80 mmHg",
+              "span": [
+                71,
+                82
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            95,
+            107,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "92 beats/min",
+              "span": [
+                95,
+                107
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            112,
+            119,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "regular",
+              "span": [
+                112,
+                119
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            69,
+            111,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "left lateral lower chest and upper abdomen",
+              "span": [
+                69,
+                111
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            36,
+            61,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "gradually increasing mass",
+              "span": [
+                36,
+                61
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            69,
+            93,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Anatomy",
+              "label": "left lateral lower chest",
+              "span": [
+                69,
+                93
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            98,
+            111,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Anatomy",
+              "label": "upper abdomen",
+              "span": [
+                98,
+                111
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11722600_01",
+          "error": "false_positive",
+          "key": [
+            8,
+            16,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "no fever",
+              "span": [
+                8,
+                16
+              ],
+              "status": "negated",
+              "evidence": "She had no fever or genitourinary symptoms.",
+              "evidence_span": [
+                0,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11722600_01",
+          "error": "false_negative",
+          "key": [
+            11,
+            16,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "fever",
+              "span": [
+                11,
+                16
+              ],
+              "status": "negated",
+              "evidence": "She had no fever or genitourinary symptoms.",
+              "evidence_span": [
+                0,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_positive",
+          "key": [
+            66,
+            98,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "progressive generalized swelling",
+              "span": [
+                66,
+                98
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_negative",
+          "key": [
+            66,
+            98,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "progressive generalized swelling",
+              "span": [
+                66,
+                98
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relations": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "assertion_accuracy_on_matches": null,
+      "evidence_overlap_on_matches": null,
+      "errors": [
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            [
+              109,
+              132,
+              "Exam"
+            ],
+            [
+              100,
+              108,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n6",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            [
+              58,
+              89,
+              "Finding"
+            ],
+            [
+              97,
+              114,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            [
+              58,
+              89,
+              "Finding"
+            ],
+            [
+              119,
+              142,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            [
+              148,
+              175,
+              "Finding"
+            ],
+            [
+              119,
+              142,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n5",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              27,
+              39,
+              "Finding"
+            ],
+            [
+              47,
+              51,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              85,
+              89,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              97,
+              114,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n5",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              119,
+              142,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n6",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              148,
+              162,
+              "Finding"
+            ],
+            [
+              170,
+              175,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n7",
+              "target": "n8",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            [
+              113,
+              146,
+              "Finding"
+            ],
+            [
+              57,
+              93,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n1",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              156,
+              181,
+              "Finding"
+            ],
+            "REVEALS"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n4",
+              "type": "REVEALS",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              183,
+              206,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            [
+              156,
+              181,
+              "Finding"
+            ],
+            [
+              3,
+              20,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n4",
+              "target": "n1",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              200,
+              206,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n4",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            [
+              256,
+              275,
+              "Treatment"
+            ],
+            [
+              218,
+              245,
+              "Finding"
+            ],
+            "TARGETS"
+          ],
+          "claims": [
+            {
+              "source": "n5",
+              "target": "n4",
+              "type": "TARGETS",
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              34,
+              50,
+              "Finding"
+            ],
+            "REVEALS"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "REVEALS",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              71,
+              82,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              95,
+              107,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n4",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              112,
+              119,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            [
+              36,
+              61,
+              "Finding"
+            ],
+            [
+              69,
+              93,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            [
+              36,
+              61,
+              "Finding"
+            ],
+            [
+              98,
+              111,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "hybrid": {
+    "failed_windows": 0,
+    "rejected_items": 18,
+    "nodes": 58,
+    "edges": 56,
+    "entities": {
+      "tp": 23,
+      "fp": 35,
+      "fn": 29,
+      "precision": 0.39655172413793105,
+      "recall": 0.4423076923076923,
+      "f1": 0.41818181818181815,
+      "assertion_accuracy_on_matches": 1.0,
+      "evidence_overlap_on_matches": 1.0,
+      "errors": [
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_positive",
+          "key": [
+            47,
+            63,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Finding",
+              "label": "dark color urine",
+              "span": [
+                47,
+                63
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_positive",
+          "key": [
+            100,
+            132,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "positive Donath-Landsteiner test",
+              "span": [
+                100,
+                132
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            47,
+            63,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Symptom",
+              "label": "dark color urine",
+              "span": [
+                47,
+                63
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            100,
+            108,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "positive",
+              "span": [
+                100,
+                108
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            109,
+            132,
+            "Exam"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Exam",
+              "label": "Donath-Landsteiner test",
+              "span": [
+                109,
+                132
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            27,
+            51,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "desquamation of the palm",
+              "span": [
+                27,
+                51
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            56,
+            89,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "a leathery appearance of the skin",
+              "span": [
+                56,
+                89
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            93,
+            114,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Anatomy",
+              "label": "the right dorsal hand",
+              "span": [
+                93,
+                114
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            148,
+            175,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Finding",
+              "label": "frank ischemia to the thumb",
+              "span": [
+                148,
+                175
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            166,
+            175,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Anatomy",
+              "label": "the thumb",
+              "span": [
+                166,
+                175
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            27,
+            39,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "desquamation",
+              "span": [
+                27,
+                39
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            47,
+            51,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Anatomy",
+              "label": "palm",
+              "span": [
+                47,
+                51
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            58,
+            77,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Finding",
+              "label": "leathery appearance",
+              "span": [
+                58,
+                77
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            85,
+            89,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Anatomy",
+              "label": "skin",
+              "span": [
+                85,
+                89
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            97,
+            114,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Anatomy",
+              "label": "right dorsal hand",
+              "span": [
+                97,
+                114
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            148,
+            162,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n7",
+              "type": "Finding",
+              "label": "frank ischemia",
+              "span": [
+                148,
+                162
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            170,
+            175,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n8",
+              "type": "Anatomy",
+              "label": "thumb",
+              "span": [
+                170,
+                175
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            3,
+            19,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "the first family",
+              "span": [
+                3,
+                19
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            21,
+            38,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Anatomy",
+              "label": "the index patient",
+              "span": [
+                21,
+                38
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            40,
+            49,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Anatomy",
+              "label": "patient 1",
+              "span": [
+                40,
+                49
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            55,
+            93,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Anatomy",
+              "label": "a 12-year-old female-phenotype patient",
+              "span": [
+                55,
+                93
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            113,
+            124,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "hypokalemic",
+              "span": [
+                113,
+                124
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            138,
+            146,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Finding",
+              "label": "weakness",
+              "span": [
+                138,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            113,
+            124,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "hypokalemic",
+              "span": [
+                113,
+                124
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            126,
+            136,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "1.8 mmol/l",
+              "span": [
+                126,
+                136
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            138,
+            146,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Symptom",
+              "label": "weakness",
+              "span": [
+                138,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            3,
+            20,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "83-year-old woman",
+              "span": [
+                3,
+                20
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            156,
+            181,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Finding",
+              "label": "ascending aortic aneurysm",
+              "span": [
+                156,
+                181
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            183,
+            206,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "maximum diameter 6.5 cm",
+              "span": [
+                183,
+                206
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            209,
+            243,
+            "Outcome"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Outcome",
+              "label": "susceptible of surgical correction",
+              "span": [
+                209,
+                243
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            156,
+            181,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Diagnosis",
+              "label": "ascending aortic aneurysm",
+              "span": [
+                156,
+                181
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            200,
+            206,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "6.5 cm",
+              "span": [
+                200,
+                206
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            224,
+            243,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Treatment",
+              "label": "surgical correction",
+              "span": [
+                224,
+                243
+              ],
+              "status": "uncertain",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11783470_01",
+          "error": "false_negative",
+          "key": [
+            54,
+            62,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Symptom",
+              "label": "vomiting",
+              "span": [
+                54,
+                62
+              ],
+              "status": "negated",
+              "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+              "evidence_span": [
+                0,
+                154
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            2,
+            18,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "65-year-old male",
+              "span": [
+                2,
+                18
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            122,
+            146,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Treatment",
+              "label": "mitral valve replacement",
+              "span": [
+                122,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            154,
+            187,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Anatomy",
+              "label": "33 mm mosaic mitral porcine valve",
+              "span": [
+                154,
+                187
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            218,
+            245,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Symptom",
+              "label": "severe respiratory distress",
+              "span": [
+                218,
+                245
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            265,
+            275,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n7",
+              "type": "Treatment",
+              "label": "intubation",
+              "span": [
+                265,
+                275
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            89,
+            146,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Treatment",
+              "label": "minimally invasive bioprosthetic mitral valve replacement",
+              "span": [
+                89,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            218,
+            245,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Finding",
+              "label": "severe respiratory distress",
+              "span": [
+                218,
+                245
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            256,
+            275,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Treatment",
+              "label": "emergent intubation",
+              "span": [
+                256,
+                275
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            13,
+            38,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Treatment",
+              "label": "treated as an out-patient",
+              "span": [
+                13,
+                38
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            44,
+            78,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "a daily prednisolone dose of 7.5mg",
+              "span": [
+                44,
+                78
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            83,
+            111,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "cyclophosphamide of 50mg/day",
+              "span": [
+                83,
+                111
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_negative",
+          "key": [
+            52,
+            64,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Treatment",
+              "label": "prednisolone",
+              "span": [
+                52,
+                64
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_negative",
+          "key": [
+            83,
+            99,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Treatment",
+              "label": "cyclophosphamide",
+              "span": [
+                83,
+                99
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            56,
+            82,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "blood pressure 120/80 mmHg",
+              "span": [
+                56,
+                82
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            84,
+            107,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "heart rate 92 beats/min",
+              "span": [
+                84,
+                107
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            4,
+            24,
+            "Exam"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Exam",
+              "label": "physical examination",
+              "span": [
+                4,
+                24
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            71,
+            82,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "120/80 mmHg",
+              "span": [
+                71,
+                82
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            95,
+            107,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "92 beats/min",
+              "span": [
+                95,
+                107
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            0,
+            18,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "A 55-year-old male",
+              "span": [
+                0,
+                18
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            57,
+            61,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "mass",
+              "span": [
+                57,
+                61
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            65,
+            93,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Anatomy",
+              "label": "the left lateral lower chest",
+              "span": [
+                65,
+                93
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            117,
+            125,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Symptom",
+              "label": "a period",
+              "span": [
+                117,
+                125
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            129,
+            137,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "ExamResult",
+              "label": "one year",
+              "span": [
+                129,
+                137
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            36,
+            61,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "gradually increasing mass",
+              "span": [
+                36,
+                61
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            69,
+            93,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Anatomy",
+              "label": "left lateral lower chest",
+              "span": [
+                69,
+                93
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11722600_01",
+          "error": "false_positive",
+          "key": [
+            8,
+            16,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "no fever",
+              "span": [
+                8,
+                16
+              ],
+              "status": "negated",
+              "evidence": "She had no fever or genitourinary symptoms.",
+              "evidence_span": [
+                0,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11722600_01",
+          "error": "false_negative",
+          "key": [
+            11,
+            16,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "fever",
+              "span": [
+                11,
+                16
+              ],
+              "status": "negated",
+              "evidence": "She had no fever or genitourinary symptoms.",
+              "evidence_span": [
+                0,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_positive",
+          "key": [
+            21,
+            37,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Anatomy",
+              "label": "20-month-old boy",
+              "span": [
+                21,
+                37
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_positive",
+          "key": [
+            66,
+            98,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "progressive generalized swelling",
+              "span": [
+                66,
+                98
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_negative",
+          "key": [
+            66,
+            98,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "progressive generalized swelling",
+              "span": [
+                66,
+                98
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relations": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "assertion_accuracy_on_matches": null,
+      "evidence_overlap_on_matches": null,
+      "errors": [
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            [
+              109,
+              132,
+              "Exam"
+            ],
+            [
+              100,
+              108,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n6",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            [
+              56,
+              89,
+              "Finding"
+            ],
+            [
+              93,
+              114,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            [
+              56,
+              89,
+              "Finding"
+            ],
+            [
+              119,
+              142,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            [
+              148,
+              175,
+              "Finding"
+            ],
+            [
+              166,
+              175,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n5",
+              "target": "n6",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              27,
+              39,
+              "Finding"
+            ],
+            [
+              47,
+              51,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              85,
+              89,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              97,
+              114,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n5",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              119,
+              142,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n6",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              148,
+              162,
+              "Finding"
+            ],
+            [
+              170,
+              175,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n7",
+              "target": "n8",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              156,
+              181,
+              "Finding"
+            ],
+            "REVEALS"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n4",
+              "type": "REVEALS",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              183,
+              206,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              200,
+              206,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n4",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            [
+              256,
+              275,
+              "Treatment"
+            ],
+            [
+              218,
+              245,
+              "Finding"
+            ],
+            "TARGETS"
+          ],
+          "claims": [
+            {
+              "source": "n5",
+              "target": "n4",
+              "type": "TARGETS",
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              34,
+              50,
+              "Finding"
+            ],
+            "REVEALS"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "REVEALS",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              71,
+              82,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              95,
+              107,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n4",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              112,
+              119,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            [
+              57,
+              61,
+              "Finding"
+            ],
+            [
+              65,
+              93,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            [
+              57,
+              61,
+              "Finding"
+            ],
+            [
+              98,
+              111,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            [
+              36,
+              61,
+              "Finding"
+            ],
+            [
+              69,
+              93,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            [
+              36,
+              61,
+              "Finding"
+            ],
+            [
+              98,
+              111,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_positive",
+          "key": [
+            [
+              66,
+              98,
+              "Finding"
+            ],
+            [
+              21,
+              37,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n1",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "hybrid_maccrobat": {
+    "failed_windows": 0,
+    "rejected_items": 15,
+    "nodes": 49,
+    "edges": 44,
+    "entities": {
+      "tp": 31,
+      "fp": 18,
+      "fn": 21,
+      "precision": 0.6326530612244898,
+      "recall": 0.5961538461538461,
+      "f1": 0.6138613861386139,
+      "assertion_accuracy_on_matches": 0.967741935483871,
+      "evidence_overlap_on_matches": 1.0,
+      "errors": [
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_positive",
+          "key": [
+            100,
+            132,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "positive Donath-Landsteiner test",
+              "span": [
+                100,
+                132
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            100,
+            108,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "ExamResult",
+              "label": "positive",
+              "span": [
+                100,
+                108
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            109,
+            132,
+            "Exam"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "Exam",
+              "label": "Donath-Landsteiner test",
+              "span": [
+                109,
+                132
+              ],
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_positive",
+          "key": [
+            27,
+            39,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "desquamation",
+              "span": [
+                27,
+                39
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            27,
+            39,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "desquamation",
+              "span": [
+                27,
+                39
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            47,
+            51,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Anatomy",
+              "label": "palm",
+              "span": [
+                47,
+                51
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            85,
+            89,
+            "Anatomy"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Anatomy",
+              "label": "skin",
+              "span": [
+                85,
+                89
+              ],
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_positive",
+          "key": [
+            113,
+            124,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "hypokalemic",
+              "span": [
+                113,
+                124
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC9532611_01",
+          "error": "false_negative",
+          "key": [
+            113,
+            124,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "hypokalemic",
+              "span": [
+                113,
+                124
+              ],
+              "status": "confirmed",
+              "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+              "evidence_span": [
+                0,
+                198
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            156,
+            181,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "ascending aortic aneurysm",
+              "span": [
+                156,
+                181
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            183,
+            206,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "maximum diameter 6.5 cm",
+              "span": [
+                183,
+                206
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            62,
+            75,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Diagnosis",
+              "label": "breast cancer",
+              "span": [
+                62,
+                75
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            156,
+            181,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Diagnosis",
+              "label": "ascending aortic aneurysm",
+              "span": [
+                156,
+                181
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            200,
+            206,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "6.5 cm",
+              "span": [
+                200,
+                206
+              ],
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            224,
+            243,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Treatment",
+              "label": "surgical correction",
+              "span": [
+                224,
+                243
+              ],
+              "status": "uncertain",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            122,
+            146,
+            "Diagnosis"
+          ],
+          "claims": [
+            {
+              "id": "n5",
+              "type": "Diagnosis",
+              "label": "mitral valve replacement",
+              "span": [
+                122,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior",
+              "evidence_span": [
+                89,
+                202
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            154,
+            187,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n6",
+              "type": "ExamResult",
+              "label": "33 mm mosaic mitral porcine valve",
+              "span": [
+                154,
+                187
+              ],
+              "status": "confirmed",
+              "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior",
+              "evidence_span": [
+                89,
+                202
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_positive",
+          "key": [
+            218,
+            245,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "severe respiratory distress",
+              "span": [
+                218,
+                245
+              ],
+              "status": "confirmed",
+              "evidence": "severe respiratory distress requiring emergent intubation",
+              "evidence_span": [
+                218,
+                275
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            89,
+            146,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "Treatment",
+              "label": "minimally invasive bioprosthetic mitral valve replacement",
+              "span": [
+                89,
+                146
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            218,
+            245,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "Finding",
+              "label": "severe respiratory distress",
+              "span": [
+                218,
+                245
+              ],
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            46,
+            69,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "ExamResult",
+              "label": "daily prednisolone dose",
+              "span": [
+                46,
+                69
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_positive",
+          "key": [
+            103,
+            111,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "50mg/day",
+              "span": [
+                103,
+                111
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_negative",
+          "key": [
+            52,
+            64,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Treatment",
+              "label": "prednisolone",
+              "span": [
+                52,
+                64
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3917415_01",
+          "error": "false_negative",
+          "key": [
+            83,
+            99,
+            "Treatment"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Treatment",
+              "label": "cyclophosphamide",
+              "span": [
+                83,
+                99
+              ],
+              "status": "confirmed",
+              "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+              "evidence_span": [
+                0,
+                129
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            34,
+            50,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "left hemiparesis",
+              "span": [
+                34,
+                50
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            56,
+            82,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "ExamResult",
+              "label": "blood pressure 120/80 mmHg",
+              "span": [
+                56,
+                82
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_positive",
+          "key": [
+            84,
+            107,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "heart rate 92 beats/min",
+              "span": [
+                84,
+                107
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            4,
+            24,
+            "Exam"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Exam",
+              "label": "physical examination",
+              "span": [
+                4,
+                24
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            34,
+            50,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "left hemiparesis",
+              "span": [
+                34,
+                50
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            71,
+            82,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n3",
+              "type": "ExamResult",
+              "label": "120/80 mmHg",
+              "span": [
+                71,
+                82
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            95,
+            107,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "92 beats/min",
+              "span": [
+                95,
+                107
+              ],
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            34,
+            61,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "a gradually increasing mass",
+              "span": [
+                34,
+                61
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            129,
+            137,
+            "ExamResult"
+          ],
+          "claims": [
+            {
+              "id": "n4",
+              "type": "ExamResult",
+              "label": "one year",
+              "span": [
+                129,
+                137
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            36,
+            61,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Finding",
+              "label": "gradually increasing mass",
+              "span": [
+                36,
+                61
+              ],
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11722600_01",
+          "error": "false_positive",
+          "key": [
+            8,
+            16,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "no fever",
+              "span": [
+                8,
+                16
+              ],
+              "status": "confirmed",
+              "evidence": "She had no fever or genitourinary symptoms.",
+              "evidence_span": [
+                0,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC11722600_01",
+          "error": "false_negative",
+          "key": [
+            11,
+            16,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "fever",
+              "span": [
+                11,
+                16
+              ],
+              "status": "negated",
+              "evidence": "She had no fever or genitourinary symptoms.",
+              "evidence_span": [
+                0,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_positive",
+          "key": [
+            66,
+            77,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "progressive",
+              "span": [
+                66,
+                77
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_positive",
+          "key": [
+            78,
+            98,
+            "Finding"
+          ],
+          "claims": [
+            {
+              "id": "n2",
+              "type": "Finding",
+              "label": "generalized swelling",
+              "span": [
+                78,
+                98
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5833205_01",
+          "error": "false_negative",
+          "key": [
+            66,
+            98,
+            "Symptom"
+          ],
+          "claims": [
+            {
+              "id": "n1",
+              "type": "Symptom",
+              "label": "progressive generalized swelling",
+              "span": [
+                66,
+                98
+              ],
+              "status": "confirmed",
+              "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+              "evidence_span": [
+                0,
+                99
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relations": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 11,
+      "precision": 0.5,
+      "recall": 0.21428571428571427,
+      "f1": 0.3,
+      "assertion_accuracy_on_matches": 1.0,
+      "evidence_overlap_on_matches": 1.0,
+      "errors": [
+        {
+          "case_id": "PMC11259348_01",
+          "error": "false_negative",
+          "key": [
+            [
+              109,
+              132,
+              "Exam"
+            ],
+            [
+              100,
+              108,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n6",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+              "evidence_span": [
+                0,
+                133
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              27,
+              39,
+              "Finding"
+            ],
+            [
+              47,
+              51,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC4630775_01",
+          "error": "false_negative",
+          "key": [
+            [
+              58,
+              77,
+              "Finding"
+            ],
+            [
+              85,
+              89,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n4",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+              "evidence_span": [
+                0,
+                176
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_positive",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              156,
+              181,
+              "Finding"
+            ],
+            "REVEALS"
+          ],
+          "claims": [
+            {
+              "source": "n3",
+              "target": "n1",
+              "type": "REVEALS",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC5875137_01",
+          "error": "false_negative",
+          "key": [
+            [
+              94,
+              129,
+              "Exam"
+            ],
+            [
+              200,
+              206,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n2",
+              "target": "n4",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+              "evidence_span": [
+                0,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC7102447_01",
+          "error": "false_negative",
+          "key": [
+            [
+              256,
+              275,
+              "Treatment"
+            ],
+            [
+              218,
+              245,
+              "Finding"
+            ],
+            "TARGETS"
+          ],
+          "claims": [
+            {
+              "source": "n5",
+              "target": "n4",
+              "type": "TARGETS",
+              "status": "confirmed",
+              "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+              "evidence_span": [
+                0,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              34,
+              50,
+              "Finding"
+            ],
+            "REVEALS"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "REVEALS",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              71,
+              82,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              95,
+              107,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n4",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC2817501_01",
+          "error": "false_negative",
+          "key": [
+            [
+              4,
+              24,
+              "Exam"
+            ],
+            [
+              112,
+              119,
+              "ExamResult"
+            ],
+            "HAS_RESULT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n5",
+              "type": "HAS_RESULT",
+              "status": "confirmed",
+              "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+              "evidence_span": [
+                0,
+                120
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            [
+              34,
+              61,
+              "Finding"
+            ],
+            [
+              69,
+              93,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_positive",
+          "key": [
+            [
+              34,
+              61,
+              "Finding"
+            ],
+            [
+              98,
+              111,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            [
+              36,
+              61,
+              "Finding"
+            ],
+            [
+              69,
+              93,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n2",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "PMC3437073_01",
+          "error": "false_negative",
+          "key": [
+            [
+              36,
+              61,
+              "Finding"
+            ],
+            [
+              98,
+              111,
+              "Anatomy"
+            ],
+            "LOCATED_AT"
+          ],
+          "claims": [
+            {
+              "source": "n1",
+              "target": "n3",
+              "type": "LOCATED_AT",
+              "status": "confirmed",
+              "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+              "evidence_span": [
+                0,
+                138
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

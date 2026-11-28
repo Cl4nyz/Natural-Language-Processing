@@ -1,163 +1,3224 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/Producer (pypdf)
+/Title (Projeto 3 \174 Da sele\347\343o de candidatos aos resultados)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 12
+/Kids [ 4 0 R 11 0 R 17 0 R 20 0 R 23 0 R 26 0 R 29 0 R 32 0 R 35 0 R 38 0 R 41 0 R 44 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 4 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Cl4nyz/Natural-Language-Processing)
->> /Border [ 0 0 0 ] /Rect [ 56 42 403.032 62 ] /Subtype /Link /Type /Annot
+/Annots [ 5 0 R ]
+/Contents 6 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 5 0 obj
 <<
-/Annots [ 4 0 R ] /Contents 15 0 R /MediaBox [ 0 0 960 540 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Cl4nyz/Natural-Language-Processing)
->> /Border [ 0 0 0 ] /Rect [ 56 42 403.032 62 ] /Subtype /Link /Type /Annot
+/Length 1959
 >>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 55 485 Tm
+(PROJETO 3 \267 PROCESSAMENTO DE LINGUAGEM NATURAL) Tj
+T*
+ET
+BT
+/F2 36 Tf
+43.2 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 55 434 Tm
+(Extra\347\343o h\355brida de grafos cl\355nicos) Tj
+T*
+ET
+BT
+/F1 20 Tf
+24 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 391 Tm
+(Do relato do MultiCaRe \340 rela\347\343o com evid\352ncia textual) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 660 36 Tm
+(00\05501 min) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 863 36 Tm
+(01 \057 12) Tj
+T*
+ET
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 320 Tm
+(Pergunta) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 320 Tm
+(As sugest\365es de trechos e os exemplos anotados ajudam o modelo) Tj
+T*
+(a extrair entidades e rela\347\365es cl\355nicas\077) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 289 m
+904 289 l
+S
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 250 Tm
+(Experimento) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 250 Tm
+(Tr\352s variantes do Qwen2\0565 7B avaliadas sobre os mesmos 11 excertos\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 233 m
+904 233 l
+S
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 180 Tm
+(Aplica\347\343o) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 180 Tm
+(Um explorador para consultar o grafo e voltar ao trecho original\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 163 m
+904 163 l
+S
+
+endstream
 endobj
 7 0 obj
 <<
-/Annots [ 6 0 R ] /Contents 16 0 R /MediaBox [ 0 0 960 540 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/F1 8 0 R
+/F2 9 0 R
+/F3 10 0 R
 >>
 endobj
 8 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Cl4nyz/Natural-Language-Processing)
->> /Border [ 0 0 0 ] /Rect [ 56 42 403.032 62 ] /Subtype /Link /Type /Annot
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 9 0 obj
 <<
-/Annots [ 8 0 R ] /Contents 17 0 R /MediaBox [ 0 0 960 540 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 10 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Cl4nyz/Natural-Language-Processing)
->> /Border [ 0 0 0 ] /Rect [ 56 42 403.032 62 ] /Subtype /Link /Type /Annot
+/BaseFont /Helvetica-Oblique
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 11 0 obj
 <<
-/Annots [ 10 0 R ] /Contents 18 0 R /MediaBox [ 0 0 960 540 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/Annots [ 12 0 R ]
+/Contents 13 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 14 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 12 0 obj
 <<
-/PageMode /UseNone /Pages 14 0 R /Type /Catalog
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 13 0 obj
 <<
-/Author (anonymous) /CreationDate (D:20261128174246-03'00') /Creator (anonymous) /Keywords () /ModDate (D:20261128174246-03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (Extra\347\343o h\355brida de grafos cl\355nicos) /Trapped /False
+/Length 2277
 >>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+0.090196 0.415686 0.380392 rg
+BT
+/F2 13 Tf
+15.6 TL
+ET
+BT
+1 0 0 1 55 485 Tm
+(INTRODU\307\303O) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 55 434 Tm
+(O que o Projeto 3 produz) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 391 Tm
+(Um grafo cl\355nico que permite voltar \340 evid\352ncia no texto\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 660 36 Tm
+(01\05502 min) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 863 36 Tm
+(02 \057 12) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 318 Tm
+(Dados de entrada) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 318 Tm
+(O MultiCaRe fornece os relatos\056 O MACCROBAT fornece exemplos anotados) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 293 Tm
+(para orientar a variante com exemplos\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 276 m
+904 276 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 242 Tm
+(Grafo) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 242 Tm
+(As men\347\365es cl\355nicas viram n\363s\056 Rela\347\365es dirigidas mostram\054 por exemplo\054) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 217 Tm
+(onde um achado foi observado\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 200 m
+904 200 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 166 Tm
+(Compara\347\343o) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 166 Tm
+(O evaluate usa o mesmo Qwen2\0565 7B e os mesmos 11 excertos para) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 141 Tm
+(comparar texto direto\054 candidatos e candidatos com exemplos\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 124 m
+904 124 l
+S
+
+endstream
 endobj
 14 0 obj
 <<
-/Count 4 /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R ] /Type /Pages
+/F1 15 0 R
+/F2 16 0 R
 >>
 endobj
 15 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 616
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
-stream
-Gatm89lHd\&A@7.b]1*i*W/@q?</LL:Y?7I*-6,9+]Mi>`^ne]ofIPsV,A"AV$I*6(hVWOis18D%m!te#2gq_jU277+?KQ<6pS279su0:a@IUB<#i"QJTo5#T]""I*BqJ&8.gD3E-PKH84?Ls5Qm?lJp3eS>d6r5jPpL;,<oUAEZd1NS76b)o]brP6k$Tj&W)l#'-`Ca$+uKF35up4Z8i/npKXfhj:72s0'0.;$4V]?dd)O$+g:dAX`E$BL$T8SLT+V+SC,%]PD!6+'-doGo_In1RgBQalrgt&I*>=>lGcp7@]O?Wb>+D$JY+uF?IuMY2oM-*dX`rZ=32Wl(6'Gq00:-FVqSV6]M4L8jLof<D1T8%'WeEQ5WriF,m+83Cmn:^95Rt]"YL]l+._!mBRDh4_"W3HAo\Uc\aOfFd[/*<;\+fp#=#d\<2n`B3FSF/:)IOkba>b4e(q4*F[kf@PH&U*lVh*N+'RNdnYO:gN5XkE0h%Gp]Q.')4l'AP]k(H$Veo9E%GF+`.1c=2q$K(Vs00P9M\pmqf<$$f`s6"m&5MW%jg(u)Z$RdQ@%#T_rqX0r*;-hlUW4E'pS$\4qtX,H;))MO]eZ-i_;ZOs69c.~>endstream
 endobj
 16 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 616
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
-stream
-Gau1+heUt#&BE]"=5;h:)VOuK>'jN,@*l$0R6C43[:DduD$=&`h>[8A'rPah"9oa`Q7PdTpURJ&'QSS7qURgF`sT,u'I\U6!@inUl4uQ`/#%^@<=)&.q+W;WPY;AjTj8+A1Tl?E3<T`7eV`E;VlB_@W%:O\H'r`m%d&rC2pe=JaggCsBIPo0pGBjWm8HI_\=,2d"Y#dsE1JW'9*p41H4TI&^A$QZ%D)*!^a4]g%q?"]cDC("TmD=UC=th81-5;DP->UK$OePLh`L&8Z(2,0TlWR_l.5R$@rRKm"$]+o48^![JfURAg=VP#MKYj>$Qr/oN1C*i6s-#n\IWk]K7;b<#%-fU`&M,Bo<=1>`uoT`f29"/JmLgXSVEar",gWrp)1lL[/oN%Yk8d*CHWL[NrH?&9^YRR2&6+bS-RYQbUcfTC40(K)C`:p^4i*Wm235s:(-c^1O,#6:cfB&F3t3Z/k\ph?@j91_gMHEb_I#S5;];apnepGS4T>MdlsJncZ>9)@K1#24BZkZbJ-=&I3R*fEk6T*D!R>32TFSJ+j4%*\'lS$I@k@;1&V$7IFE0C\m+(WII"$(K<OZ%ij!mcdKc\H.L;e&T%PVE=T&D983<(~>endstream
 endobj
 17 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 657
+/Annots [ 18 0 R ]
+/Contents 19 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
-stream
-Gatm8bAQ&g&A7ljp=KQY/\Vpu2ofT-E>,-7:Ur1->%Sq?#"]2>^:l,N:)kB1:r!VbMQ>k*bUc<q)*N@nf0-od"nV1&\:A<'>VQE4*IOo"XAh52$XdP;h%Y`9/P<u*ZnjWmVDr7S5sSOZbue"Y]ZbpUY4I67=_+fPa)ip-$i!qT+f(F>GbHB1GWsXqo-[!/A2uDC3@bSu.*`@a[0@p+hSZ7fmld&SFOgTaJ8;O66\A4)`W.?l24pT=%Fru0@oOuRLb1Fs+(482>#3fFmKEXke/4@06p+oq9LGFV+2EP?>:Kmjdo\2"SB<aSjTaTO[RZZH4"5WuUP!/BBbo\qc,<7c'<bai=Q:%6GMqWn4YL".iY?n')skX4)_h(@Y^)C856or%>#-KQn&ZO8\(rIf_eQG]52P0LWf'IbHJaSp($6rIo(f#SO8'4dCE&nAOsE'Gi+k]DRjgV6$#+/Vm3e6:A#RE^$eQJ?E_QT*bI7%!?;s-BpJ(IO9\NcQq@WRdc:f@-Kr_<VlRWJcaba6j`c_mF0j'CJY'4fUN:$Adn+R1/6rEL\>sfCds&_O1O.,L.O&('s=274FPL;@<S^1N02S3Tkp#jLn\\Bfh+(S)"h=[=YmEW(`r=F@90j<2C5PdmsU<K%`YK68[$YKD=2oS>N~>endstream
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
 endobj
 18 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 599
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/Length 2056
 >>
 stream
-Gatn#:N)aW&B4,8.Gh=h'!M>@cs+(u:MH7"a%2I_]IXfU#ihrPVsaUYfMno:.]j7a1?1=^2tg@(dj)kNd/Y80XM5#HM0oQ%R7;X\chWH0g@-Wsb7_N\22t(;>+dBImC8PG@5LL;Ye+'nSoKl=?s8pCV,='oATA8>C0DaGpf&`<^dP2f+F,^()<+.V&h4h?l%Gl<7l2k/k)Fpm1uI6I-VK?)I8kM[YO\n=IHQL$L[V7KC2Nnjq%)Of#E=:8MEtGb-;S;&PhJgbY46Am]-I!g[aEYSHioGH#*4PC>Ko*!)tBI,G*M;d8IgPc7$R6f,2&'*ZuK=:mB_;;I(jjg!Mr='BiJqoE=8E97C^&V`6S='[?$+Q`K5]q`hTEaMaC#leb\-f9:7HU3bS4WE40aSZQPPKD(e3/(`ns)D,FFu44q,go<'I\"gf%>/:=Z<AJa%,$X5Z'Z0q!JZ"NT24N1-YIm9H6po+VPpnr&5LHhK1K*L>UY-YqRV&5ZB2?/;'Q\cb:PLHY':f!.lp3lrR5-3@IeaMN3UR#)%CYf!hZbEnsV#@j7ZY^Rsl#%P'?apZI[X?iQZY5dR9Sun_I2%Cc?d&4%,Q~>endstream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 55 485 Tm
+(CASO AVALIADO \267 PMC4630775\13701) Tj
+T*
+ET
+BT
+/F2 36 Tf
+43.2 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 55 434 Tm
+(Localizar achados na m\343o e no antebra\347o) Tj
+T*
+ET
+BT
+/F1 20 Tf
+24 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 391 Tm
+(A refer\352ncia do excerto tem oito men\347\365es e cinco rela\347\365es LOCATED\137AT\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 660 36 Tm
+(02\05503 min) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 863 36 Tm
+(03 \057 12) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+62 232 m
+898 232 l
+901.8696 232 905 235.1304 905 239 c
+905 336 l
+905 339.8696 901.8696 343 898 343 c
+62 343 l
+58.1304 343 55 339.8696 55 336 c
+55 239 l
+55 235.1304 58.1304 232 62 232 c
+h
+f*
+BT
+/F3 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 75 313 Tm
+(\223The patient presented with desquamation of the palm and a leathery appearance of the skin to) Tj
+T*
+ET
+BT
+/F3 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 75 289 Tm
+(the right dorsal hand and circumferential forearm with frank ischemia to the thumb\056\224) Tj
+T*
+ET
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 195 Tm
+(Tr\352s exemplos de liga\347\365es na refer\352ncia) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 56 162 Tm
+(Descama\347\343o na palma\054 aspecto cori\341ceo no dorso da m\343o direita e isquemia no polegar\056) Tj
+T*
+ET
+BT
+/F1 13 Tf
+15.6 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 93 Tm
+(Fonte do exemplo\072 MultiCaRe e anota\347\365es de refer\352ncia do Projeto 3\056) Tj
+T*
+ET
+
+endstream
+endobj
+20 0 obj
+<<
+/Annots [ 21 0 R ]
+/Contents 22 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 14 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/Length 4551
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+0.090196 0.415686 0.380392 rg
+BT
+/F2 13 Tf
+15.6 TL
+ET
+BT
+1 0 0 1 55 485 Tm
+(PASSO 1 \267 TOKENIZA\307\303O E POS\055TAGGING) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 55 434 Tm
+(Da frase aos tokens e \340s classes) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 391 Tm
+(Neste caso\054 uma senten\347a do MultiCaRe cabe em uma \372nica janela\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 660 36 Tm
+(03\05505 min) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 863 36 Tm
+(04 \057 12) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 324 Tm
+(O final da frase\054 separado em tokens) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+62 224 m
+156 224 l
+159.3168 224 162 226.6832 162 230 c
+162 287 l
+162 290.3168 159.3168 293 156 293 c
+62 293 l
+58.6832 293 56 290.3168 56 287 c
+56 230 l
+56 226.6832 58.6832 224 62 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 66 268 Tm
+(with) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 66 241 Tm
+(IN) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+181 224 m
+275 224 l
+278.3168 224 281 226.6832 281 230 c
+281 287 l
+281 290.3168 278.3168 293 275 293 c
+181 293 l
+177.6832 293 175 290.3168 175 287 c
+175 230 l
+175 226.6832 177.6832 224 181 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 185 268 Tm
+(frank) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 185 241 Tm
+(JJ) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+300 224 m
+394 224 l
+397.3168 224 400 226.6832 400 230 c
+400 287 l
+400 290.3168 397.3168 293 394 293 c
+300 293 l
+296.6832 293 294 290.3168 294 287 c
+294 230 l
+294 226.6832 296.6832 224 300 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 304 268 Tm
+(ischemia) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 304 241 Tm
+(NN) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+419 224 m
+513 224 l
+516.3168 224 519 226.6832 519 230 c
+519 287 l
+519 290.3168 516.3168 293 513 293 c
+419 293 l
+415.6832 293 413 290.3168 413 287 c
+413 230 l
+413 226.6832 415.6832 224 419 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 423 268 Tm
+(to) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 423 241 Tm
+(TO) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+538 224 m
+632 224 l
+635.3168 224 638 226.6832 638 230 c
+638 287 l
+638 290.3168 635.3168 293 632 293 c
+538 293 l
+534.6832 293 532 290.3168 532 287 c
+532 230 l
+532 226.6832 534.6832 224 538 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 542 268 Tm
+(the) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 542 241 Tm
+(DT) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+657 224 m
+751 224 l
+754.3168 224 757 226.6832 757 230 c
+757 287 l
+757 290.3168 754.3168 293 751 293 c
+657 293 l
+653.6832 293 651 290.3168 651 287 c
+651 230 l
+651 226.6832 653.6832 224 657 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 661 268 Tm
+(thumb) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 661 241 Tm
+(NN) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+776 224 m
+870 224 l
+873.3168 224 876 226.6832 876 230 c
+876 287 l
+876 290.3168 873.3168 293 870 293 c
+776 293 l
+772.6832 293 770 290.3168 770 287 c
+770 230 l
+770 226.6832 772.6832 224 776 224 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 780 268 Tm
+(\056) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 16 Tf
+19.2 TL
+ET
+BT
+1 0 0 1 780 241 Tm
+(\056) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 56 179 Tm
+(O script separa palavras e pontua\347\343o e guarda suas posi\347\365es\056 O NLTK atribui classes gramaticais\054) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 56 154 Tm
+(como adjetivo \050JJ\051\054 substantivo \050NN\051 e determinante \050DT\051\056) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 111 Tm
+(Em textos maiores\054 o script trabalha em janelas de at\351 quatro senten\347as\054 com uma de sobreposi\347\343o\056) Tj
+T*
+ET
+
+endstream
+endobj
+23 0 obj
+<<
+/Annots [ 24 0 R ]
+/Contents 25 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 14 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/Length 3180
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+0.090196 0.415686 0.380392 rg
+BT
+/F2 13 Tf
+15.6 TL
+ET
+BT
+1 0 0 1 55 485 Tm
+(PASSO 2 \267 REGRAS DE SELE\307\303O) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 55 434 Tm
+(Como surgem os trechos candidatos) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 391 Tm
+(O chunking agrupa tokens vizinhos de acordo com suas classes gramaticais\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 660 36 Tm
+(05\05507 min) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 863 36 Tm
+(05 \057 12) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 323 Tm
+(Padr\343o\072 determinante opcional seguido de um ou mais adjetivos\054 n\372meros ou substantivos\056) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 273 Tm
+(Candidatos gerados para PMC4630775\13701) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+62 155 m
+317 155 l
+320.3168 155 323 157.6832 323 161 c
+323 246 l
+323 249.3168 320.3168 252 317 252 c
+62 252 l
+58.6832 252 56 249.3168 56 246 c
+56 161 l
+56 157.6832 58.6832 155 62 155 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 68 228 Tm
+(The patient) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 68 201 Tm
+(desquamation) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 68 174 Tm
+(the palm) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+345 155 m
+600 155 l
+603.3168 155 606 157.6832 606 161 c
+606 246 l
+606 249.3168 603.3168 252 600 252 c
+345 252 l
+341.6832 252 339 249.3168 339 246 c
+339 161 l
+339 157.6832 341.6832 155 345 155 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 351 228 Tm
+(a leathery appearance) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 351 201 Tm
+(the skin) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 351 174 Tm
+(the right dorsal hand) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+628 155 m
+883 155 l
+886.3168 155 889 157.6832 889 161 c
+889 246 l
+889 249.3168 886.3168 252 883 252 c
+628 252 l
+624.6832 252 622 249.3168 622 246 c
+622 161 l
+622 157.6832 624.6832 155 628 155 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 634 228 Tm
+(circumferential forearm) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 634 201 Tm
+(frank ischemia) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 634 174 Tm
+(the thumb) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 18 Tf
+21.6 TL
+ET
+BT
+1 0 0 1 56 116 Tm
+(Express\365es regulares tamb\351m acrescentam medidas como 20 mm quando presentes\056 Os candidatos) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 18 Tf
+21.6 TL
+ET
+BT
+1 0 0 1 56 91 Tm
+(chegam ao modelo sem tipo cl\355nico\056) Tj
+T*
+ET
+
+endstream
+endobj
+26 0 obj
+<<
+/Annots [ 27 0 R ]
+/Contents 28 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 14 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/Length 2341
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+0.090196 0.415686 0.380392 rg
+BT
+/F2 13 Tf
+15.6 TL
+ET
+BT
+1 0 0 1 55 485 Tm
+(PASSO 3 \267 FONTE COMPLEMENTAR) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 55 434 Tm
+(O que entra do MACCROBAT) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 391 Tm
+(A variante com MACCROBAT recebe seis exemplos de entidades anotadas\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 660 36 Tm
+(07\05509 min) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 863 36 Tm
+(06 \057 12) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 318 Tm
+(Importa\347\343o) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 318 Tm
+(O script l\352 o texto e a anota\347\343o\054 verifica os limites da men\347\343o e mapeia o) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 293 Tm
+(r\363tulo para o esquema do Projeto 3\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 276 m
+904 276 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 242 Tm
+(Exemplos reais) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 242 Tm
+(\223tricuspid\224 foi anotado como Anatomy e \223physical examination\224 como Exam\056 O) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 217 Tm
+(prompt inclui a frase de origem de cada exemplo\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 200 m
+904 200 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 166 Tm
+(Separa\347\343o do teste) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 166 Tm
+(O script filtra artigos com o mesmo PMID ou sobreposi\347\343o textual\056 Os seis) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 141 Tm
+(exemplos selecionados acompanham cada chamada\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 124 m
+904 124 l
+S
+
+endstream
+endobj
+29 0 obj
+<<
+/Annots [ 30 0 R ]
+/Contents 31 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 14 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+30 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+31 0 obj
+<<
+/Length 2258
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+0.090196 0.415686 0.380392 rg
+BT
+/F2 13 Tf
+15.6 TL
+ET
+BT
+1 0 0 1 55 485 Tm
+(PASSO 4 \267 PROMPT E EXTRA\307\303O) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 55 434 Tm
+(O Qwen decide o que extrair) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 391 Tm
+(O modelo l\352 o excerto original\054 os candidatos e\054 nesta variante\054 os exemplos anotados\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 660 36 Tm
+(09\05511 min) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 863 36 Tm
+(07 \057 12) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 318 Tm
+(Texto) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 318 Tm
+(A frase do MultiCaRe fornece o contexto para interpretar cada candidato\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 301 m
+904 301 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 251 Tm
+(Decis\343o do modelo) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 251 Tm
+(O Qwen pode ignorar\054 ajustar ou acrescentar men\347\365es\056 Neste caso\054 recebe) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 226 Tm
+(\223the thumb\224 como candidato e extrai \223thumb\224 como Anatomy\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 209 m
+904 209 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 175 Tm
+(Sa\355da em JSON) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 175 Tm
+(O modelo devolve entidades\054 rela\347\365es dirigidas\054 estado e evid\352ncia literal\056 Os) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 235 150 Tm
+(exemplos orientam a resposta sem atualizar os pesos\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 133 m
+904 133 l
+S
+
+endstream
+endobj
+32 0 obj
+<<
+/Annots [ 33 0 R ]
+/Contents 34 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 14 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/Length 2629
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+0.090196 0.415686 0.380392 rg
+BT
+/F2 13 Tf
+15.6 TL
+ET
+BT
+1 0 0 1 55 485 Tm
+(PASSO 5 \267 VALIDA\307\303O E GRAFO) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 55 434 Tm
+(Da extra\347\343o \340 evid\352ncia no texto) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 20 Tf
+24 TL
+ET
+BT
+1 0 0 1 56 391 Tm
+(Uma rela\347\343o extra\355da para o caso PMC4630775\13701\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 660 36 Tm
+(11\05513 min) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 863 36 Tm
+(08 \057 12) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+62 265 m
+292 265 l
+295.3168 265 298 267.6832 298 271 c
+298 317 l
+298 320.3168 295.3168 323 292 323 c
+62 323 l
+58.6832 323 56 320.3168 56 317 c
+56 271 l
+56 267.6832 58.6832 265 62 265 c
+h
+f*
+0.894118 0.933333 0.917647 rg
+n
+663 265 m
+894 265 l
+897.3168 265 900 267.6832 900 271 c
+900 317 l
+900 320.3168 897.3168 323 894 323 c
+663 323 l
+659.6832 323 657 320.3168 657 317 c
+657 271 l
+657 267.6832 659.6832 265 663 265 c
+h
+f*
+0.082353 0.184314 0.196078 rg
+BT
+/F2 21 Tf
+25.2 TL
+ET
+BT
+1 0 0 1 71 299 Tm
+(frank ischemia) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 15 Tf
+18 TL
+ET
+BT
+1 0 0 1 71 278 Tm
+(Finding) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 21 Tf
+25.2 TL
+ET
+BT
+1 0 0 1 673 299 Tm
+(thumb) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+BT
+/F1 15 Tf
+18 TL
+ET
+BT
+1 0 0 1 673 278 Tm
+(Anatomy) Tj
+T*
+ET
+0.090196 0.415686 0.380392 RG
+2 w
+n
+308 291 m
+647 291 l
+S
+n
+639 295 m
+647 291 l
+S
+n
+639 287 m
+647 291 l
+S
+0.090196 0.415686 0.380392 rg
+BT
+/F2 15 Tf
+18 TL
+ET
+BT
+1 0 0 1 431 305 Tm
+(LOCATED\137AT) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F2 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 56 221 Tm
+(Evid\352ncia\072 \223frank ischemia to the thumb\224) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 56 171 Tm
+(O Python verifica se a evid\352ncia aparece na janela\054 cobre os dois extremos e se os tipos e a dire\347\343o) Tj
+T*
+ET
+0.082353 0.184314 0.196078 rg
+BT
+/F1 19 Tf
+22.8 TL
+ET
+BT
+1 0 0 1 56 146 Tm
+(s\343o compat\355veis\056) Tj
+T*
+ET
+0.278431 0.388235 0.392157 rg
+BT
+/F1 17 Tf
+20.4 TL
+ET
+BT
+1 0 0 1 56 110 Tm
+(A rela\347\343o validada \351 exportada com seu trecho de origem e pode ser consultada no explorador\056) Tj
+T*
+ET
+
+endstream
+endobj
+35 0 obj
+<<
+/Annots [ 36 0 R ]
+/Contents 37 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/Length 2307
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 55 485 Tm
+(PASSO 6 \267 AVALIA\307\303O) Tj
+T*
+ET
+BT
+/F2 36 Tf
+43.2 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 55 434 Tm
+(Como o evaluate conta os acertos) Tj
+T*
+ET
+BT
+/F1 20 Tf
+24 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 391 Tm
+(Cada variante \351 confrontada com a mesma refer\352ncia anotada manualmente\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 660 36 Tm
+(13\05514 min) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 863 36 Tm
+(09 \057 12) Tj
+T*
+ET
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 320 Tm
+(Entidade) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 320 Tm
+(O tipo e os limites do trecho precisam coincidir exatamente\056 Um artigo a mais) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 295 Tm
+(pode mudar a pontua\347\343o\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 278 m
+904 278 l
+S
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 245 Tm
+(Rela\347\343o) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 245 Tm
+(Os dois extremos\054 o tipo e a dire\347\343o precisam coincidir\056 As liga\347\365es com o) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 220 Tm
+(paciente ficam fora da m\351trica\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 203 m
+904 203 l
+S
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 170 Tm
+(M\351tricas) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 170 Tm
+(Precis\343o mede acertos entre as previs\365es\056 Revoca\347\343o mede acertos entre os) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 145 Tm
+(itens da refer\352ncia\056 F1 combina as duas\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 128 m
+904 128 l
+S
+
+endstream
+endobj
+38 0 obj
+<<
+/Annots [ 39 0 R ]
+/Contents 40 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/Length 3482
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 55 485 Tm
+(CASO AVALIADO \267 RESULTADOS) Tj
+T*
+ET
+BT
+/F2 36 Tf
+43.2 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 55 434 Tm
+(O que cada variante recuperou) Tj
+T*
+ET
+BT
+/F1 20 Tf
+24 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 391 Tm
+(As contagens abaixo usam correspond\352ncia exata com a refer\352ncia manual\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 660 36 Tm
+(14\05516 min) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 863 36 Tm
+(10 \057 12) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+n
+60 309 m
+900 309 l
+902.764 309 905 311.236 905 314 c
+905 341 l
+905 343.764 902.764 346 900 346 c
+60 346 l
+57.236 346 55 343.764 55 341 c
+55 314 l
+55 311.236 57.236 309 60 309 c
+h
+f*
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 67 322 Tm
+(Variante) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 302 322 Tm
+(Entidades corretas) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 477 322 Tm
+(Rela\347\365es corretas) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 642 322 Tm
+(F1 entidades) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 787 322 Tm
+(F1 rela\347\365es) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+55 267 850 36 re
+f*
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 67 279 Tm
+(Direto) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 302 279 Tm
+(2 de 8) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 477 279 Tm
+(0 de 5) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 642 279 Tm
+(30\0548\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 787 279 Tm
+(0\0540\045) Tj
+T*
+ET
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 67 236 Tm
+(H\355brido) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 302 236 Tm
+(1 de 8) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 477 236 Tm
+(0 de 5) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 642 236 Tm
+(14\0543\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 787 236 Tm
+(0\0540\045) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+55 181 850 36 re
+f*
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 67 193 Tm
+(H\355brido \053 MACCROBAT) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 302 193 Tm
+(5 de 8) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 477 193 Tm
+(3 de 5) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 642 193 Tm
+(71\0544\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 787 193 Tm
+(75\0540\045) Tj
+T*
+ET
+BT
+/F1 18 Tf
+21.6 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 56 153 Tm
+(O h\355brido produziu tr\352s liga\347\365es\056 Os limites das men\347\365es em seus extremos divergiram da refer\352ncia\054) Tj
+T*
+ET
+BT
+/F1 18 Tf
+21.6 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 56 129 Tm
+(por exemplo \223the thumb\224 em vez de \223thumb\224\056) Tj
+T*
+ET
+
+endstream
+endobj
+41 0 obj
+<<
+/Annots [ 42 0 R ]
+/Contents 43 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+43 0 obj
+<<
+/Length 3482
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 55 485 Tm
+(RESULTADOS AGREGADOS \267 11 EXCERTOS) Tj
+T*
+ET
+BT
+/F2 36 Tf
+43.2 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 55 434 Tm
+(O ganho foi maior nas entidades) Tj
+T*
+ET
+BT
+/F1 20 Tf
+24 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 391 Tm
+(M\351tricas micro do evaluate\056 Foram avaliadas 52 entidades e 14 rela\347\365es de refer\352ncia\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 660 36 Tm
+(16\05518 min) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 863 36 Tm
+(11 \057 12) Tj
+T*
+ET
+0.090196 0.415686 0.380392 rg
+n
+60 309 m
+900 309 l
+902.764 309 905 311.236 905 314 c
+905 341 l
+905 343.764 902.764 346 900 346 c
+60 346 l
+57.236 346 55 343.764 55 341 c
+55 314 l
+55 311.236 57.236 309 60 309 c
+h
+f*
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 67 322 Tm
+(Variante) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 302 322 Tm
+(Precis\343o ent\056) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 457 322 Tm
+(Revoca\347\343o ent\056) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 627 322 Tm
+(F1 ent\056) Tj
+T*
+ET
+BT
+/F2 15 Tf
+18 TL
+ET
+1 1 1 rg
+BT
+1 0 0 1 752 322 Tm
+(F1 rela\347\365es) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+55 267 850 36 re
+f*
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 67 279 Tm
+(Direto) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 302 279 Tm
+(45\0540\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 457 279 Tm
+(34\0546\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 627 279 Tm
+(39\0541\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 752 279 Tm
+(0\0540\045) Tj
+T*
+ET
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 67 236 Tm
+(H\355brido) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 302 236 Tm
+(39\0547\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 457 236 Tm
+(44\0542\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 627 236 Tm
+(41\0548\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 752 236 Tm
+(0\0540\045) Tj
+T*
+ET
+0.894118 0.933333 0.917647 rg
+n
+55 181 850 36 re
+f*
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 67 193 Tm
+(H\355brido \053 MACCROBAT) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 302 193 Tm
+(63\0543\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 457 193 Tm
+(59\0546\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 627 193 Tm
+(61\0544\045) Tj
+T*
+ET
+BT
+/F1 17 Tf
+20.4 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 752 193 Tm
+(30\0540\045) Tj
+T*
+ET
+BT
+/F1 18 Tf
+21.6 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 56 153 Tm
+(O h\355brido com MACCROBAT acertou 3 de 14 rela\347\365es e previu 6\056 Os tr\352s acertos vieram do caso) Tj
+T*
+ET
+BT
+/F1 18 Tf
+21.6 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 56 129 Tm
+(apresentado\056) Tj
+T*
+ET
+
+endstream
+endobj
+44 0 obj
+<<
+/Annots [ 45 0 R ]
+/Contents 46 0 R
+/MediaBox [ 0 0 960 540 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+45 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 55 31 380 49 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+46 0 obj
+<<
+/Length 2300
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.945098 0.960784 0.952941 rg
+n
+0 0 960 540 re
+f*
+0.090196 0.415686 0.380392 rg
+n
+0 530 960 10 re
+f*
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 55 485 Tm
+(CONCLUS\303O) Tj
+T*
+ET
+BT
+/F2 36 Tf
+43.2 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 55 434 Tm
+(Onde o pipeline melhorou e onde falha) Tj
+T*
+ET
+BT
+/F1 20 Tf
+24 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 56 391 Tm
+(A melhor variante nesta execu\347\343o foi o h\355brido com exemplos do MACCROBAT\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+55 58 m
+905 58 l
+S
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 36 Tm
+(https\072\057\057github\056com\057Cl4nyz\057Natural\055Language\055Processing) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 660 36 Tm
+(18\05520 min) Tj
+T*
+ET
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.278431 0.388235 0.392157 rg
+BT
+1 0 0 1 863 36 Tm
+(12 \057 12) Tj
+T*
+ET
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 320 Tm
+(Por que importa) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 320 Tm
+(Sugest\365es sint\341ticas ampliaram a cobertura de entidades\056 Os exemplos) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 295 Tm
+(tamb\351m elevaram a precis\343o nesta amostra\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 278 m
+904 278 l
+S
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 245 Tm
+(Limite) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 245 Tm
+(Onze excertos\054 um modelo e avalia\347\343o exata\056 As rela\347\365es corretas se) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 220 Tm
+(concentraram em um \372nico caso\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 203 m
+904 203 l
+S
+BT
+/F2 17 Tf
+20.4 TL
+ET
+0.090196 0.415686 0.380392 rg
+BT
+1 0 0 1 56 170 Tm
+(Demonstra\347\343o) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 170 Tm
+(No explorador\054 selecione PMC4630775\13701 e consulte a evid\352ncia de \223frank) Tj
+T*
+ET
+BT
+/F1 19 Tf
+22.8 TL
+ET
+0.082353 0.184314 0.196078 rg
+BT
+1 0 0 1 235 145 Tm
+(ischemia\224 ligada a \223thumb\224\056) Tj
+T*
+ET
+0.796078 0.854902 0.835294 RG
+n
+56 128 m
+904 128 l
+S
+
+endstream
 endobj
 xref
-0 19
+0 47
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000507 00000 n 
-0000000720 00000 n 
-0000000906 00000 n 
-0000001119 00000 n 
-0000001305 00000 n 
-0000001518 00000 n 
-0000001705 00000 n 
-0000001920 00000 n 
-0000001990 00000 n 
-0000002291 00000 n 
-0000002370 00000 n 
-0000003077 00000 n 
-0000003784 00000 n 
-0000004532 00000 n 
+0000000015 00000 n 
+0000000124 00000 n 
+0000000261 00000 n 
+0000000310 00000 n 
+0000000517 00000 n 
+0000000723 00000 n 
+0000002734 00000 n 
+0000002786 00000 n 
+0000002893 00000 n 
+0000003005 00000 n 
+0000003121 00000 n 
+0000003332 00000 n 
+0000003539 00000 n 
+0000005869 00000 n 
+0000005913 00000 n 
+0000006021 00000 n 
+0000006134 00000 n 
+0000006344 00000 n 
+0000006551 00000 n 
+0000008660 00000 n 
+0000008871 00000 n 
+0000009078 00000 n 
+0000013682 00000 n 
+0000013893 00000 n 
+0000014100 00000 n 
+0000017333 00000 n 
+0000017544 00000 n 
+0000017751 00000 n 
+0000020145 00000 n 
+0000020356 00000 n 
+0000020563 00000 n 
+0000022874 00000 n 
+0000023085 00000 n 
+0000023292 00000 n 
+0000025974 00000 n 
+0000026184 00000 n 
+0000026391 00000 n 
+0000028751 00000 n 
+0000028961 00000 n 
+0000029168 00000 n 
+0000032703 00000 n 
+0000032913 00000 n 
+0000033120 00000 n 
+0000036655 00000 n 
+0000036865 00000 n 
+0000037072 00000 n 
 trailer
 <<
-/ID 
-[<3c9872e512aeab96c2283954e0459367><3c9872e512aeab96c2283954e0459367>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 13 0 R
-/Root 12 0 R
-/Size 19
+/Size 47
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-5222
+39425
 %%EOF
