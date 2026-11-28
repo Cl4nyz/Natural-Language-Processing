@@ -1,0 +1,8 @@
+case_id,article_id,id,type,label,span,status,evidence,evidence_span
+PMC4073451_01,PMC4073451,patient,Patient,Paciente,,,,
+PMC4073451_01,PMC4073451,n1,Exam,extraoral view,"[4, 18]",confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n2,Finding,slight swelling,"[26, 41]",confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n3,Anatomy,right mandible,"[55, 69]",confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n4,Exam,intraoral examination,"[78, 99]",confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n5,Finding,alterations,"[110, 121]",negated,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n6,Anatomy,oral mucosa,"[125, 136]",confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"

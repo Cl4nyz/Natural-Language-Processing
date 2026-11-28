@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de casos clínicos</title>
+<style>
+:root { font: 16px/1.5 system-ui, sans-serif; color: #152f32; background: #f1f5f3; }
+body { max-width: 1120px; margin: auto; padding: 2rem 1rem; }
+h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h2 { font-size: 1.1rem; margin-top: 0; }
+header p { margin-top: .25rem; color: #476364; }
+.filters, .panel { background: white; border: 1px solid #cedbd7; border-radius: .7rem; padding: 1rem; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 1rem; }
+.graph-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+.graph-toolbar label { display: flex; align-items: center; margin-left: .5rem; }
+.graph-toolbar output { min-width: 4ch; text-align: center; }
+.graph-scroll { overflow: auto; max-height: 580px; border: 1px solid #cedbd7; border-radius: .4rem; background: #fbfdfc; }
+#graph { display: block; }
+.graph-legend { color: #476364; margin: .65rem 0 0; font-size: .9rem; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+select, input, button { font: inherit; color: inherit; padding: .45rem .65rem; border: 1px solid #64817c; border-radius: .4rem; background: white; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed=true] { background: #d6ebe4; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #176a61; outline-offset: 2px; }
+.layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+.panel { min-width: 0; margin-bottom: 1rem; }
+#nodes { display: flex; flex-wrap: wrap; gap: .4rem; }
+#edges { display: grid; gap: .5rem; }
+#edges button { display: grid; text-align: left; gap: .1rem; overflow-wrap: anywhere; }
+small { color: #476364; }
+blockquote { margin: 1rem 0; border-left: .25rem solid #24776b; padding-left: .8rem; overflow-wrap: anywhere; }
+details p { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>Explorador de casos clínicos</h1><p>__TITLE__</p></header>
+<form class="filters">
+  <label>Caso <select id="cases"></select></label>
+  <label>Tipo de entidade <select id="types"></select></label>
+  <label>Buscar menção <input id="query" type="search"></label>
+</form>
+<section class="panel" aria-labelledby="graph-title">
+  <h2 id="graph-title">Grafo completo do caso</h2>
+  <div class="graph-toolbar">
+    <button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+    <output id="zoom-level" aria-label="Zoom"></output>
+    <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+    <button id="zoom-fit" type="button">Ajustar à largura</button>
+    <label><input id="patient-edges" type="checkbox" checked> Mostrar ligações com o paciente</label>
+  </div>
+  <div class="graph-scroll" id="graph-scroll" tabindex="0" aria-label="Área rolável do grafo">
+    <canvas id="graph" role="img" aria-label="Grafo dirigido. Use a lista de entidades para selecionar nós pelo teclado."></canvas>
+  </div>
+  <p class="graph-legend" id="graph-summary"></p>
+  <p class="graph-legend">Seta contínua = confirmada · traços = incerta · pontos = negada</p>
+</section>
+<main class="layout">
+  <section>
+    <div class="panel"><h2>Entidades</h2><div id="nodes"></div></div>
+    <div class="panel"><h2>Relações</h2><div id="edges" aria-live="polite"></div></div>
+  </section>
+  <aside>
+    <section class="panel"><h2>Evidência</h2><div id="evidence" aria-live="polite"></div></section>
+    <details class="panel"><summary>Relato original</summary><p id="source"></p></details>
+  </aside>
+</main>
+<script type="application/json" id="graphs">__GRAPHS__</script>
+<script>
+const graphs = JSON.parse(document.querySelector('#graphs').textContent)
+const element = id => document.getElementById(id)
+const labels = {Patient:'Paciente', Diagnosis:'Diagnóstico', Exam:'Exame', ExamResult:'Resultado',
+  Finding:'Achado', Outcome:'Desfecho', Anatomy:'Anatomia', Treatment:'Tratamento', Symptom:'Sintoma',
+  confirmed:'Confirmado', uncertain:'Incerto', negated:'Negado'}
+let selected = null
+let selectedEdge = null
+const canvas = element('graph')
+const context = canvas.getContext('2d')
+const nodeWidth = 156
+const nodeHeight = 43
+const laneStep = 185
+const rowStep = 64
+let zoom = 1
+let plotted = []
+function plotGraph(graph, visibleIds) {
+  const types = [...new Set(graph.nodes.map(node => node.type))]
+  const rows = new Map()
+  plotted = graph.nodes.map(node => {
+    const row = rows.get(node.type) || 0
+    rows.set(node.type, row + 1)
+    return {...node, x: 18 + types.indexOf(node.type) * laneStep, y: 45 + row * rowStep}
+  })
+  const width = Math.max(360, types.length * laneStep + 12)
+  const height = Math.max(160, 60 + Math.max(...rows.values()) * rowStep)
+  const ratio = window.devicePixelRatio || 1
+  canvas.style.width = Math.round(width * zoom) + 'px'
+  canvas.style.height = Math.round(height * zoom) + 'px'
+  canvas.width = Math.round(width * zoom * ratio)
+  canvas.height = Math.round(height * zoom * ratio)
+  context.setTransform(zoom * ratio, 0, 0, zoom * ratio, 0, 0)
+  const plottedById = new Map(plotted.map(node => [node.id, node]))
+  const patientEdges = element('patient-edges').checked
+  const states = {confirmed: '#226d64', uncertain: '#9a5c15', negated: '#a32943'}
+  const edges = graph.edges.filter(edge => patientEdges || edge.source !== 'patient')
+  for (const edge of edges) {
+    const source = plottedById.get(edge.source)
+    const target = plottedById.get(edge.target)
+    const forward = source.x <= target.x
+    const direction = forward ? 1 : -1
+    const x1 = source.x + (forward ? nodeWidth : 0)
+    const x2 = target.x + (forward ? 0 : nodeWidth)
+    const y1 = source.y + nodeHeight / 2
+    const y2 = target.y + nodeHeight / 2
+    const bend = Math.max(24, Math.abs(x2 - x1) * .35)
+    const active = selectedEdge === edge || selected === edge.target || selected === edge.source
+    context.globalAlpha = active ? 1 : (selected || selectedEdge ? .13 : (edge.source === 'patient' ? .27 : .7))
+    context.strokeStyle = context.fillStyle = states[edge.status] || '#4b6061'
+    context.lineWidth = active ? 2.6 : 1.4
+    context.setLineDash(edge.status === 'negated' ? [2, 4] : edge.status === 'uncertain' ? [7, 4] : [])
+    context.beginPath()
+    context.moveTo(x1, y1)
+    context.bezierCurveTo(x1+bend*direction, y1, x2-bend*direction, y2, x2, y2)
+    context.stroke()
+    context.beginPath()
+    context.moveTo(x2, y2)
+    context.lineTo(x2-7*direction, y2-4)
+    context.lineTo(x2-7*direction, y2+4)
+    context.fill()
+  }
+  context.setLineDash([])
+  context.globalAlpha = 1
+  context.font = '600 14px system-ui'
+  context.fillStyle = '#476364'
+  types.forEach((type, index) => context.fillText(labels[type] || type, 18 + index * laneStep, 24))
+  const focusIds = new Set([selected, selectedEdge?.source, selectedEdge?.target])
+  if (selected) {
+    for (const edge of edges) {
+      if (edge.source === selected) focusIds.add(edge.target)
+      if (edge.target === selected) focusIds.add(edge.source)
+    }
+  }
+  for (const node of plotted) {
+    const focused = focusIds.has(node.id)
+    context.globalAlpha = focused || visibleIds.has(node.id) ? 1 : .4
+    context.fillStyle = focused ? '#d6ebe4' : '#fff'
+    context.strokeStyle = focused ? '#176a61' : '#64817c'
+    context.lineWidth = focused ? 2 : 1
+    context.beginPath()
+    context.roundRect(node.x, node.y, nodeWidth, nodeHeight, 6)
+    context.fill()
+    context.stroke()
+    context.fillStyle = '#152f32'
+    context.font = '13px system-ui'
+    for (const [index, line] of labelLines(node.label).entries()) {
+      context.fillText(line, node.x + 8, node.y + 17 + 16 * index)
+    }
+  }
+  context.globalAlpha = 1
+  element('zoom-level').textContent = Math.round(zoom * 100) + '%'
+  element('graph-summary').textContent = graph.nodes.length + ' nós · ' + edges.length + ' relações exibidas de ' + graph.edges.length + '. Clique em um nó para destacar suas conexões.'
+}
+function labelLines(label) {
+  let first = label
+  while (first && context.measureText(first).width > nodeWidth - 16) first = first.slice(0, -1)
+  if (first === label) return [first]
+  const word = first.lastIndexOf(' ')
+  if (word > 0) first = first.slice(0, word)
+  let rest = label.slice(first.length).trimStart()
+  if (context.measureText(rest).width <= nodeWidth - 16) return [first, rest]
+  while (rest && context.measureText(rest + '…').width > nodeWidth - 16) rest = rest.slice(0, -1)
+  return [first, rest + '…']
+}
+function selectNode(id) {
+  selected = selected === id ? null : id
+  selectedEdge = null
+  draw()
+}
+function add(parent, tag, text) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  parent.append(node)
+  return node
+}
+function option(select, value, label) {
+  add(select, 'option', label).value = value
+}
+function showEvidence(claim, title) {
+  const panel = element('evidence')
+  panel.replaceChildren()
+  if (!claim) {
+    add(panel, 'p', 'Selecione uma entidade ou relação para ver a evidência.')
+    return
+  }
+  add(panel, 'strong', title)
+  add(panel, 'p', 'Estado: ' + (labels[claim.status] || 'Sem estado'))
+  if (claim.evidence) add(panel, 'blockquote', claim.evidence)
+}
+function draw() {
+  const graph = graphs[Number(element('cases').value)]
+  if (!graph) return
+  const query = element('query').value.trim().toLowerCase()
+  const type = element('types').value
+  const nodes = element('nodes')
+  const edges = element('edges')
+  nodes.replaceChildren()
+  edges.replaceChildren()
+  element('source').textContent = graph.text
+  const indexed = new Map(graph.nodes.map(node => [node.id, node]))
+  const visible = graph.nodes.filter(node => (!type || node.type === type) && node.label.toLowerCase().includes(query))
+  const visibleIds = new Set(visible.map(node => node.id))
+  plotGraph(graph, visibleIds)
+  for (const node of visible) {
+    const button = add(nodes, 'button', node.label + ' · ' + (labels[node.type] || node.type))
+    button.setAttribute('aria-pressed', String(selected === node.id))
+    button.onclick = () => selectNode(node.id)
+  }
+  if (!visible.length) add(nodes, 'p', 'Nenhuma entidade encontrada.')
+  for (const edge of graph.edges) {
+    if (selected && edge.source !== selected && edge.target !== selected) continue
+    if (!visibleIds.has(edge.source) && !visibleIds.has(edge.target)) continue
+    const origin = indexed.get(edge.source)
+    const destination = indexed.get(edge.target)
+    const title = origin.label + ' → ' + destination.label
+    const button = add(edges, 'button', '')
+    button.setAttribute('aria-pressed', String(selectedEdge === edge))
+    add(button, 'strong', title)
+    add(button, 'small', edge.type + ' · ' + labels[edge.status])
+    button.onclick = () => {
+      selectedEdge = edge
+      plotGraph(graph, visibleIds)
+      for (const item of edges.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button))
+      showEvidence(edge, title)
+    }
+  }
+  if (!edges.children.length) add(edges, 'p', 'Nenhuma relação encontrada para esta consulta.')
+  const claim = indexed.get(selected)
+  if (selectedEdge) {
+    showEvidence(selectedEdge, indexed.get(selectedEdge.source).label + ' → ' + indexed.get(selectedEdge.target).label)
+  } else {
+    showEvidence(claim, claim?.label)
+  }
+}
+function changeCase() {
+  selected = null
+  selectedEdge = null
+  const types = element('types')
+  types.replaceChildren()
+  option(types, '', 'Todos')
+  const graph = graphs[Number(element('cases').value)]
+  for (const type of new Set(graph?.nodes.map(node => node.type))) option(types, type, labels[type] || type)
+  draw()
+}
+graphs.forEach((graph, index) => option(element('cases'), index, graph.case_id))
+element('cases').onchange = changeCase
+element('types').onchange = element('query').oninput = () => { selected = null; selectedEdge = null; draw() }
+element('patient-edges').onchange = draw
+element('zoom-out').onclick = () => { zoom = Math.max(.25, zoom / 1.25); draw() }
+element('zoom-in').onclick = () => { zoom = Math.min(2.5, zoom * 1.25); draw() }
+element('zoom-fit').onclick = () => {
+  const types = new Set(plotted.map(node => node.type))
+  zoom = Math.min(1, element('graph-scroll').clientWidth / Math.max(360, types.size * laneStep + 12))
+  draw()
+}
+canvas.onclick = event => {
+  const x = event.offsetX / zoom
+  const y = event.offsetY / zoom
+  const node = plotted.find(item => item.x <= x && x <= item.x + nodeWidth && item.y <= y && y <= item.y + nodeHeight)
+  if (node) selectNode(node.id)
+}
+document.querySelector('form').onsubmit = event => event.preventDefault()
+changeCase()
+element('zoom-fit').click()
+</script>
+</body>
+</html>

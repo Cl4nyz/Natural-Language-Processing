@@ -1,0 +1,11 @@
+case_id,article_id,source,target,type,status,evidence,evidence_span
+PMC4073451_01,PMC4073451,patient,n1,UNDERWENT_EXAM,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,patient,n2,HAS_FINDING,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,patient,n3,RELATED_ANATOMY,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,patient,n4,UNDERWENT_EXAM,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,patient,n5,HAS_FINDING,negated,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,patient,n6,RELATED_ANATOMY,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n1,n2,REVEALS,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n2,n3,LOCATED_AT,confirmed,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n4,n5,REVEALS,negated,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
+PMC4073451_01,PMC4073451,n5,n6,LOCATED_AT,negated,The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.,"[0, 137]"
