@@ -16,7 +16,7 @@ Abra o [explorador de demonstração](data/processed/demo/explorador.html) no na
 python project3/pipelines/run_p3.py demo
 ```
 
-Para abrir a aplicação com extração em tempo de uso, execute `python project3/pipelines/run_p3.py serve --model qwen2.5:7b --variant hybrid` e acesse `http://127.0.0.1:8000`. O Ollama precisa estar ativo, com o modelo instalado. O campo de texto envia o relato ao servidor; após a extração, o grafo aparece no mesmo explorador. Variantes e instalação estão nas [instruções de execução](src/README.md).
+To launch interactive extraction with all modes available, run `python project3/pipelines/run_p3.py serve --model qwen2.5:7b --maccrobat project3/data/external/MACCROBAT2020.zip` and open `http://127.0.0.1:8000`. Ollama must be running with the model installed. Choose Direct, Hybrid, or Hybrid + MACCROBAT examples in the page. The explorer opens with the preprocessed `PMC4073451_01` graph, centered at 80% width; its case text is loaded in the form as an editable example. Drag the graph to move it and use the mouse wheel or zoom buttons to zoom. **Center graph** restores the initial view. Panels can be dragged by their headers, resized from their edges, and closed with ×. See the [run instructions](src/README.md) for variants and setup.
 
 Os modos de extração em lote e avaliação e os requisitos do modelo estão nas [instruções de execução](src/README.md).
 

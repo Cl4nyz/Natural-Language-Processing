@@ -1,4 +1,4 @@
-"""Extração estruturada e construção do grafo clínico."""
+"""Structured clinical extraction and knowledge graph construction."""
 
 import json
 import re
@@ -6,6 +6,7 @@ from functools import lru_cache
 from urllib.request import Request, urlopen
 
 TYPES = ("Symptom", "Exam", "Finding", "Anatomy", "Diagnosis", "Treatment", "Outcome", "ExamResult")
+VARIANTS = ("direct", "hybrid", "hybrid_maccrobat")
 STATES = ("confirmed", "negated", "uncertain")
 PATIENT_EDGES = dict(zip(TYPES, (
     "PRESENTS_WITH", "UNDERWENT_EXAM", "HAS_FINDING", "RELATED_ANATOMY",
@@ -71,12 +72,12 @@ def predict(base, model, text, hints, examples):
                      {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
     })
     if result.get("done_reason") == "length":
-        raise ValueError("A resposta do modelo foi truncada.")
+        raise ValueError("The model response was truncated.")
     return json.loads(result["message"]["content"])
 
 
 def windows(text, sentences=4):
-    """Agrupa sentenças com uma sentença de sobreposição e mantém os offsets."""
+    """Group sentences with one overlapping sentence while preserving offsets."""
     ends = [m.start() for m in re.finditer(r"(?<=[.!?])\s+(?=[A-Z])|\n+", text)]
     boundaries = [0, *ends, len(text)]
     count = len(boundaries) - 1
@@ -118,22 +119,22 @@ def candidates(text):
 
 def exact_span(text, quote, offset=0):
     if not isinstance(quote, str) or not quote.strip():
-        raise ValueError("Trecho vazio ou inválido")
+        raise ValueError("Quote is empty or invalid")
     start = text.find(quote)
     if start < 0 or text.find(quote, start + 1) >= 0:
-        raise ValueError("Trecho ausente ou ambíguo")
+        raise ValueError("Quote is missing or ambiguous")
     return [offset + start, offset + start + len(quote)]
 
 
 def graph(case, outputs):
-    nodes = [{"id": "patient", "type": "Patient", "label": "Paciente"}]
+    nodes = [{"id": "patient", "type": "Patient", "label": "Patient"}]
     edges, issues = [], []
     mentions, relations = {}, set()
     for offset, text, result in outputs:
         if not isinstance(result, dict) or any(
             not isinstance(result.get(key), list) for key in ("entities", "relations")
         ):
-            issues.append({"offset": offset, "error": "Formato de resposta inválido", "item": result})
+            issues.append({"offset": offset, "error": "Invalid response format", "item": result})
             continue
         identifiers = {}
         for item in result["entities"]:
@@ -141,9 +142,9 @@ def graph(case, outputs):
                 label, kind, model_id = item["text"], item["type"], item["id"]
                 evidence, state = item["evidence"], item["status"]
                 if kind not in TYPES or state not in STATES:
-                    raise ValueError("Tipo ou estado inválido")
+                    raise ValueError("Invalid type or status")
                 if not isinstance(model_id, str) or not model_id.strip() or model_id in identifiers:
-                    raise ValueError("Identificador vazio ou repetido")
+                    raise ValueError("Identifier is empty or duplicated")
                 location = exact_span(text, evidence, offset)
                 span = exact_span(evidence, label, location[0])
             except (KeyError, TypeError, ValueError) as error:
@@ -159,18 +160,18 @@ def graph(case, outputs):
                     edges.append({"source": "patient", "target": node["id"], "type": PATIENT_EDGES[kind],
                                   "status": state, "evidence": evidence, "evidence_span": location})
             elif mentions[key]["status"] != state:
-                issues.append({"offset": offset, "error": "Estado conflitante para a mesma menção", "item": item})
+                issues.append({"offset": offset, "error": "Conflicting status for the same mention", "item": item})
             identifiers[model_id] = mentions[key]
         for item in result["relations"]:
             try:
                 source, target = identifiers[item["source"]], identifiers[item["target"]]
                 kind, state, evidence = item["type"], item["status"], item["evidence"]
                 if EDGES.get(kind) != (source["type"], target["type"]) or state not in STATES:
-                    raise ValueError("Tipos, direção ou estado incompatíveis")
+                    raise ValueError("Incompatible types, direction, or status")
                 location = exact_span(text, evidence, offset)
                 for node in (source, target):
                     if not location[0] <= node["span"][0] < node["span"][1] <= location[1]:
-                        raise ValueError("A evidência não cobre os dois extremos")
+                        raise ValueError("Evidence does not cover both endpoints")
             except (KeyError, TypeError, ValueError) as error:
                 issues.append({"offset": offset, "error": str(error), "item": item})
                 continue

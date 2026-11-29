@@ -1,4 +1,4 @@
-"""Referência manual e métricas micro por menção e relação dirigida."""
+"""Manual reference annotations and micro metrics for mentions and directed relations."""
 
 from extraction import EDGES, exact_span, graph
 
@@ -17,7 +17,7 @@ def reference(case, annotation):
     ]
     result = graph(case, [(0, text, {"entities": entities, "relations": relations})])
     if result["issues"]:
-        raise ValueError(f"Referência inválida em {case['case_id']}: {result['issues']}")
+        raise ValueError(f"Invalid reference for {case['case_id']}: {result['issues']}")
     return case, result
 
 

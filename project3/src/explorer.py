@@ -1,4 +1,4 @@
-"""Gera a aplicação estática a partir dos grafos exportados."""
+"""Generate the static explorer from exported graphs."""
 
 import html
 import json
@@ -10,5 +10,6 @@ def render(destination, graphs, title):
     payload = json.dumps(graphs, ensure_ascii=False).replace("<", "\\u003c")
     page = (template.replace("__TITLE__", html.escape(title), 1)
             .replace("__GRAPHS__", payload, 1)
-            .replace("__EXTRACTION_DISPLAY__", "none", 1))
+            .replace("__EXTRACTION_DISPLAY__", "none", 1)
+            .replace("__EXTRACTION_OPEN__", "", 1))
     destination.write_text(page, encoding="utf-8")
