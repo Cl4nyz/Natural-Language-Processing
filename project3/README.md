@@ -16,7 +16,28 @@ Abra o [explorador de demonstração](data/processed/demo/explorador.html) no na
 python project3/pipelines/run_p3.py demo
 ```
 
-Os modos de extração e avaliação e os requisitos do modelo estão nas [instruções de execução](src/README.md).
+Para extrair casos interativamente, inicie o Ollama com o modelo instalado, suba o servidor e abra `http://127.0.0.1:8000`:
+
+```powershell
+python project3/pipelines/run_p3.py serve --model qwen2.5:7b --maccrobat project3/data/external/MACCROBAT2020.zip
+```
+
+### Recursos do visualizador
+
+- **Modos de processamento:** marque `Direct`, `Hybrid` e/ou `MACCROBAT` na barra superior. É possível gerar e comparar mais de um modo para o mesmo texto.
+- **Troca de modo:** depois da extração, use o seletor `Mode` para alternar entre os grafos gerados.
+- **Dois casos:** **Compare two cases** abre o painel inferior. Insira o segundo texto e selecione **Extract both cases** para processar os dois textos nos modos marcados. Os grafos ficam empilhados, com os campos de texto à esquerda.
+- **Navegação:** arraste sobre o grafo para movê-lo; use a roda do mouse ou os botões `+`/`−` para zoom e **Center graph** para centralizar. Clique em um nó para selecioná-lo e inspecionar suas informações.
+- **Consulta:** **Filters** filtra por tipo de entidade ou menção; **Entities** mostra entidades, relações e evidências.
+- **Comparação:** no split screen, a similaridade Jaccard é calculada por modo usando nós com mesmo tipo, rótulo normalizado e estado, excluindo `Patient`. **Highlight common nodes** destaca os nós em comum. A similaridade é descritiva, não uma recomendação de tratamento, e exige revisão clínica.
+
+### Caso carregado por padrão
+
+Ao abrir o visualizador, o caso pré-processado `PMC4073451_01` é carregado como exemplo. Sua seleção e anotações ficam em [`data/interim/demo.json`](data/interim/demo.json); o texto de origem precisa existir em `project2/data/raw/cases.csv`. Para trocar o exemplo, atualize o ID, o trecho e as entidades/relações anotadas em `demo.json` e execute `python project3/pipelines/run_p3.py demo`. Isso regenera `data/processed/demo/graphs.json` e `data/processed/demo/explorador.html`, usados pelo servidor e pela demonstração estática. Evite editar os arquivos gerados diretamente.
+
+Consulte as [instruções de execução](src/README.md) para instalação e configuração.
+
+Os modos de extração em lote e avaliação e os requisitos do modelo estão nas [instruções de execução](src/README.md).
 
 ## Metodologia
 

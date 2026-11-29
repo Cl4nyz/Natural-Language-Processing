@@ -6,6 +6,20 @@ Execute os comandos a partir da raiz do repositório. A demonstração estática
 python project3/pipelines/run_p3.py demo
 ```
 
+Para comparar dois casos, inicie o Ollama com o modelo instalado e execute o servidor local. A página abre na visualização original de um grafo; use **Compare two cases** para abrir a metade inferior e inserir o segundo texto. Os dois casos são processados juntos nos modos marcados na barra superior, e os grafos aparecem empilhados verticalmente. Um seletor compartilhado alterna o modo nos dois grafos. A similaridade Jaccard é mostrada no split screen por modo, comparando nós distintos com o mesmo tipo, rótulo normalizado e estado; o nó `Patient` é excluído. A opção **Highlight common nodes** destaca as entidades que correspondem. Arraste o grafo para movê-lo, use a roda do mouse ou `+`/`−` para zoom e **Center graph** para centralizar. **Filters** filtra entidades e menções; **Entities** abre relações e evidências. A medida é descritiva, não uma recomendação de tratamento, e exige revisão clínica.
+
+O caso inicial pré-processado é `PMC4073451_01`. Para substituí-lo, edite o ID, trecho e anotações em [`data/interim/demo.json`](../data/interim/demo.json); o texto correspondente deve existir em `project2/data/raw/cases.csv`. Execute `python project3/pipelines/run_p3.py demo` para recriar `data/processed/demo/graphs.json` e a demonstração HTML. O servidor usa esse mesmo `graphs.json` ao abrir a página; não altere os arquivos gerados diretamente.
+
+O modo `direct` dispensa candidatos sintáticos, `hybrid` usa NLTK e `hybrid_maccrobat` também usa exemplos do MACCROBAT. Para disponibilizar as três opções, informe o ZIP do MACCROBAT ao iniciar o servidor. A página abre em `http://127.0.0.1:8000`.
+
+```powershell
+python project3/pipelines/run_p3.py serve --model qwen2.5:7b --maccrobat project3/data/external/MACCROBAT2020.zip
+```
+
+O serviço fica ligado até `Ctrl+C`. Ele escuta apenas em `127.0.0.1` por padrão e aceita relatos de até 100 kB. Para alterar a porta, use `--port 8001`. O servidor não grava os textos submetidos; o resultado permanece na página aberta. Em cada execução, o código valida a localização literal das evidências e registra itens rejeitados. A extração semântica depende do modelo e deve ser revisada.
+
+O ZIP é necessário para iniciar o servidor com `hybrid_maccrobat` habilitado; os exemplos são carregados uma vez na inicialização. A flag `--variant` continua disponível para o modo de extração em lote `extract`, mas não deve ser passada ao modo `serve`.
+
 Para extração, instale o [Ollama](https://ollama.com/) e mantenha-o aberto. Escolha uma tag de modelo que aceite saída estruturada. Use a mesma tag e o mesmo digest nas três variantes. O exemplo usa `qwen2.5:7b`.
 
 ```powershell

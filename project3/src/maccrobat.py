@@ -1,4 +1,4 @@
-"""Importa exemplos de entidades do ZIP oficial do MACCROBAT v2."""
+"""Import entity examples from the official MACCROBAT v2 ZIP archive."""
 
 import csv
 import re
@@ -71,5 +71,5 @@ def examples_from_zip(archive, metadata, test_cases, limit=8):
                 if len(examples) == min(limit, len(set(LABELS.values()))):
                     return examples
     if not examples:
-        raise ValueError("Nenhum exemplo compatível encontrado no ZIP do MACCROBAT.")
+        raise ValueError("No compatible examples found in the MACCROBAT ZIP archive.")
     return examples
