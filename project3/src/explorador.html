@@ -5,60 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explorador de casos clínicos</title>
 <style>
-:root { font: 16px/1.5 system-ui, sans-serif; color: #152f32; background: #f1f5f3; }
-body { max-width: 1120px; margin: auto; padding: 2rem 1rem; }
-h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); }
-h2 { font-size: 1.1rem; margin-top: 0; }
-header p { margin-top: .25rem; color: #476364; }
-.filters, .panel { background: white; border: 1px solid #cedbd7; border-radius: .7rem; padding: 1rem; }
-.filters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 1rem; }
-#extract-form { display: __EXTRACTION_DISPLAY__; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-#extract-form label { grid-column: 1 / -1; }
-#clinical-text { min-height: 8rem; resize: vertical; font: inherit; }
-#extract-status { grid-column: 1 / -1; margin: 0; color: #476364; }
-.graph-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+:root { font: 15px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; color: #e9edf7; background: #0b1020; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #172341, #0b1020 72%); }
+h1 { margin: 0; font: 650 1.15rem/1.2 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .02em; }
+h2 { font-size: 1rem; margin: 0 0 .75rem; }
+header p { margin: .2rem 0 0; color: #92a0bd; font-size: .8rem; }
+.topbar { position: fixed; z-index: 5; inset: 0 0 auto; min-height: 66px; padding: .8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; background: #0b1020d9; border-bottom: 1px solid #28334e; backdrop-filter: blur(18px); }
+.topbar nav { display: flex; gap: .5rem; }
+.float-panel { display: none; position: fixed; z-index: 6; top: 82px; left: 16px; width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; padding: 1.1rem; border: 1px solid #35415d; border-radius: 16px; background: #111a2bee; box-shadow: 0 20px 70px #0008; backdrop-filter: blur(20px); }
+#extract-form { display: __EXTRACTION_DISPLAY__; gap: .8rem; }
+#filter-panel.open, #detail-panel.open { display: block; }
+#extract-form.open { display: grid; }
+.panel-close { float: right; border: 0; background: transparent; font-size: 1.4rem; padding: 0 .4rem; }
+#clinical-text { width: 100%; min-height: 9rem; resize: vertical; font: inherit; }
+#extract-status { margin: .3rem 0 0; color: #afbedb; font-size: .85rem; }
+.graph-stage { position: fixed; inset: 66px 0 0; }
+.graph-controls { position: absolute; z-index: 2; left: 50%; top: 12px; transform: translateX(-50%); padding: .35rem; border: 1px solid #33405d; border-radius: 14px; background: #111a2bd9; backdrop-filter: blur(16px); }
+.graph-toolbar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .graph-toolbar label { display: flex; align-items: center; margin-left: .5rem; }
 .graph-toolbar output { min-width: 4ch; text-align: center; }
-.graph-scroll { overflow: auto; max-height: 580px; border: 1px solid #cedbd7; border-radius: .4rem; background: #fbfdfc; }
+.graph-scroll { position: absolute; inset: 0; overflow: auto; background: transparent; }
 #graph { display: block; }
-.graph-legend { color: #476364; margin: .65rem 0 0; font-size: .9rem; }
-label { display: grid; gap: .25rem; font-weight: 600; }
-select, input, button { font: inherit; color: inherit; padding: .45rem .65rem; border: 1px solid #64817c; border-radius: .4rem; background: white; }
-textarea { color: inherit; padding: .45rem .65rem; border: 1px solid #64817c; border-radius: .4rem; background: white; }
+ .graph-legend { color: #aab8d4; margin: .4rem .6rem 0; font-size: .8rem; }
+label { display: grid; gap: .3rem; font-weight: 550; margin: .7rem 0; }
+select, input, button, textarea { font: inherit; color: #e9edf7; padding: .55rem .7rem; border: 1px solid #384661; border-radius: .65rem; background: #18233a; }
 button { cursor: pointer; }
-button:hover, button[aria-pressed=true] { background: #d6ebe4; }
+button:hover, button[aria-pressed=true] { background: #253754; border-color: #6689c3; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #176a61; outline-offset: 2px; }
-.layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
-.panel { min-width: 0; margin-bottom: 1rem; }
-#nodes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.detail-panel { left: auto; right: 16px; width: min(420px, calc(100vw - 32px)); }
+#nodes { display: grid; gap: .35rem; max-height: 32vh; overflow: auto; }
 #edges { display: grid; gap: .5rem; }
 #edges button { display: grid; text-align: left; gap: .1rem; overflow-wrap: anywhere; }
-small { color: #476364; }
+small { color: #aab8d4; }
 blockquote { margin: 1rem 0; border-left: .25rem solid #24776b; padding-left: .8rem; overflow-wrap: anywhere; }
 details p { white-space: pre-wrap; overflow-wrap: anywhere; }
-@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+blockquote { border-color: #70d8c0; }
+@media (max-width: 700px) { .topbar { padding: .65rem; } .topbar nav button { padding: .45rem; font-size: .78rem; } .graph-controls { top: 76px; } .graph-stage { inset: 66px 0 0; } }
 </style>
 </head>
 <body>
-<header><h1>Explorador de casos clínicos</h1><p>__TITLE__</p></header>
-<form id="extract-form" class="filters">
+<header class="topbar"><div><h1>Graphia</h1><p>Exploração clínica com evidências</p></div><nav><button type="button" data-panel="extract-panel">Novo texto</button><button type="button" data-panel="filter-panel">Filtros</button><button type="button" data-panel="detail-panel">Entidades <span id="entity-count">0</span></button></nav></header>
+<form id="extract-form" class="float-panel" aria-label="Inserir texto">
+  <button class="panel-close" type="button" aria-label="Ocultar painel">×</button>
+  <h2>Novo relato</h2>
   <label>Texto clínico para extração <textarea id="clinical-text" placeholder="Cole ou digite um relato clínico..."></textarea></label>
   <button id="extract-button" type="submit">Extrair grafo</button>
   <p id="extract-status" role="status" aria-live="polite">Cada envio consulta o modelo Ollama configurado no servidor.</p>
 </form>
-<div class="filters">
+<div id="filter-panel" class="float-panel">
+  <button class="panel-close" type="button" aria-label="Ocultar painel">×</button><h2>Filtros</h2>
   <label>Caso <select id="cases"></select></label>
   <label>Tipo de entidade <select id="types"></select></label>
   <label>Buscar menção <input id="query" type="search"></label>
+  <label class="check"><input id="patient-edges" type="checkbox" checked> Ligações com paciente</label>
 </div>
-<section class="panel" aria-labelledby="graph-title">
-  <h2 id="graph-title">Grafo completo do caso</h2>
+<section class="graph-stage" aria-label="Grafo interativo">
+  <div class="graph-controls">
   <div class="graph-toolbar">
     <button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
     <output id="zoom-level" aria-label="Zoom"></output>
     <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
     <button id="zoom-fit" type="button">Ajustar à largura</button>
-    <label><input id="patient-edges" type="checkbox" checked> Mostrar ligações com o paciente</label>
+  </div>
   </div>
   <div class="graph-scroll" id="graph-scroll" tabindex="0" aria-label="Área rolável do grafo">
     <canvas id="graph" role="img" aria-label="Grafo dirigido. Use a lista de entidades para selecionar nós pelo teclado."></canvas>
@@ -66,16 +75,7 @@ details p { white-space: pre-wrap; overflow-wrap: anywhere; }
   <p class="graph-legend" id="graph-summary"></p>
   <p class="graph-legend">Seta contínua = confirmada · traços = incerta · pontos = negada</p>
 </section>
-<main class="layout">
-  <section>
-    <div class="panel"><h2>Entidades</h2><div id="nodes"></div></div>
-    <div class="panel"><h2>Relações</h2><div id="edges" aria-live="polite"></div></div>
-  </section>
-  <aside>
-    <section class="panel"><h2>Evidência</h2><div id="evidence" aria-live="polite"></div></section>
-    <details class="panel"><summary>Relato original</summary><p id="source"></p></details>
-  </aside>
-</main>
+<aside id="detail-panel" class="float-panel detail-panel"><button class="panel-close" type="button" aria-label="Ocultar painel">×</button><h2>Entidades <span id="entity-count-panel">0</span></h2><div id="nodes"></div><h2>Relações</h2><div id="edges" aria-live="polite"></div><h2>Evidência</h2><div id="evidence" aria-live="polite"></div><details><summary>Relato original</summary><p id="source"></p></details></aside>
 <script type="application/json" id="graphs">__GRAPHS__</script>
 <script>
 let graphs = JSON.parse(document.querySelector('#graphs').textContent)
@@ -89,8 +89,8 @@ const canvas = element('graph')
 const context = canvas.getContext('2d')
 const nodeWidth = 156
 const nodeHeight = 43
-const laneStep = 185
-const rowStep = 64
+const laneStep = 350
+const rowStep = 120
 let zoom = 1
 let plotted = []
 function plotGraph(graph, visibleIds) {
@@ -99,7 +99,11 @@ function plotGraph(graph, visibleIds) {
   plotted = graph.nodes.map(node => {
     const row = rows.get(node.type) || 0
     rows.set(node.type, row + 1)
-    return {...node, x: 18 + types.indexOf(node.type) * laneStep, y: 45 + row * rowStep}
+    context.font = '500 14px Inter, system-ui'
+    const width = Math.min(300, Math.max(136, context.measureText(node.label).width + 30))
+    const lines = labelLines(node.label, width - 20)
+    const height = Math.max(48, lines.length * 19 + 20)
+    return {...node, w: width, h: height, lines, x: 18 + types.indexOf(node.type) * laneStep, y: 45 + row * rowStep}
   })
   const width = Math.max(360, types.length * laneStep + 12)
   const height = Math.max(160, 60 + Math.max(...rows.values()) * rowStep)
@@ -118,10 +122,10 @@ function plotGraph(graph, visibleIds) {
     const target = plottedById.get(edge.target)
     const forward = source.x <= target.x
     const direction = forward ? 1 : -1
-    const x1 = source.x + (forward ? nodeWidth : 0)
-    const x2 = target.x + (forward ? 0 : nodeWidth)
-    const y1 = source.y + nodeHeight / 2
-    const y2 = target.y + nodeHeight / 2
+    const x1 = source.x + (forward ? source.w : 0)
+    const x2 = target.x + (forward ? 0 : target.w)
+    const y1 = source.y + source.h / 2
+    const y2 = target.y + target.h / 2
     const bend = Math.max(24, Math.abs(x2 - x1) * .35)
     const active = selectedEdge === edge || selected === edge.target || selected === edge.source
     context.globalAlpha = active ? 1 : (selected || selectedEdge ? .13 : (edge.source === 'patient' ? .27 : .7))
@@ -141,7 +145,7 @@ function plotGraph(graph, visibleIds) {
   context.setLineDash([])
   context.globalAlpha = 1
   context.font = '600 14px system-ui'
-  context.fillStyle = '#476364'
+    context.fillStyle = '#aab8d4'
   types.forEach((type, index) => context.fillText(labels[type] || type, 18 + index * laneStep, 24))
   const focusIds = new Set([selected, selectedEdge?.source, selectedEdge?.target])
   if (selected) {
@@ -153,33 +157,34 @@ function plotGraph(graph, visibleIds) {
   for (const node of plotted) {
     const focused = focusIds.has(node.id)
     context.globalAlpha = focused || visibleIds.has(node.id) ? 1 : .4
-    context.fillStyle = focused ? '#d6ebe4' : '#fff'
-    context.strokeStyle = focused ? '#176a61' : '#64817c'
+    context.fillStyle = focused ? '#203b55' : '#121d31'
+    context.strokeStyle = focused ? '#70d8c0' : '#52627f'
     context.lineWidth = focused ? 2 : 1
     context.beginPath()
-    context.roundRect(node.x, node.y, nodeWidth, nodeHeight, 6)
+    context.roundRect(node.x, node.y, node.w, node.h, 10)
     context.fill()
     context.stroke()
-    context.fillStyle = '#152f32'
-    context.font = '13px system-ui'
-    for (const [index, line] of labelLines(node.label).entries()) {
-      context.fillText(line, node.x + 8, node.y + 17 + 16 * index)
+    context.fillStyle = '#edf3ff'
+    context.font = '500 14px Inter, system-ui'
+    for (const [index, line] of node.lines.entries()) {
+      context.fillText(line, node.x + 10, node.y + 20 + 18 * index)
     }
   }
   context.globalAlpha = 1
   element('zoom-level').textContent = Math.round(zoom * 100) + '%'
   element('graph-summary').textContent = graph.nodes.length + ' nós · ' + edges.length + ' relações exibidas de ' + graph.edges.length + '. Clique em um nó para destacar suas conexões.'
 }
-function labelLines(label) {
-  let first = label
-  while (first && context.measureText(first).width > nodeWidth - 16) first = first.slice(0, -1)
-  if (first === label) return [first]
-  const word = first.lastIndexOf(' ')
-  if (word > 0) first = first.slice(0, word)
-  let rest = label.slice(first.length).trimStart()
-  if (context.measureText(rest).width <= nodeWidth - 16) return [first, rest]
-  while (rest && context.measureText(rest + '…').width > nodeWidth - 16) rest = rest.slice(0, -1)
-  return [first, rest + '…']
+function labelLines(label, maxWidth = 270) {
+  const words = label.split(/\s+/)
+  const lines = []
+  let line = ''
+  for (const word of words) {
+    const test = line ? line + ' ' + word : word
+    if (line && context.measureText(test).width > maxWidth) { lines.push(line); line = word }
+    else line = test
+  }
+  if (line) lines.push(line)
+  return lines
 }
 function selectNode(id) {
   selected = selected === id ? null : id
@@ -219,6 +224,8 @@ function draw() {
   const indexed = new Map(graph.nodes.map(node => [node.id, node]))
   const visible = graph.nodes.filter(node => (!type || node.type === type) && node.label.toLowerCase().includes(query))
   const visibleIds = new Set(visible.map(node => node.id))
+  element('entity-count').textContent = String(visible.filter(node => node.type !== 'Patient').length)
+  element('entity-count-panel').textContent = String(visible.filter(node => node.type !== 'Patient').length)
   plotGraph(graph, visibleIds)
   for (const node of visible) {
     const button = add(nodes, 'button', node.label + ' · ' + (labels[node.type] || node.type))
@@ -275,7 +282,7 @@ element('zoom-fit').onclick = () => {
 canvas.onclick = event => {
   const x = event.offsetX / zoom
   const y = event.offsetY / zoom
-  const node = plotted.find(item => item.x <= x && x <= item.x + nodeWidth && item.y <= y && y <= item.y + nodeHeight)
+  const node = plotted.find(item => item.x <= x && x <= item.x + item.w && item.y <= y && y <= item.y + item.h)
   if (node) selectNode(node.id)
 }
 element('extract-form').onsubmit = async event => {
@@ -285,22 +292,34 @@ element('extract-form').onsubmit = async event => {
   const button = element('extract-button')
   if (!text) { status.textContent = 'Digite um texto clínico.'; return }
   button.disabled = true
-  status.textContent = 'Extraindo... o tempo depende do tamanho do texto e do modelo.'
+  status.textContent = 'Preparando estimativa…'
   try {
     const response = await fetch('/api/extract', {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})
     })
     const payload = await response.json()
     if (!response.ok) throw new Error(payload.error || 'Não foi possível extrair o grafo.')
-    graphs = [payload.graph]
+    let progress
+    do {
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      const poll = await fetch('/api/jobs/' + payload.job_id)
+      progress = await poll.json()
+      if (!poll.ok) throw new Error(progress.error || 'Não foi possível consultar a tarefa.')
+      status.textContent = progress.total
+        ? `Processando janela ${progress.completed} de ${progress.total} · ` +
+          (progress.eta_seconds == null ? 'calculando estimativa após a primeira janela…' : `aprox. ${formatEta(progress.eta_seconds)} restantes`)
+        : 'Preparando janelas…'
+      if (progress.error) throw new Error(progress.error)
+    } while (!progress.done)
+    graphs = [progress.graph]
     const cases = element('cases')
     cases.replaceChildren()
     option(cases, 0, payload.graph.case_id)
     cases.value = '0'
     changeCase()
-    const failed = payload.graph.failures?.length || 0
-    const rejected = payload.graph.issues?.length || 0
-    status.textContent = `${payload.graph.nodes.length - 1} entidades, ${payload.graph.edges.length} relações clínicas` +
+    const failed = progress.graph.failures?.length || 0
+    const rejected = progress.graph.issues?.length || 0
+    status.textContent = `${progress.graph.nodes.length - 1} entidades, ${progress.graph.edges.length} relações clínicas` +
       (failed || rejected ? ` · ${failed} janelas com falha · ${rejected} itens rejeitados` : '')
   } catch (error) {
     status.textContent = error.message
@@ -308,6 +327,15 @@ element('extract-form').onsubmit = async event => {
     button.disabled = false
   }
 }
+function formatEta(seconds) {
+  if (seconds < 60) return `${seconds} s`
+  return `${Math.floor(seconds / 60)} min ${seconds % 60} s`
+}
+document.querySelectorAll('[data-panel]').forEach(button => button.onclick = () => {
+  const panel = element(button.dataset.panel)
+  panel.classList.toggle('open')
+})
+document.querySelectorAll('.panel-close').forEach(button => button.onclick = () => button.parentElement.classList.remove('open'))
 changeCase()
 element('zoom-fit').click()
 </script>
