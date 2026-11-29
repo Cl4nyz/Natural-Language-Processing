@@ -1,19 +1,22 @@
 """Servidor local para extrair grafos a partir de texto enviado pelo navegador."""
 
-import json
 import html
+import json
 import threading
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from itertools import combinations
 from pathlib import Path
 from urllib.parse import urlparse
 
+from evaluation import node_jaccard_similarity
 from extraction import VARIANTS, candidates, graph, predict, windows
 
 TEMPLATE = Path(__file__).with_name("explorador.html")
 DEMO_GRAPHS = TEMPLATE.parent.parent / "data" / "processed" / "demo" / "graphs.json"
 MAX_BODY = 100_000
+MAX_CASES = 2
 
 
 def make_handler(model, endpoint, examples):
@@ -24,31 +27,57 @@ def make_handler(model, endpoint, examples):
         with jobs_lock:
             jobs[job_id].update(updates)
 
-    def extract_work(job_id, case, variant):
-        outputs, failures = [], []
-        chunks = list(windows(case["text"]))
+    def extract_work(job_id, cases, variants):
+        tasks = [
+            (case, variant, list(windows(case["text"])))
+            for case in cases
+            for variant in variants
+        ]
+        total = sum(len(chunks) for _, _, chunks in tasks)
         durations = []
-        update_job(job_id, total=len(chunks), completed=0, started=time.monotonic())
-        for offset, chunk in chunks:
-            started = time.monotonic()
-            try:
-                hints = None if variant == "direct" else candidates(chunk)
-                result = predict(endpoint, model, chunk, hints,
-                                 examples if variant == "hybrid_maccrobat" else [])
-            except Exception as error:
-                failures.append({"offset": offset, "error": str(error)})
-            else:
-                outputs.append((offset, chunk, result))
-            durations.append(time.monotonic() - started)
-            update_job(job_id, completed=len(durations),
-                       average_seconds=sum(durations) / len(durations))
-        result = graph(case, outputs)
-        result["failures"] = failures
-        update_job(job_id, done=True, graph=result)
+        results = []
+        update_job(job_id, total=total, completed=0, started=time.monotonic())
+        for case, variant, chunks in tasks:
+            update_job(job_id, current_case=case["case_id"], current_variant=variant)
+            outputs, failures = [], []
+            for offset, chunk in chunks:
+                started = time.monotonic()
+                try:
+                    hints = None if variant == "direct" else candidates(chunk)
+                    result = predict(endpoint, model, chunk, hints,
+                                     examples if variant == "hybrid_maccrobat" else [])
+                except Exception as error:
+                    failures.append({"offset": offset, "error": str(error)})
+                else:
+                    outputs.append((offset, chunk, result))
+                durations.append(time.monotonic() - started)
+                update_job(job_id, completed=len(durations),
+                           average_seconds=sum(durations) / len(durations))
+            result = graph(case, outputs)
+            result["failures"] = failures
+            results.append({"case_id": case["case_id"], "variant": variant, "graph": result})
+        similarities = []
+        graphs_by_key = {
+            (item["case_id"], item["variant"]): item["graph"]
+            for item in results
+        }
+        for variant in variants:
+            for left_case, right_case in combinations(cases, 2):
+                similarities.append({
+                    "variant": variant,
+                    "case_a": left_case["case_id"],
+                    "case_b": right_case["case_id"],
+                    **node_jaccard_similarity(
+                        graphs_by_key[(left_case["case_id"], variant)],
+                        graphs_by_key[(right_case["case_id"], variant)],
+                    ),
+                })
+        update_job(job_id, done=True, results=results, similarities=similarities,
+                   graph=results[0]["graph"] if len(results) == 1 else None)
 
-    def extract(job_id, case, variant):
+    def extract(job_id, cases, variants):
         try:
-            extract_work(job_id, case, variant)
+            extract_work(job_id, cases, variants)
         except Exception as error:
             update_job(job_id, done=True, error=f"Extraction failed: {error}")
 
@@ -73,12 +102,18 @@ def make_handler(model, endpoint, examples):
                     return
                 remaining = max(0, job.get("total", 0) - job.get("completed", 0))
                 average = job.get("average_seconds")
-                self.send_json(200, {
+                response = {
                     "total": job.get("total", 0), "completed": job.get("completed", 0),
+                    "current_case": job.get("current_case"),
+                    "current_variant": job.get("current_variant"),
                     "done": job.get("done", False), "graph": job.get("graph"),
                     "error": job.get("error"),
                     "eta_seconds": round(average * remaining) if average is not None else None,
-                })
+                }
+                if job.get("done"):
+                    response["results"] = job.get("results", [])
+                    response["similarities"] = job.get("similarities", [])
+                self.send_json(200, response)
                 return
             if path not in ("/", "/index.html"):
                 self.send_error(404)
@@ -107,22 +142,56 @@ def make_handler(model, endpoint, examples):
                     self.send_json(400, {"error": f"Send text up to {MAX_BODY // 1000} kB."})
                     return
                 payload = json.loads(self.rfile.read(length))
-                text = payload.get("text", "") if isinstance(payload, dict) else ""
-                if not isinstance(text, str) or not text.strip():
-                    self.send_json(400, {"error": "Enter clinical text to extract a graph."})
+                if not isinstance(payload, dict):
+                    self.send_json(400, {"error": "The request must be a JSON object."})
                     return
-                if len(text) > MAX_BODY:
-                    self.send_json(400, {"error": f"Text must be at most {MAX_BODY // 1000} kB."})
+                if "cases" in payload:
+                    raw_cases = payload["cases"]
+                    variants = payload.get("variants")
+                else:
+                    raw_cases = [{"case_id": "Case 1", "text": payload.get("text", "")}]
+                    variants = [payload.get("variant", "hybrid")]
+                if not isinstance(raw_cases, list) or not 1 <= len(raw_cases) <= MAX_CASES:
+                    self.send_json(400, {"error": f"Provide between 1 and {MAX_CASES} cases."})
                     return
-                variant = payload.get("variant", "hybrid") if isinstance(payload, dict) else "hybrid"
-                if variant not in VARIANTS:
-                    self.send_json(400, {"error": "Choose a valid extraction mode."})
+                if not isinstance(variants, list) or not variants:
+                    self.send_json(400, {"error": "Select at least one processing mode."})
                     return
-                case = {"case_id": "texto-inserido", "article_id": "interativo", "text": text.strip()}
+                if (any(not isinstance(variant, str) or variant not in VARIANTS for variant in variants)
+                        or len(set(variants)) != len(variants)):
+                    self.send_json(400, {"error": "Select valid, non-duplicate processing modes."})
+                    return
+                cases = []
+                case_ids = set()
+                for index, item in enumerate(raw_cases, 1):
+                    if not isinstance(item, dict):
+                        self.send_json(400, {"error": f"Case {index} must be an object with text."})
+                        return
+                    text = item.get("text", "")
+                    if not isinstance(text, str) or not text.strip():
+                        self.send_json(400, {"error": f"Enter text for every case (case {index} is empty)."})
+                        return
+                    if len(text) > MAX_BODY:
+                        self.send_json(400, {"error": f"Each text must be at most {MAX_BODY // 1000} kB."})
+                        return
+                    case_id = item.get("case_id", f"Case {index}")
+                    if not isinstance(case_id, str) or not case_id.strip():
+                        self.send_json(400, {"error": "Case names must be non-empty and unique."})
+                        return
+                    case_id = case_id.strip()
+                    if case_id in case_ids:
+                        self.send_json(400, {"error": "Case names must be non-empty and unique."})
+                        return
+                    case_ids.add(case_id)
+                    cases.append({
+                        "case_id": case_id,
+                        "article_id": f"interactive-{index}",
+                        "text": text.strip(),
+                    })
                 job_id = uuid.uuid4().hex
                 with jobs_lock:
                     jobs[job_id] = {"total": 0, "completed": 0, "done": False}
-                worker = threading.Thread(target=extract, args=(job_id, case, variant), daemon=True)
+                worker = threading.Thread(target=extract, args=(job_id, cases, variants), daemon=True)
                 worker.start()
                 self.send_json(202, {"job_id": job_id})
             except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as error:

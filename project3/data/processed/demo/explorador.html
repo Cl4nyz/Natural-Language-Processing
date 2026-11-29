@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinical knowledge graph explorer</title>
 <style>
-:root { font: 15px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; color: #e9edf7; background: #0b1020; }
+:root { --pane-side-width: min(360px, 30vw); font: 15px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; color: #e9edf7; background: #0b1020; }
 * { box-sizing: border-box; }
 body { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #172341, #0b1020 72%); }
 h1 { margin: 0; font: 650 1.15rem/1.2 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .02em; }
 h2 { font-size: 1rem; margin: 0 0 .75rem; }
 header p { margin: .2rem 0 0; color: #92a0bd; font-size: .8rem; }
 .topbar { position: fixed; z-index: 5; inset: 0 0 auto; min-height: 66px; padding: .8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem; background: #0b1020d9; border-bottom: 1px solid #28334e; backdrop-filter: blur(18px); }
-.topbar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.topbar nav { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .4rem; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: thin; }
 .float-panel { display: none; position: fixed; z-index: 6; top: 82px; left: 16px; width: min(360px, calc(100vw - 32px)); min-width: min(260px, calc(100vw - 32px)); min-height: 140px; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); overflow: auto; resize: both; padding: 1.1rem; border: 1px solid #35415d; border-radius: 16px; background: #111a2bee; box-shadow: 0 20px 70px #0008; backdrop-filter: blur(20px); }
 #extract-form { display: none; gap: .8rem; }
 #filter-panel.open, #detail-panel.open { display: block; }
@@ -22,11 +22,52 @@ header p { margin: .2rem 0 0; color: #92a0bd; font-size: .8rem; }
 .panel-header h2 { margin: 0; }
 .panel-close { border: 0; border-radius: 50%; background: transparent; color: #aab8d4; opacity: .65; font-size: 1rem; line-height: 1; padding: .35rem; }
 .panel-close:hover { opacity: 1; background: #253754; }
-#extract-form { grid-template-rows: auto auto minmax(0, 1fr) auto auto; width: min(440px, calc(100vw - 32px)); height: min(70vh, 640px); min-height: 320px; }
-#extract-form label { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; margin: 0; }
-#clinical-text { width: 100%; height: 100%; min-height: 0; resize: none; font: inherit; }
+#extract-form { grid-template-rows: auto minmax(0, 1fr) auto auto; width: min(560px, calc(100vw - 32px)); height: min(82vh, 760px); min-height: 360px; }
+#clinical-text { width: 100%; height: 100%; min-height: 160px; resize: vertical; font: inherit; }
+#variant-options { display: grid; flex: 0 0 auto; grid-template-columns: repeat(3, max-content); align-items: center; gap: 0 .5rem; min-width: max-content; margin: 0; padding: .1rem .45rem .25rem; border: 1px solid #384661; border-radius: .65rem; }
+#variant-options legend { grid-column: 1 / -1; padding: 0 .2rem; color: #d6deef; font-size: .68rem; line-height: 1.15; }
+#variant-options label { display: flex; align-items: center; gap: .25rem; margin: 0; font-size: .72rem; font-weight: 450; white-space: nowrap; }
+#variant-options input { flex: 0 0 auto; width: .9rem; height: .9rem; margin: 0; padding: 0; accent-color: #70d8c0; }
 #extract-status { margin: .3rem 0 0; color: #afbedb; font-size: .85rem; }
+#split-pane { display: none; position: fixed; z-index: 1; inset: 50% 0 0; border-top: 1px solid #465473; background: #0b1020; }
+#split-pane.open { display: block; }
+#split-pane-header { position: absolute; z-index: 2; inset: 0 0 auto calc(var(--pane-side-width) + 12px); display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 42px; padding: .3rem .6rem; background: #0b1020db; backdrop-filter: blur(12px); }
+#split-pane-header h2 { margin: 0; font-size: .9rem; }
+.split-controls { display: flex; align-items: center; gap: .25rem; }
+.split-controls button { padding: .25rem .45rem; }
+#split-zoom-level { min-width: 4ch; text-align: center; font-size: .75rem; }
+#split-graph-scroll { position: absolute; inset: 42px 0 0 calc(var(--pane-side-width) + 12px); overflow: hidden; }
+#split-graph-scroll[hidden] { display: none; }
+#split-graph { display: block; cursor: grab; touch-action: none; will-change: transform; }
+#split-graph.panning { cursor: grabbing; }
+#split-case-panel { position: absolute; z-index: 2; inset: 48px auto 8px 8px; display: grid; align-content: start; gap: .55rem; width: var(--pane-side-width); overflow: auto; padding: .7rem; border: 1px solid #35415d; border-radius: 12px; background: #111a2bed; }
+#split-case-panel[hidden] { display: none; }
+#split-case-panel p { margin: 0; color: #afbedb; font-size: .8rem; }
+#split-case-panel label { margin: 0; }
+#split-text { width: 100%; height: clamp(80px, 22vh, 260px); min-height: 70px; max-height: 28vh; resize: vertical; font: inherit; }
+#split-status { margin: 0; color: #afbedb; font-size: .85rem; }
+#split-summary { position: absolute; z-index: 2; right: 12px; bottom: 8px; margin: 0; padding: .2rem .5rem; color: #afbedb; background: #0b1020c9; border-radius: .5rem; font-size: .75rem; pointer-events: none; }
+#split-legend { position: absolute; z-index: 2; left: calc(var(--pane-side-width) + 12px); bottom: 8px; margin: 0; padding: .2rem .5rem; color: #aab8d4; background: #0b1020c9; border-radius: .5rem; font-size: .7rem; pointer-events: none; }
+#variant-control { display: none; align-items: center; gap: .35rem; margin: 0; font-size: .8rem; }
+#variant-control.visible { display: flex; }
+#variant-select { padding: .3rem .45rem; }
+#split-similarity { display: none; color: #afbedb; font-size: .8rem; }
+#split-similarity.visible { display: inline; }
+#similarity-disclaimer { display: none; color: #92a0bd; font-size: .7rem; }
+#similarity-disclaimer.visible { display: inline; }
+#highlight-common-control { display: none !important; }
+#highlight-common-control.visible { display: flex !important; }
 .graph-stage { position: fixed; inset: 66px 0 0; }
+body.split-active .graph-stage { bottom: 50%; }
+body.split-active #extract-form { display: grid !important; top: 74px !important; bottom: auto !important; left: 8px !important; right: auto !important; width: var(--pane-side-width) !important; min-width: 0; max-width: var(--pane-side-width); height: calc(50vh - 82px); min-height: 0; max-height: calc(50vh - 82px); resize: none; overflow: auto; padding: .7rem; }
+body.split-active #clinical-text { height: clamp(80px, 22vh, 260px); min-height: 70px; max-height: 28vh; }
+body.split-active #extract-form .panel-close,
+body.split-active .topbar nav [data-panel="extract-form"] { display: none; }
+body.split-active #extract-form .panel-header { cursor: default; touch-action: auto; }
+body.split-active .graph-scroll { left: calc(var(--pane-side-width) + 12px); }
+body.split-active .graph-controls { left: calc(50vw + min(180px, 15vw) + 6px); max-width: calc(100vw - var(--pane-side-width) - 24px); }
+body.split-active .graph-legend { left: calc(var(--pane-side-width) + 12px); }
+body.split-active #split-case-panel { display: grid; }
 .graph-controls { position: absolute; z-index: 2; left: 50%; top: 12px; transform: translateX(-50%); max-width: calc(100vw - 24px); padding: .35rem; border: 1px solid #33405d; border-radius: 14px; background: #111a2bd9; backdrop-filter: blur(16px); }
 .graph-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; align-items: center; }
 .graph-toolbar label { display: flex; align-items: center; margin-left: .5rem; }
@@ -50,6 +91,7 @@ blockquote { margin: 1rem 0; border-left: .25rem solid #24776b; padding-left: .8
 details p { white-space: pre-wrap; overflow-wrap: anywhere; }
 blockquote { border-color: #70d8c0; }
 @media (max-width: 700px) {
+  :root { --pane-side-width: min(250px, max(128px, 38vw)); }
   .topbar { padding: .55rem .65rem; }
   .topbar h1 { font-size: 1rem; }
   .topbar p { display: none; }
@@ -58,8 +100,20 @@ blockquote { border-color: #70d8c0; }
   .graph-controls { top: 10px; }
   .graph-legend { left: 8px; max-width: calc(100vw - 16px); font-size: .7rem; }
   #graph-summary { bottom: 40px; }
-  #extract-form { height: min(68vh, 600px); min-height: 260px; }
+  #extract-form { height: min(82vh, 720px); min-height: 340px; }
   .float-panel { max-height: calc(100vh - 88px); padding: .85rem; }
+  #split-pane-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title remove" "controls controls"; row-gap: .1rem; min-height: 60px; padding: .2rem .4rem; }
+  #split-pane-header h2 { grid-area: title; min-width: 0; overflow: hidden; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+  .split-controls { grid-area: controls; justify-content: flex-start; gap: .1rem; }
+  .split-controls button, #remove-second-case { padding: .2rem .3rem; font-size: .68rem; }
+  #remove-second-case { grid-area: remove; }
+  #split-graph-scroll { top: 60px; }
+  #split-case-panel { inset: 66px auto 6px 4px; padding: .4rem; gap: .35rem; }
+  #split-text { height: 18vh; min-height: 64px; max-height: 24vh; padding: .4rem; }
+  body.split-active #extract-form { top: 70px !important; height: calc(50vh - 76px); max-height: calc(50vh - 76px); padding: .45rem; gap: .45rem; }
+  body.split-active #clinical-text { height: 18vh; min-height: 64px; max-height: 24vh; padding: .4rem; }
+  body.split-active .graph-controls { left: calc(50vw + min(125px, 19vw) + 6px); }
+  #split-text { min-height: 90px; }
 }
 @media (max-width: 430px) {
   .topbar { padding: .4rem; gap: .3rem; }
@@ -70,23 +124,22 @@ blockquote { border-color: #70d8c0; }
 </style>
 </head>
 <body>
-<header class="topbar"><div><h1>Graphia</h1><p>Clinical evidence explorer</p></div><nav><button type="button" data-panel="extract-form">New text</button><button type="button" data-panel="filter-panel">Filters</button><button type="button" data-panel="detail-panel">Entities <span id="entity-count">0</span></button></nav></header>
+<header class="topbar"><div><h1>Graph Generator</h1><p>Clinical evidence explorer</p></div><nav><button id="split-toggle" type="button" aria-pressed="false">Compare two cases</button>
+  <fieldset id="variant-options" aria-label="Processing modes">
+    <legend>Processing modes</legend>
+    <label title="Direct extraction"><input type="checkbox" form="extract-form" value="direct" checked> Direct</label>
+    <label title="Hybrid with syntactic candidates"><input type="checkbox" form="extract-form" value="hybrid" checked> Hybrid</label>
+    <label title="Hybrid with MACCROBAT examples"><input type="checkbox" form="extract-form" value="hybrid_maccrobat" checked> MACCROBAT</label>
+  </fieldset>
+  <button type="button" data-panel="extract-form">New text</button><button type="button" data-panel="filter-panel">Filters</button><button type="button" data-panel="detail-panel">Entities <span id="entity-count">0</span></button></nav></header>
 <form id="extract-form" class="float-panel " aria-label="Clinical text input">
   <div class="panel-header"><h2>New case</h2><button class="panel-close" type="button" aria-label="Close panel">×</button></div>
-  <label>Extraction mode
-    <select id="variant">
-      <option value="direct">Direct</option>
-      <option value="hybrid" selected>Hybrid (syntactic candidates)</option>
-      <option value="hybrid_maccrobat">Hybrid + MACCROBAT examples</option>
-    </select>
-  </label>
-  <label>Clinical text to extract <textarea id="clinical-text" placeholder="Paste or type a clinical case..."></textarea></label>
+  <label>Clinical text · Case 1<textarea id="clinical-text" placeholder="Paste or type a clinical case..."></textarea></label>
   <button id="extract-button" type="submit">Extract graph</button>
   <p id="extract-status" role="status" aria-live="polite">Preprocessed example loaded. Edit the text to start another extraction.</p>
 </form>
 <div id="filter-panel" class="float-panel">
   <div class="panel-header"><h2>Filters</h2><button class="panel-close" type="button" aria-label="Close panel">×</button></div>
-  <label>Case <select id="cases"></select></label>
   <label>Entity type <select id="types"></select></label>
   <label>Search mentions <input id="query" type="search"></label>
   <label class="check"><input id="patient-edges" type="checkbox" checked> Patient links</label>
@@ -98,6 +151,10 @@ blockquote { border-color: #70d8c0; }
     <output id="zoom-level" aria-label="Zoom"></output>
     <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
     <button id="zoom-fit" type="button" title="Center the graph at 80% width">Center graph</button>
+    <label id="variant-control">Mode <select id="variant-select" aria-label="Processing mode"></select></label>
+    <span id="split-similarity"></span>
+    <span id="similarity-disclaimer">Descriptive only; not a treatment recommendation. Clinical review required.</span>
+    <label id="highlight-common-control"><input id="highlight-common" type="checkbox"> Highlight common nodes</label>
   </div>
   </div>
   <div class="graph-scroll" id="graph-scroll" tabindex="0" aria-label="Graph viewport">
@@ -105,6 +162,29 @@ blockquote { border-color: #70d8c0; }
   </div>
   <p class="graph-legend" id="graph-summary"></p>
   <p class="graph-legend">Solid line = confirmed · dashed = uncertain · dotted = negated</p>
+</section>
+<section id="split-pane" aria-label="Second clinical case graph">
+  <div id="split-pane-header">
+    <h2>Case 2 · <span id="split-mode-label">Enter a second case</span></h2>
+    <div class="split-controls">
+      <button id="split-zoom-out" type="button" aria-label="Zoom out lower graph">−</button>
+      <output id="split-zoom-level" aria-label="Lower graph zoom"></output>
+      <button id="split-zoom-in" type="button" aria-label="Zoom in lower graph">+</button>
+      <button id="split-zoom-fit" type="button" aria-label="Center lower graph">Center</button>
+    </div>
+    <button id="remove-second-case" type="button">Remove second case</button>
+  </div>
+  <div id="split-graph-scroll" hidden>
+    <canvas id="split-graph" role="img" aria-label="Second directed graph. Drag to move, use the mouse wheel to zoom, and click nodes to highlight."></canvas>
+  </div>
+  <div id="split-case-panel">
+    <p>The upper graph will use the text in the New text panel. Both cases are processed in the selected modes.</p>
+    <label>Clinical text · Case 2<textarea id="split-text" form="extract-form" placeholder="Enter a second clinical case to compare..."></textarea></label>
+    <button id="split-submit" type="submit" form="extract-form">Extract both cases</button>
+    <p id="split-status" role="status" aria-live="polite"></p>
+  </div>
+  <p id="split-summary"></p>
+  <p id="split-legend">Solid line = confirmed · dashed = uncertain · dotted = negated</p>
 </section>
 <aside id="detail-panel" class="float-panel detail-panel"><div class="panel-header"><h2>Entities <span id="entity-count-panel">0</span></h2><button class="panel-close" type="button" aria-label="Close panel">×</button></div><div id="nodes"></div><h2>Relationships</h2><div id="edges" aria-live="polite"></div><h2>Evidence</h2><div id="evidence" aria-live="polite"></div><details><summary>Original case</summary><p id="source"></p></details></aside>
 <script type="application/json" id="graphs">[{"case_id": "PMC4073451_01", "article_id": "PMC4073451", "text": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "original_start": 263, "nodes": [{"id": "patient", "type": "Patient", "label": "Patient"}, {"id": "n1", "type": "Exam", "label": "extraoral view", "span": [4, 18], "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"id": "n2", "type": "Finding", "label": "slight swelling", "span": [26, 41], "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"id": "n3", "type": "Anatomy", "label": "right mandible", "span": [55, 69], "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"id": "n4", "type": "Exam", "label": "intraoral examination", "span": [78, 99], "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"id": "n5", "type": "Finding", "label": "alterations", "span": [110, 121], "status": "negated", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"id": "n6", "type": "Anatomy", "label": "oral mucosa", "span": [125, 136], "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}], "edges": [{"source": "patient", "target": "n1", "type": "UNDERWENT_EXAM", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "patient", "target": "n2", "type": "HAS_FINDING", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "patient", "target": "n3", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "patient", "target": "n4", "type": "UNDERWENT_EXAM", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "patient", "target": "n5", "type": "HAS_FINDING", "status": "negated", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "patient", "target": "n6", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "n1", "target": "n2", "type": "REVEALS", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "n2", "target": "n3", "type": "LOCATED_AT", "status": "confirmed", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "n4", "target": "n5", "type": "REVEALS", "status": "negated", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}, {"source": "n5", "target": "n6", "type": "LOCATED_AT", "status": "negated", "evidence": "The extraoral view showed slight swelling in region of right mandible and the intraoral examination showed no alterations in oral mucosa.", "evidence_span": [0, 137]}], "issues": []}]</script>
@@ -115,12 +195,22 @@ if (graphs[0]?.text) element('clinical-text').value = graphs[0].text
 const labels = {Patient:'Patient', Diagnosis:'Diagnosis', Exam:'Exam', ExamResult:'Exam result',
   Finding:'Finding', Outcome:'Outcome', Anatomy:'Anatomy', Treatment:'Treatment', Symptom:'Symptom',
   confirmed:'Confirmed', uncertain:'Uncertain', negated:'Negated'}
+const variantNames = {
+  direct:'Direct',
+  hybrid:'Hybrid',
+  hybrid_maccrobat:'Hybrid + MACCROBAT'
+}
+let batchResults = []
+let batchSimilarities = []
+let selectedVariant = graphs[0]?.variant || ''
 let selected = null
 let selectedEdge = null
+let splitSelected = null
+let splitSelectedEdge = null
+let splitMode = false
 const canvas = element('graph')
 const context = canvas.getContext('2d')
-const nodeWidth = 156
-const nodeHeight = 43
+const splitCanvas = element('split-graph')
 const laneStep = 350
 const rowStep = 120
 const minZoom = .05
@@ -128,28 +218,40 @@ let zoom = 1
 let panX = 0
 let panY = 0
 let plotted = []
-function plotGraph(graph, visibleIds) {
+let splitZoom = 1
+let splitPanX = 0
+let splitPanY = 0
+let splitPlotted = []
+function plotGraph(graph, visibleIds, targetCanvas = canvas, view = {}) {
+  const drawing = targetCanvas.getContext('2d')
+  const viewZoom = view.zoom ?? zoom
+  const viewPanX = view.panX ?? panX
+  const viewPanY = view.panY ?? panY
+  const viewSelected = view.selected !== undefined ? view.selected : selected
+  const viewSelectedEdge = view.selectedEdge !== undefined ? view.selectedEdge : selectedEdge
+  const sharedNodes = view.sharedNodes || new Set()
+  const highlightCommon = view.highlightCommon || false
   const types = [...new Set(graph.nodes.map(node => node.type))]
   const rows = new Map()
-  plotted = graph.nodes.map(node => {
+  const points = graph.nodes.map(node => {
     const row = rows.get(node.type) || 0
     rows.set(node.type, row + 1)
-    context.font = '500 14px Inter, system-ui'
-    const width = Math.min(300, Math.max(136, context.measureText(node.label).width + 30))
-    const lines = labelLines(node.label, width - 20)
+    drawing.font = '500 14px Inter, system-ui'
+    const width = Math.min(300, Math.max(136, drawing.measureText(node.label).width + 30))
+    const lines = labelLines(node.label, width - 20, drawing)
     const height = Math.max(48, lines.length * 19 + 20)
     return {...node, w: width, h: height, lines, x: 18 + types.indexOf(node.type) * laneStep, y: 45 + row * rowStep}
   })
   const width = Math.max(360, types.length * laneStep + 12)
   const height = Math.max(160, 60 + Math.max(...rows.values()) * rowStep)
   const ratio = window.devicePixelRatio || 1
-  canvas.style.width = Math.round(width * zoom) + 'px'
-  canvas.style.height = Math.round(height * zoom) + 'px'
-  canvas.width = Math.round(width * zoom * ratio)
-  canvas.height = Math.round(height * zoom * ratio)
-  applyPan()
-  context.setTransform(zoom * ratio, 0, 0, zoom * ratio, 0, 0)
-  const plottedById = new Map(plotted.map(node => [node.id, node]))
+  targetCanvas.style.width = Math.round(width * viewZoom) + 'px'
+  targetCanvas.style.height = Math.round(height * viewZoom) + 'px'
+  targetCanvas.width = Math.round(width * viewZoom * ratio)
+  targetCanvas.height = Math.round(height * viewZoom * ratio)
+  targetCanvas.style.transform = `translate3d(${viewPanX}px, ${viewPanY}px, 0)`
+  drawing.setTransform(viewZoom * ratio, 0, 0, viewZoom * ratio, 0, 0)
+  const plottedById = new Map(points.map(node => [node.id, node]))
   const patientEdges = element('patient-edges').checked
   const states = {confirmed: '#226d64', uncertain: '#9a5c15', negated: '#a32943'}
   const edges = graph.edges.filter(edge => patientEdges || edge.source !== 'patient')
@@ -163,60 +265,65 @@ function plotGraph(graph, visibleIds) {
     const y1 = source.y + source.h / 2
     const y2 = target.y + target.h / 2
     const bend = Math.max(24, Math.abs(x2 - x1) * .35)
-    const active = selectedEdge === edge || selected === edge.target || selected === edge.source
-    context.globalAlpha = active ? 1 : (selected || selectedEdge ? .13 : (edge.source === 'patient' ? .27 : .7))
-    context.strokeStyle = context.fillStyle = states[edge.status] || '#4b6061'
-    context.lineWidth = active ? 2.6 : 1.4
-    context.setLineDash(edge.status === 'negated' ? [2, 4] : edge.status === 'uncertain' ? [7, 4] : [])
-    context.beginPath()
-    context.moveTo(x1, y1)
-    context.bezierCurveTo(x1+bend*direction, y1, x2-bend*direction, y2, x2, y2)
-    context.stroke()
-    context.beginPath()
-    context.moveTo(x2, y2)
-    context.lineTo(x2-7*direction, y2-4)
-    context.lineTo(x2-7*direction, y2+4)
-    context.fill()
+    const active = viewSelectedEdge === edge || viewSelected === edge.target || viewSelected === edge.source
+    drawing.globalAlpha = active ? 1 : (viewSelected || viewSelectedEdge ? .13 : (edge.source === 'patient' ? .27 : .7))
+    drawing.strokeStyle = drawing.fillStyle = states[edge.status] || '#4b6061'
+    drawing.lineWidth = active ? 2.6 : 1.4
+    drawing.setLineDash(edge.status === 'negated' ? [2, 4] : edge.status === 'uncertain' ? [7, 4] : [])
+    drawing.beginPath()
+    drawing.moveTo(x1, y1)
+    drawing.bezierCurveTo(x1+bend*direction, y1, x2-bend*direction, y2, x2, y2)
+    drawing.stroke()
+    drawing.beginPath()
+    drawing.moveTo(x2, y2)
+    drawing.lineTo(x2-7*direction, y2-4)
+    drawing.lineTo(x2-7*direction, y2+4)
+    drawing.fill()
   }
-  context.setLineDash([])
-  context.globalAlpha = 1
-  context.font = '600 14px system-ui'
-    context.fillStyle = '#aab8d4'
-  types.forEach((type, index) => context.fillText(labels[type] || type, 18 + index * laneStep, 24))
-  const focusIds = new Set([selected, selectedEdge?.source, selectedEdge?.target])
-  if (selected) {
+  drawing.setLineDash([])
+  drawing.globalAlpha = 1
+  drawing.font = '600 14px system-ui'
+  drawing.fillStyle = '#aab8d4'
+  types.forEach((type, index) => drawing.fillText(labels[type] || type, 18 + index * laneStep, 24))
+  const focusIds = new Set([viewSelected, viewSelectedEdge?.source, viewSelectedEdge?.target])
+  if (viewSelected) {
     for (const edge of edges) {
-      if (edge.source === selected) focusIds.add(edge.target)
-      if (edge.target === selected) focusIds.add(edge.source)
+      if (edge.source === viewSelected) focusIds.add(edge.target)
+      if (edge.target === viewSelected) focusIds.add(edge.source)
     }
   }
-  for (const node of plotted) {
+  for (const node of points) {
     const focused = focusIds.has(node.id)
-    context.globalAlpha = focused || visibleIds.has(node.id) ? 1 : .4
-    context.fillStyle = focused ? '#203b55' : '#121d31'
-    context.strokeStyle = focused ? '#70d8c0' : '#52627f'
-    context.lineWidth = focused ? 2 : 1
-    context.beginPath()
-    context.roundRect(node.x, node.y, node.w, node.h, 10)
-    context.fill()
-    context.stroke()
-    context.fillStyle = '#edf3ff'
-    context.font = '500 14px Inter, system-ui'
+    const common = highlightCommon && sharedNodes.has(nodeSignature(node))
+    drawing.globalAlpha = focused || visibleIds.has(node.id) ? 1 : .4
+    drawing.fillStyle = focused ? '#203b55' : common ? '#493b20' : '#121d31'
+    drawing.strokeStyle = common ? '#ffd166' : focused ? '#70d8c0' : '#52627f'
+    drawing.lineWidth = focused || common ? 2 : 1
+    drawing.beginPath()
+    drawing.roundRect(node.x, node.y, node.w, node.h, 10)
+    drawing.fill()
+    drawing.stroke()
+    drawing.fillStyle = '#edf3ff'
+    drawing.font = '500 14px Inter, system-ui'
     for (const [index, line] of node.lines.entries()) {
-      context.fillText(line, node.x + 10, node.y + 20 + 18 * index)
+      drawing.fillText(line, node.x + 10, node.y + 20 + 18 * index)
     }
   }
-  context.globalAlpha = 1
-  element('zoom-level').textContent = Math.round(zoom * 100) + '%'
-  element('graph-summary').textContent = graph.nodes.length + ' nodes · ' + edges.length + ' of ' + graph.edges.length + ' relationships shown. Click a node to highlight its connections.'
+  drawing.globalAlpha = 1
+  if (view.zoomOutput) view.zoomOutput.textContent = Math.round(viewZoom * 100) + '%'
+  if (view.summaryElement) {
+    view.summaryElement.textContent = graph.nodes.length + ' nodes · ' + edges.length +
+      ' of ' + graph.edges.length + ' relationships shown. Click a node to highlight its connections.'
+  }
+  return points
 }
-function labelLines(label, maxWidth = 270) {
+function labelLines(label, maxWidth = 270, drawing = context) {
   const words = label.split(/\s+/)
   const lines = []
   let line = ''
   for (const word of words) {
     const test = line ? line + ' ' + word : word
-    if (line && context.measureText(test).width > maxWidth) { lines.push(line); line = word }
+    if (line && drawing.measureText(test).width > maxWidth) { lines.push(line); line = word }
     else line = test
   }
   if (line) lines.push(line)
@@ -236,6 +343,25 @@ function add(parent, tag, text) {
 function option(select, value, label) {
   add(select, 'option', label).value = value
 }
+function nodeSignature(node) {
+  return JSON.stringify([
+    node.type,
+    node.label.trim().split(/\s+/).join(' ').toLowerCase(),
+    node.status ?? null
+  ])
+}
+function sharedNodeSignatures(left, right) {
+  const leftSignatures = new Set(left.nodes
+    .filter(node => node.type !== 'Patient')
+    .map(nodeSignature))
+  return new Set(right.nodes
+    .filter(node => node.type !== 'Patient')
+    .map(nodeSignature)
+    .filter(signature => leftSignatures.has(signature)))
+}
+function resultGraph(caseId, variant = selectedVariant) {
+  return batchResults.find(item => item.case_id === caseId && item.variant === variant)?.graph
+}
 function showEvidence(claim, title) {
   const panel = element('evidence')
   panel.replaceChildren()
@@ -248,7 +374,7 @@ function showEvidence(claim, title) {
   if (claim.evidence) add(panel, 'blockquote', claim.evidence)
 }
 function draw() {
-  const graph = graphs[Number(element('cases').value)]
+  const graph = graphs[0]
   if (!graph) return
   const query = element('query').value.trim().toLowerCase()
   const type = element('types').value
@@ -262,7 +388,14 @@ function draw() {
   const visibleIds = new Set(visible.map(node => node.id))
   element('entity-count').textContent = String(visible.filter(node => node.type !== 'Patient').length)
   element('entity-count-panel').textContent = String(visible.filter(node => node.type !== 'Patient').length)
-  plotGraph(graph, visibleIds)
+  const otherGraph = splitMode ? resultGraph('Case 2') : null
+  const common = otherGraph ? sharedNodeSignatures(graph, otherGraph) : new Set()
+  plotted = plotGraph(graph, visibleIds, canvas, {
+    zoom, panX, panY, selected, selectedEdge, sharedNodes: common,
+    highlightCommon: splitMode && element('highlight-common').checked,
+    zoomOutput: element('zoom-level'),
+    summaryElement: element('graph-summary')
+  })
   for (const node of visible) {
     const button = add(nodes, 'button', node.label + ' · ' + (labels[node.type] || node.type))
     button.setAttribute('aria-pressed', String(selected === node.id))
@@ -297,17 +430,112 @@ function draw() {
 function changeCase() {
   selected = null
   selectedEdge = null
+  const graph = graphs[0]
   const types = element('types')
   types.replaceChildren()
-  option(types, '', 'Todos')
-  const graph = graphs[Number(element('cases').value)]
+  option(types, '', 'All types')
   for (const type of new Set(graph?.nodes.map(node => node.type))) option(types, type, labels[type] || type)
   centerGraph()
 }
-graphs.forEach((graph, index) => option(element('cases'), index, graph.case_id))
-element('cases').onchange = changeCase
 element('types').onchange = element('query').oninput = () => { selected = null; selectedEdge = null; draw() }
 element('patient-edges').onchange = draw
+function drawSplitGraph() {
+  const graph = resultGraph('Case 2')
+  if (!graph || splitScroll.hidden) return
+  const primary = resultGraph('Case 1')
+  const common = primary ? sharedNodeSignatures(primary, graph) : new Set()
+  splitPlotted = plotGraph(graph, new Set(graph.nodes.map(node => node.id)), splitCanvas, {
+    zoom: splitZoom, panX: splitPanX, panY: splitPanY,
+    selected: splitSelected, selectedEdge: splitSelectedEdge,
+    sharedNodes: common, highlightCommon: element('highlight-common').checked,
+    zoomOutput: element('split-zoom-level'),
+    summaryElement: element('split-summary')
+  })
+}
+function updateSplitSimilarity() {
+  const result = batchSimilarities.find(item =>
+    item.variant === selectedVariant && item.case_a === 'Case 1' && item.case_b === 'Case 2')
+  const output = element('split-similarity')
+  const highlight = element('highlight-common-control')
+  const disclaimer = element('similarity-disclaimer')
+  if (!splitMode || !result) {
+    output.classList.remove('visible')
+    highlight.classList.remove('visible')
+    disclaimer.classList.remove('visible')
+    return
+  }
+  output.textContent = result.similarity == null
+    ? 'Similarity: N/A (no entities)'
+    : `Similarity: ${(result.similarity * 100).toFixed(1)}% · ${result.shared_nodes}/${result.union_nodes} common`
+  output.classList.add('visible')
+  highlight.classList.add('visible')
+  disclaimer.classList.add('visible')
+}
+function updateVariantOptions() {
+  const variants = [...new Set(batchResults.map(item => item.variant))]
+  const select = element('variant-select')
+  select.replaceChildren()
+  for (const variant of variants) option(select, variant, variantNames[variant] || variant)
+  const control = element('variant-control')
+  control.classList.toggle('visible', variants.length > 0)
+  if (!variants.length) return
+  if (!variants.includes(selectedVariant)) selectedVariant = variants[0]
+  select.value = selectedVariant
+}
+function selectVariant(variant) {
+  selectedVariant = variant
+  const graph = resultGraph('Case 1')
+  if (graph) {
+    graphs = [graph]
+    changeCase()
+  }
+  splitSelected = null
+  splitSelectedEdge = null
+  updateSplitSimilarity()
+  if (splitMode && resultGraph('Case 2')) {
+    element('split-mode-label').textContent = variantNames[selectedVariant] || selectedVariant
+    centerSplitGraph()
+  }
+}
+element('variant-select').onchange = event => selectVariant(event.target.value)
+element('highlight-common').onchange = () => {
+  draw()
+  if (splitMode && resultGraph('Case 2')) drawSplitGraph()
+}
+function setSplitMode(open) {
+  splitMode = open
+  document.body.classList.toggle('split-active', open)
+  element('split-pane').classList.toggle('open', open)
+  element('split-toggle').setAttribute('aria-pressed', String(open))
+  element('extract-button').textContent = open ? 'Extract both cases' : 'Extract graph'
+  if (open && resultGraph('Case 2')) {
+    element('split-graph-scroll').hidden = false
+    element('split-mode-label').textContent = variantNames[selectedVariant] || selectedVariant
+    updateSplitSimilarity()
+    centerGraph()
+    centerSplitGraph()
+  } else if (open) {
+    element('split-graph-scroll').hidden = true
+    element('split-similarity').classList.remove('visible')
+    element('highlight-common-control').classList.remove('visible')
+    element('similarity-disclaimer').classList.remove('visible')
+    centerGraph()
+    element('split-text').focus()
+  } else {
+    element('split-similarity').classList.remove('visible')
+    element('highlight-common-control').classList.remove('visible')
+    element('similarity-disclaimer').classList.remove('visible')
+    centerGraph()
+  }
+}
+element('split-toggle').onclick = () => setSplitMode(!splitMode)
+element('remove-second-case').onclick = () => {
+  element('split-text').value = ''
+  batchResults = batchResults.filter(item => item.case_id !== 'Case 2')
+  batchSimilarities = []
+  updateVariantOptions()
+  setSplitMode(false)
+}
 function zoomAt(nextZoom, clientX, clientY) {
   const view = graphScroll
   const rect = view.getBoundingClientRect()
@@ -327,7 +555,7 @@ function applyPan() {
 element('zoom-out').onclick = () => zoomAt(zoom / 1.25)
 element('zoom-in').onclick = () => zoomAt(zoom * 1.25)
 function centerGraph() {
-  const graph = graphs[Number(element('cases').value)]
+  const graph = graphs[0]
   if (!graph) return
   const types = new Set(graph.nodes.map(node => node.type))
   const width = Math.max(360, types.size * laneStep + 12)
@@ -344,6 +572,39 @@ const graphScroll = element('graph-scroll')
 graphScroll.addEventListener('wheel', event => {
   event.preventDefault()
   zoomAt(zoom * Math.exp(-event.deltaY * .001), event.clientX, event.clientY)
+}, {passive: false})
+function zoomSplitAt(nextZoom, clientX, clientY) {
+  const rect = splitScroll.getBoundingClientRect()
+  const focusX = clientX ?? rect.left + splitScroll.clientWidth / 2
+  const focusY = clientY ?? rect.top + splitScroll.clientHeight / 2
+  const graphX = (focusX - rect.left - splitPanX) / splitZoom
+  const graphY = (focusY - rect.top - splitPanY) / splitZoom
+  splitZoom = Math.max(minZoom, Math.min(2.5, nextZoom))
+  drawSplitGraph()
+  splitPanX = focusX - rect.left - graphX * splitZoom
+  splitPanY = focusY - rect.top - graphY * splitZoom
+  splitCanvas.style.transform = `translate3d(${splitPanX}px, ${splitPanY}px, 0)`
+}
+function centerSplitGraph() {
+  const graph = resultGraph('Case 2')
+  if (!graph || splitScroll.hidden) return
+  const types = new Set(graph.nodes.map(node => node.type))
+  const width = Math.max(360, types.size * laneStep + 12)
+  splitZoom = Math.max(minZoom, Math.min(1, splitScroll.clientWidth * .8 / width))
+  splitPanX = 0
+  splitPanY = 0
+  drawSplitGraph()
+  splitPanX = (splitScroll.clientWidth - splitCanvas.offsetWidth) / 2
+  splitPanY = (splitScroll.clientHeight - splitCanvas.offsetHeight) / 2
+  splitCanvas.style.transform = `translate3d(${splitPanX}px, ${splitPanY}px, 0)`
+}
+element('split-zoom-out').onclick = () => zoomSplitAt(splitZoom / 1.25)
+element('split-zoom-in').onclick = () => zoomSplitAt(splitZoom * 1.25)
+element('split-zoom-fit').onclick = centerSplitGraph
+const splitScroll = element('split-graph-scroll')
+splitScroll.addEventListener('wheel', event => {
+  event.preventDefault()
+  zoomSplitAt(splitZoom * Math.exp(-event.deltaY * .001), event.clientX, event.clientY)
 }, {passive: false})
 let panStart = null
 let suppressClick = false
@@ -384,59 +645,144 @@ canvas.onclick = event => {
   const node = plotted.find(item => item.x <= x && x <= item.x + item.w && item.y <= y && y <= item.y + item.h)
   if (node) selectNode(node.id)
 }
+let splitPanStart = null
+let suppressSplitClick = false
+splitCanvas.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return
+  splitPanStart = {id: event.pointerId, x: event.clientX, y: event.clientY,
+    panX: splitPanX, panY: splitPanY, moved: false}
+  event.preventDefault()
+})
+window.addEventListener('pointermove', event => {
+  if (!splitPanStart || event.pointerId !== splitPanStart.id) return
+  const dx = event.clientX - splitPanStart.x
+  const dy = event.clientY - splitPanStart.y
+  if (Math.abs(dx) + Math.abs(dy) > 4) {
+    splitPanStart.moved = true
+    splitCanvas.classList.add('panning')
+  }
+  if (splitPanStart.moved) {
+    splitPanX = splitPanStart.panX + dx
+    splitPanY = splitPanStart.panY + dy
+    splitCanvas.style.transform = `translate3d(${splitPanX}px, ${splitPanY}px, 0)`
+  }
+})
+function finishSplitPan(event) {
+  if (!splitPanStart || event.pointerId !== splitPanStart.id) return
+  suppressSplitClick = splitPanStart.moved
+  if (suppressSplitClick) setTimeout(() => { suppressSplitClick = false }, 100)
+  splitPanStart = null
+  splitCanvas.classList.remove('panning')
+}
+window.addEventListener('pointerup', finishSplitPan)
+window.addEventListener('pointercancel', finishSplitPan)
+splitCanvas.onclick = event => {
+  if (suppressSplitClick) { suppressSplitClick = false; return }
+  const rect = splitCanvas.getBoundingClientRect()
+  const x = (event.clientX - rect.left) / splitZoom
+  const y = (event.clientY - rect.top) / splitZoom
+  const node = splitPlotted.find(item =>
+    item.x <= x && x <= item.x + item.w && item.y <= y && y <= item.y + item.h)
+  if (!node) return
+  splitSelected = splitSelected === node.id ? null : node.id
+  splitSelectedEdge = null
+  drawSplitGraph()
+}
 element('extract-form').onsubmit = async event => {
   event.preventDefault()
-  const text = element('clinical-text').value.trim()
-  const status = element('extract-status')
+  const status = element(splitMode ? 'split-status' : 'extract-status')
   const button = element('extract-button')
-  const variant = element('variant')
-  if (!text) { status.textContent = 'Enter clinical text.'; return }
+  const caseFields = [element('clinical-text')]
+  if (splitMode) caseFields.push(element('split-text'))
+  const cases = caseFields.map((field, index) => ({case_id: `Case ${index + 1}`, text: field.value.trim()}))
+  const variants = [...element('variant-options').querySelectorAll('input:checked')]
+    .map(input => input.value)
+  if (cases.some(item => !item.text)) {
+    status.textContent = splitMode
+      ? 'Enter text for both cases before comparing.'
+      : 'Enter clinical text to extract a graph.'
+    return
+  }
+  if (!variants.length) {
+    status.textContent = 'Select at least one processing mode.'
+    return
+  }
   button.disabled = true
-  variant.disabled = true
+  element('split-submit').disabled = true
+  element('split-toggle').disabled = true
+  element('remove-second-case').disabled = true
+  element('variant-options').disabled = true
+  caseFields.forEach(field => { field.disabled = true })
   status.textContent = 'Sending text for extraction…'
   try {
     const response = await fetch('/api/extract', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({text, variant: variant.value})
+      body: JSON.stringify({cases, variants})
     })
     const payload = await responseJson(response)
-    if (!response.ok) throw new Error(payload.error || 'Could not extract the graph.')
-    let graph = payload.graph
-    if (!graph) {
-      if (typeof payload.job_id !== 'string' || !payload.job_id) throw new Error('Invalid response when starting extraction.')
-      let progress
-      do {
-        await new Promise(resolve => setTimeout(resolve, 1000))
-        const poll = await fetch('/api/jobs/' + payload.job_id)
-        progress = await responseJson(poll)
-        if (!poll.ok) throw new Error(progress.error || 'Could not retrieve extraction progress.')
-        if (typeof progress.done !== 'boolean') throw new Error('Invalid progress response.')
-        status.textContent = progress.total
-          ? `Processing window ${progress.completed} of ${progress.total} · ` +
-            (progress.eta_seconds == null ? 'calculating estimate after the first window…' : `about ${formatEta(progress.eta_seconds)} remaining`)
-          : 'Preparing windows…'
-        if (progress.error) throw new Error(progress.error)
-      } while (!progress.done)
-      graph = progress.graph
+    if (!response.ok) throw new Error(payload.error || 'Could not start graph extraction.')
+    if (typeof payload.job_id !== 'string' || !payload.job_id) {
+      throw new Error('Invalid response when starting extraction.')
     }
-    if (!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges)) {
-      throw new Error('The server response does not contain a valid graph.')
+    let progress
+    do {
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      const poll = await fetch('/api/jobs/' + payload.job_id)
+      progress = await responseJson(poll)
+      if (!poll.ok) throw new Error(progress.error || 'Could not retrieve extraction progress.')
+      if (typeof progress.done !== 'boolean') throw new Error('Invalid progress response.')
+      status.textContent = progress.total
+        ? `Processing window ${progress.completed} of ${progress.total}` +
+          (progress.current_case ? ` · ${progress.current_case} · ${variantNames[progress.current_variant] || progress.current_variant}` : '') +
+          ' · ' +
+          (progress.eta_seconds == null ? 'calculating estimate after the first window…' : `about ${formatEta(progress.eta_seconds)} remaining`)
+        : 'Preparing cases and windows…'
+      if (progress.error) throw new Error(progress.error)
+    } while (!progress.done)
+    if (!Array.isArray(progress.results) || !Array.isArray(progress.similarities)) {
+      throw new Error('The server response does not contain valid comparison results.')
     }
-    graphs = [graph]
-    const cases = element('cases')
-    cases.replaceChildren()
-    option(cases, 0, graph.case_id)
-    cases.value = '0'
+    batchResults = progress.results
+    batchSimilarities = progress.similarities
+    if (!batchResults.length || batchResults.some(item =>
+      !item.graph || !Array.isArray(item.graph.nodes) || !Array.isArray(item.graph.edges))) {
+      throw new Error('The server response contains an invalid graph.')
+    }
+    selectedVariant = variants.includes(selectedVariant) ? selectedVariant : variants[0]
+    updateVariantOptions()
+    element('variant-select').value = selectedVariant
+    graphs = [resultGraph('Case 1')]
+    selected = null
+    selectedEdge = null
+    splitSelected = null
+    splitSelectedEdge = null
     changeCase()
-    const failed = graph.failures?.length || 0
-    const rejected = graph.issues?.length || 0
-    status.textContent = `${graph.nodes.length - 1} entities, ${graph.edges.length} clinical relationships` +
+    if (splitMode && cases.length === 2) {
+      element('split-graph-scroll').hidden = false
+      element('split-mode-label').textContent = variantNames[selectedVariant] || selectedVariant
+      updateSplitSimilarity()
+      centerSplitGraph()
+    } else {
+      element('split-graph-scroll').hidden = true
+      updateSplitSimilarity()
+    }
+    element('extract-form').classList.remove('open')
+    const failed = batchResults.reduce((count, item) => count + (item.graph.failures?.length || 0), 0)
+    const rejected = batchResults.reduce((count, item) => count + (item.graph.issues?.length || 0), 0)
+    status.textContent = splitMode
+      ? `${variants.length} modes · ${batchResults.length} graphs ready · similarity shown for ${variantNames[selectedVariant] || selectedVariant}`
+      : `1 case · ${variants.length} modes · ${batchResults.length} graph views ready`
+    status.textContent +=
       (failed || rejected ? ` · ${failed} failed windows · ${rejected} rejected items` : '')
   } catch (error) {
     status.textContent = error.message
   } finally {
     button.disabled = false
-    variant.disabled = false
+    element('split-submit').disabled = false
+    element('split-toggle').disabled = false
+    element('remove-second-case').disabled = false
+    element('variant-options').disabled = false
+    caseFields.forEach(field => { field.disabled = false })
   }
 }
 function formatEta(seconds) {
@@ -468,6 +814,7 @@ document.querySelectorAll('.float-panel').forEach(panel => {
   const handle = panel.querySelector('.panel-header')
   let dragStart = null
   handle.addEventListener('pointerdown', event => {
+    if (panel.id === 'extract-form' && splitMode) return
     if (event.button !== 0 || event.target.closest('button')) return
     const rect = panel.getBoundingClientRect()
     dragStart = {id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top}
@@ -494,7 +841,8 @@ window.addEventListener('resize', () => {
   document.querySelectorAll('.float-panel.open').forEach(panel => {
     if (panel.style.left) constrainPanel(panel)
   })
-  if (graphs[Number(element('cases').value)]) centerGraph()
+  if (graphs[0]) centerGraph()
+  if (splitMode && resultGraph('Case 2')) centerSplitGraph()
 })
 changeCase()
 </script>
