@@ -17,6 +17,7 @@ from evaluation import reference, score
 from extraction import OPTIONS, SYSTEM, candidates, graph, ollama, predict, windows
 from explorer import render
 from maccrobat import examples_from_zip
+from serve import serve
 
 RAW = ROOT.parent / "project2" / "data" / "raw"
 VARIANTS = ("direct", "hybrid", "hybrid_maccrobat")
@@ -74,7 +75,7 @@ def export(folder, graphs, title):
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("demo", "extract", "evaluate"))
+    parser.add_argument("mode", choices=("demo", "extract", "evaluate", "serve"))
     parser.add_argument("--variant", choices=VARIANTS, default="hybrid")
     parser.add_argument("--model", help="Tag de um modelo instalado no Ollama.")
     parser.add_argument("--endpoint", default="http://localhost:11434")
@@ -83,16 +84,30 @@ def arguments():
     parser.add_argument("--metadata", type=Path, default=RAW / "metadata.csv")
     parser.add_argument("--case-id", action="append", help="Caso de desenvolvimento em modo extract.")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--host", default="127.0.0.1", help="Endereço do servidor web (padrão: somente local).")
+    parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if args.mode != "demo" and not args.model:
         parser.error("Informe --model.")
-    if (args.mode == "evaluate" or args.mode == "extract" and args.variant == "hybrid_maccrobat") and not args.maccrobat:
+    if (args.mode == "evaluate" or args.mode in ("extract", "serve") and args.variant == "hybrid_maccrobat") and not args.maccrobat:
         parser.error("Informe --maccrobat com o ZIP oficial.")
     return args
 
 
 def main():
     args = arguments()
+    if args.mode == "serve":
+        try:
+            inventory = ollama(args.endpoint, "/api/tags")
+        except URLError as error:
+            raise ValueError(f"Ollama indisponível em {args.endpoint}: {error.reason}") from error
+        installed = {item["name"] for item in inventory["models"]}
+        model_tag = args.model if ":" in args.model.rsplit("/", 1)[-1] else args.model + ":latest"
+        if model_tag not in installed:
+            raise ValueError(f"Modelo {model_tag} ausente no Ollama.")
+        examples = examples_from_zip(args.maccrobat, args.metadata, []) if args.variant == "hybrid_maccrobat" else []
+        serve(model_tag, args.endpoint, args.variant, examples, args.host, args.port)
+        return 0
     folder = args.out or ROOT / "data" / "processed" / args.mode
     cases = load_cases(args.cases)
     if args.mode == "demo":

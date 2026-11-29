@@ -6,6 +6,16 @@ Execute os comandos a partir da raiz do repositório. A demonstração estática
 python project3/pipelines/run_p3.py demo
 ```
 
+Para extrair um grafo de texto digitado ou colado no navegador, inicie o Ollama com o modelo instalado e execute o servidor local. A página abre em `http://127.0.0.1:8000`; cada envio é dividido em janelas e processado pelo modelo antes de o grafo aparecer. A variante `direct` dispensa os candidatos sintáticos; `hybrid` (padrão) usa NLTK. Para `hybrid_maccrobat`, informe também o ZIP indicado abaixo.
+
+```powershell
+python project3/pipelines/run_p3.py serve --model qwen2.5:7b --variant hybrid
+```
+
+O serviço fica ligado até `Ctrl+C`. Ele escuta apenas em `127.0.0.1` por padrão e aceita relatos de até 100 kB. Para alterar a porta, use `--port 8001`. O servidor não grava os textos submetidos; o resultado permanece na página aberta. Em cada execução, o código valida a localização literal das evidências e registra itens rejeitados. A extração semântica depende do modelo e deve ser revisada.
+
+Para usar as outras variantes, passe `--variant direct` ou `--variant hybrid_maccrobat`. Esta última requer `--maccrobat project3/data/external/MACCROBAT2020.zip` e usa os exemplos anotados lidos desse arquivo.
+
 Para extração, instale o [Ollama](https://ollama.com/) e mantenha-o aberto. Escolha uma tag de modelo que aceite saída estruturada. Use a mesma tag e o mesmo digest nas três variantes. O exemplo usa `qwen2.5:7b`.
 
 ```powershell

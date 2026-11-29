@@ -16,7 +16,9 @@ Abra o [explorador de demonstração](data/processed/demo/explorador.html) no na
 python project3/pipelines/run_p3.py demo
 ```
 
-Os modos de extração e avaliação e os requisitos do modelo estão nas [instruções de execução](src/README.md).
+Para abrir a aplicação com extração em tempo de uso, execute `python project3/pipelines/run_p3.py serve --model qwen2.5:7b --variant hybrid` e acesse `http://127.0.0.1:8000`. O Ollama precisa estar ativo, com o modelo instalado. O campo de texto envia o relato ao servidor; após a extração, o grafo aparece no mesmo explorador. Variantes e instalação estão nas [instruções de execução](src/README.md).
+
+Os modos de extração em lote e avaliação e os requisitos do modelo estão nas [instruções de execução](src/README.md).
 
 ## Metodologia
 

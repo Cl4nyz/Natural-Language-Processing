@@ -12,6 +12,10 @@ h2 { font-size: 1.1rem; margin-top: 0; }
 header p { margin-top: .25rem; color: #476364; }
 .filters, .panel { background: white; border: 1px solid #cedbd7; border-radius: .7rem; padding: 1rem; }
 .filters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 1rem; }
+#extract-form { display: __EXTRACTION_DISPLAY__; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+#extract-form label { grid-column: 1 / -1; }
+#clinical-text { min-height: 8rem; resize: vertical; font: inherit; }
+#extract-status { grid-column: 1 / -1; margin: 0; color: #476364; }
 .graph-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
 .graph-toolbar label { display: flex; align-items: center; margin-left: .5rem; }
 .graph-toolbar output { min-width: 4ch; text-align: center; }
@@ -20,6 +24,7 @@ header p { margin-top: .25rem; color: #476364; }
 .graph-legend { color: #476364; margin: .65rem 0 0; font-size: .9rem; }
 label { display: grid; gap: .25rem; font-weight: 600; }
 select, input, button { font: inherit; color: inherit; padding: .45rem .65rem; border: 1px solid #64817c; border-radius: .4rem; background: white; }
+textarea { color: inherit; padding: .45rem .65rem; border: 1px solid #64817c; border-radius: .4rem; background: white; }
 button { cursor: pointer; }
 button:hover, button[aria-pressed=true] { background: #d6ebe4; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #176a61; outline-offset: 2px; }
@@ -36,11 +41,16 @@ details p { white-space: pre-wrap; overflow-wrap: anywhere; }
 </head>
 <body>
 <header><h1>Explorador de casos clínicos</h1><p>__TITLE__</p></header>
-<form class="filters">
+<form id="extract-form" class="filters">
+  <label>Texto clínico para extração <textarea id="clinical-text" placeholder="Cole ou digite um relato clínico..."></textarea></label>
+  <button id="extract-button" type="submit">Extrair grafo</button>
+  <p id="extract-status" role="status" aria-live="polite">Cada envio consulta o modelo Ollama configurado no servidor.</p>
+</form>
+<div class="filters">
   <label>Caso <select id="cases"></select></label>
   <label>Tipo de entidade <select id="types"></select></label>
   <label>Buscar menção <input id="query" type="search"></label>
-</form>
+</div>
 <section class="panel" aria-labelledby="graph-title">
   <h2 id="graph-title">Grafo completo do caso</h2>
   <div class="graph-toolbar">
@@ -68,7 +78,7 @@ details p { white-space: pre-wrap; overflow-wrap: anywhere; }
 </main>
 <script type="application/json" id="graphs">__GRAPHS__</script>
 <script>
-const graphs = JSON.parse(document.querySelector('#graphs').textContent)
+let graphs = JSON.parse(document.querySelector('#graphs').textContent)
 const element = id => document.getElementById(id)
 const labels = {Patient:'Paciente', Diagnosis:'Diagnóstico', Exam:'Exame', ExamResult:'Resultado',
   Finding:'Achado', Outcome:'Desfecho', Anatomy:'Anatomia', Treatment:'Tratamento', Symptom:'Sintoma',
@@ -268,7 +278,36 @@ canvas.onclick = event => {
   const node = plotted.find(item => item.x <= x && x <= item.x + nodeWidth && item.y <= y && y <= item.y + nodeHeight)
   if (node) selectNode(node.id)
 }
-document.querySelector('form').onsubmit = event => event.preventDefault()
+element('extract-form').onsubmit = async event => {
+  event.preventDefault()
+  const text = element('clinical-text').value.trim()
+  const status = element('extract-status')
+  const button = element('extract-button')
+  if (!text) { status.textContent = 'Digite um texto clínico.'; return }
+  button.disabled = true
+  status.textContent = 'Extraindo... o tempo depende do tamanho do texto e do modelo.'
+  try {
+    const response = await fetch('/api/extract', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})
+    })
+    const payload = await response.json()
+    if (!response.ok) throw new Error(payload.error || 'Não foi possível extrair o grafo.')
+    graphs = [payload.graph]
+    const cases = element('cases')
+    cases.replaceChildren()
+    option(cases, 0, payload.graph.case_id)
+    cases.value = '0'
+    changeCase()
+    const failed = payload.graph.failures?.length || 0
+    const rejected = payload.graph.issues?.length || 0
+    status.textContent = `${payload.graph.nodes.length - 1} entidades, ${payload.graph.edges.length} relações clínicas` +
+      (failed || rejected ? ` · ${failed} janelas com falha · ${rejected} itens rejeitados` : '')
+  } catch (error) {
+    status.textContent = error.message
+  } finally {
+    button.disabled = false
+  }
+}
 changeCase()
 element('zoom-fit').click()
 </script>
