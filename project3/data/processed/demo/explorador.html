@@ -143,6 +143,19 @@ blockquote { border-color: #70d8c0; }
   <label>Entity type <select id="types"></select></label>
   <label>Search mentions <input id="query" type="search"></label>
   <label class="check"><input id="patient-edges" type="checkbox" checked> Patient links</label>
+  <h2>Buscar entre os casos</h2>
+  <form id="case-search" class="filters">
+    <label>Achado <input id="finding" name="Finding" type="search"></label>
+    <label>Sintoma <input id="symptom" name="Symptom" type="search"></label>
+    <label>Localização anatômica <input id="anatomy" name="Anatomy" type="search"></label>
+    <label>Diagnóstico <input id="diagnosis" name="Diagnosis" type="search"></label>
+    <label>Exame <input id="exam" name="Exam" type="search"></label>
+    <label>Resultado de exame <input id="result" name="ExamResult" type="search"></label>
+    <label>Tratamento <input id="treatment" name="Treatment" type="search"></label>
+    <label>Desfecho <input id="outcome" name="Outcome" type="search"></label>
+    <button>Buscar casos</button>
+  </form>
+  <div id="matches" aria-live="polite"></div>
 </div>
 <section class="graph-stage" aria-label="Interactive graph">
   <div class="graph-controls">
@@ -192,6 +205,7 @@ blockquote { border-color: #70d8c0; }
 let graphs = JSON.parse(document.querySelector('#graphs').textContent)
 const element = id => document.getElementById(id)
 if (graphs[0]?.text) element('clinical-text').value = graphs[0].text
+const loadedGraphs = graphs.slice()
 const labels = {Patient:'Patient', Diagnosis:'Diagnosis', Exam:'Exam', ExamResult:'Exam result',
   Finding:'Finding', Outcome:'Outcome', Anatomy:'Anatomy', Treatment:'Treatment', Symptom:'Symptom',
   confirmed:'Confirmed', uncertain:'Uncertain', negated:'Negated'}
@@ -844,6 +858,60 @@ window.addEventListener('resize', () => {
   if (graphs[0]) centerGraph()
   if (splitMode && resultGraph('Case 2')) centerSplitGraph()
 })
+element('case-search').onsubmit = event => {
+  event.preventDefault()
+  const filters = [...new FormData(event.currentTarget)]
+    .map(([type, value]) => [type, value.trim().toLowerCase()])
+    .filter(([, value]) => value)
+  const results = element('matches')
+  results.replaceChildren()
+  const searchable = batchResults.length
+    ? batchResults.filter(item => item.variant === selectedVariant).map(item => item.graph)
+    : loadedGraphs
+  searchable.forEach(graph => {
+    const matches = new Map()
+    for (const [type, value] of filters) {
+      const found = graph.nodes.filter(node => node.type === type && node.label.toLowerCase().includes(value))
+      if (!found.length) return
+      matches.set(type, found)
+    }
+    let locations = []
+    if (matches.has('Finding') && matches.has('Anatomy')) {
+      locations = graph.edges.filter(edge => edge.type === 'LOCATED_AT'
+        && matches.get('Finding').some(node => node.id === edge.source)
+        && matches.get('Anatomy').some(node => node.id === edge.target))
+      if (!locations.length) return
+    }
+    const group = add(results, 'article', '')
+    const open = (node, edge) => {
+      graphs = [graph]
+      element('clinical-text').value = graph.text
+      element('query').value = ''
+      changeCase()
+      selected = node?.id || null
+      selectedEdge = edge
+      draw()
+      element('filter-panel').classList.remove('open')
+      element('detail-panel').classList.add('open')
+    }
+    add(group, 'h3', graph.case_id)
+    if (!matches.size) add(group, 'button', 'Abrir caso').onclick = () => open(null, null)
+    for (const edge of locations) {
+      const origin = matches.get('Finding').find(node => node.id === edge.source)
+      const target = matches.get('Anatomy').find(node => node.id === edge.target)
+      add(group, 'button', origin.label + ' → ' + target.label + ' · ' + labels[edge.status]).onclick = () => open(null, edge)
+      add(group, 'blockquote', edge.evidence)
+    }
+    for (const [type, nodes] of matches) {
+      if (locations.length && (type === 'Finding' || type === 'Anatomy')) continue
+      for (const node of nodes) {
+        add(group, 'button', labels[type] + ' · ' + node.label + ' · ' + labels[node.status]).onclick = () => open(node, null)
+        add(group, 'blockquote', node.evidence)
+      }
+    }
+  })
+  if (!results.children.length) add(results, 'p', 'Nenhum caso corresponde aos filtros.')
+}
 changeCase()
 </script>
 </body>
