@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de casos clínicos</title>
+<style>
+:root { font: 16px/1.5 system-ui, sans-serif; color: #152f32; background: #f1f5f3; }
+body { max-width: 1120px; margin: auto; padding: 2rem 1rem; }
+h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h2 { font-size: 1.1rem; margin-top: 0; }
+header p { margin-top: .25rem; color: #476364; }
+.filters, .panel { background: white; border: 1px solid #cedbd7; border-radius: .7rem; padding: 1rem; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 1rem; }
+.graph-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+.graph-toolbar label { display: flex; align-items: center; margin-left: .5rem; }
+.graph-toolbar output { min-width: 4ch; text-align: center; }
+.graph-scroll { overflow: auto; max-height: 580px; border: 1px solid #cedbd7; border-radius: .4rem; background: #fbfdfc; }
+#graph { display: block; }
+.graph-legend { color: #476364; margin: .65rem 0 0; font-size: .9rem; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+select, input, button { font: inherit; color: inherit; padding: .45rem .65rem; border: 1px solid #64817c; border-radius: .4rem; background: white; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed=true] { background: #d6ebe4; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #176a61; outline-offset: 2px; }
+.layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+.panel { min-width: 0; margin-bottom: 1rem; }
+#nodes { display: flex; flex-wrap: wrap; gap: .4rem; }
+#edges { display: grid; gap: .5rem; }
+#edges button { display: grid; text-align: left; gap: .1rem; overflow-wrap: anywhere; }
+small { color: #476364; }
+blockquote { margin: 1rem 0; border-left: .25rem solid #24776b; padding-left: .8rem; overflow-wrap: anywhere; }
+details p { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>Explorador de casos clínicos</h1><p>Extração hybrid_maccrobat · qwen2.5:7b</p></header>
+<section class="panel">
+  <h2>Buscar entre os casos</h2>
+  <form id="case-search" class="filters">
+    <label>Achado <input id="finding" name="Finding" type="search"></label>
+    <label>Sintoma <input id="symptom" name="Symptom" type="search"></label>
+    <label>Localização anatômica <input id="anatomy" name="Anatomy" type="search"></label>
+    <label>Diagnóstico <input id="diagnosis" name="Diagnosis" type="search"></label>
+    <label>Exame <input id="exam" name="Exam" type="search"></label>
+    <label>Resultado de exame <input id="result" name="ExamResult" type="search"></label>
+    <label>Tratamento <input id="treatment" name="Treatment" type="search"></label>
+    <label>Desfecho <input id="outcome" name="Outcome" type="search"></label>
+    <button>Buscar casos</button>
+  </form>
+  <div id="matches" aria-live="polite"></div>
+</section>
+<form class="filters">
+  <label>Caso <select id="cases"></select></label>
+  <label>Tipo de entidade <select id="types"></select></label>
+  <label>Buscar menção <input id="query" type="search"></label>
+</form>
+<section class="panel" aria-labelledby="graph-title">
+  <h2 id="graph-title">Grafo completo do caso</h2>
+  <div class="graph-toolbar">
+    <button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+    <output id="zoom-level" aria-label="Zoom"></output>
+    <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+    <button id="zoom-fit" type="button">Ajustar à largura</button>
+    <label><input id="patient-edges" type="checkbox" checked> Mostrar ligações com o paciente</label>
+  </div>
+  <div class="graph-scroll" id="graph-scroll" tabindex="0" aria-label="Área rolável do grafo">
+    <canvas id="graph" role="img" aria-label="Grafo dirigido. Use a lista de entidades para selecionar nós pelo teclado."></canvas>
+  </div>
+  <p class="graph-legend" id="graph-summary"></p>
+  <p class="graph-legend">Seta contínua = confirmada · traços = incerta · pontos = negada</p>
+</section>
+<main class="layout">
+  <section>
+    <div class="panel"><h2>Entidades</h2><div id="nodes"></div></div>
+    <div class="panel"><h2>Relações</h2><div id="edges" aria-live="polite"></div></div>
+  </section>
+  <aside>
+    <section class="panel"><h2>Evidência</h2><div id="evidence" aria-live="polite"></div></section>
+    <details class="panel"><summary>Relato original</summary><p id="source"></p></details>
+  </aside>
+</main>
+<script type="application/json" id="graphs">[{"case_id": "PMC11259348_01", "article_id": "PMC11259348", "text": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "original_start": 0, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "fever", "span": [22, 27], "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"id": "n2", "type": "Symptom", "label": "loose stools", "span": [29, 41], "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"id": "n3", "type": "Symptom", "label": "dark color urine", "span": [47, 63], "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"id": "n4", "type": "Diagnosis", "label": "PCH", "span": [83, 86], "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"id": "n5", "type": "ExamResult", "label": "positive Donath-Landsteiner test", "span": [100, 132], "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"source": "patient", "target": "n2", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"source": "patient", "target": "n3", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}, {"source": "patient", "target": "n4", "type": "DIAGNOSED_WITH", "status": "confirmed", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "evidence_span": [0, 133]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "4", "target": "5", "type": "SUGGESTS", "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC4630775_01", "article_id": "PMC4630775", "text": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "original_start": 126, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "desquamation", "span": [27, 39], "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"id": "n2", "type": "Finding", "label": "leathery appearance", "span": [58, 77], "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"id": "n3", "type": "Anatomy", "label": "right dorsal hand", "span": [97, 114], "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"id": "n4", "type": "Anatomy", "label": "circumferential forearm", "span": [119, 142], "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"id": "n5", "type": "Finding", "label": "frank ischemia", "span": [148, 162], "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"id": "n6", "type": "Anatomy", "label": "thumb", "span": [170, 175], "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"source": "patient", "target": "n2", "type": "HAS_FINDING", "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"source": "patient", "target": "n3", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"source": "patient", "target": "n4", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"source": "patient", "target": "n5", "type": "HAS_FINDING", "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"source": "patient", "target": "n6", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.", "evidence_span": [0, 176]}, {"source": "n2", "target": "n3", "type": "LOCATED_AT", "status": "confirmed", "evidence": "a leathery appearance of the skin to the right dorsal hand and circumferential forearm", "evidence_span": [56, 142]}, {"source": "n2", "target": "n4", "type": "LOCATED_AT", "status": "confirmed", "evidence": "a leathery appearance of the skin to the right dorsal hand and circumferential forearm", "evidence_span": [56, 142]}, {"source": "n5", "target": "n6", "type": "LOCATED_AT", "status": "confirmed", "evidence": "frank ischemia to the thumb", "evidence_span": [148, 175]}], "issues": [], "failures": []}, {"case_id": "PMC9532611_01", "article_id": "PMC9532611", "text": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "original_start": 0, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "hypokalemic", "span": [113, 124], "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}, {"id": "n2", "type": "Symptom", "label": "weakness", "span": [138, 146], "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}, {"id": "n3", "type": "Finding", "label": "hypertension", "span": [171, 183], "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}, {"id": "n4", "type": "ExamResult", "label": "138/94 mmHg", "span": [185, 196], "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}, {"id": "n5", "type": "ExamResult", "label": "1.8 mmol/l", "span": [126, 136], "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}, {"source": "patient", "target": "n2", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}, {"source": "patient", "target": "n3", "type": "HAS_FINDING", "status": "confirmed", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "evidence_span": [0, 198]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "1", "target": "2", "type": "REVEALS", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "1", "target": "3", "type": "REVEALS", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "1", "target": "5", "type": "HAS_RESULT", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "3", "target": "4", "type": "HAS_RESULT", "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC5875137_01", "article_id": "PMC5875137", "text": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "original_start": 0, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Finding", "label": "ascending aortic aneurysm", "span": [156, 181], "status": "confirmed", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "evidence_span": [0, 244]}, {"id": "n2", "type": "ExamResult", "label": "maximum diameter 6.5 cm", "span": [183, 206], "status": "confirmed", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "evidence_span": [0, 244]}, {"id": "n3", "type": "Exam", "label": "chest computed tomography (CT) scan", "span": [94, 129], "status": "confirmed", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "evidence_span": [0, 244]}], "edges": [{"source": "patient", "target": "n1", "type": "HAS_FINDING", "status": "confirmed", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "evidence_span": [0, 244]}, {"source": "patient", "target": "n3", "type": "UNDERWENT_EXAM", "status": "confirmed", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "evidence_span": [0, 244]}, {"source": "n3", "target": "n1", "type": "REVEALS", "status": "confirmed", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "evidence_span": [0, 244]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "3", "target": "2", "type": "HAS_RESULT", "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC11783470_01", "article_id": "PMC11783470", "text": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "original_start": 125, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "dysphagia", "span": [11, 20], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n2", "type": "Symptom", "label": "odynophagia", "span": [22, 33], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n3", "type": "Symptom", "label": "heartburn", "span": [35, 44], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n4", "type": "Symptom", "label": "nausea", "span": [46, 52], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n5", "type": "Symptom", "label": "vomiting", "span": [54, 62], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n6", "type": "Symptom", "label": "abdominal pain", "span": [64, 78], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n7", "type": "Symptom", "label": "altered bowel habits", "span": [80, 100], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n8", "type": "Symptom", "label": "melena", "span": [102, 108], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n9", "type": "Symptom", "label": "hematochezia", "span": [110, 122], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"id": "n10", "type": "Symptom", "label": "unintentional weight loss", "span": [128, 153], "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n2", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n3", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n4", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n5", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n6", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n7", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n8", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n9", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}, {"source": "patient", "target": "n10", "type": "PRESENTS_WITH", "status": "negated", "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.", "evidence_span": [0, 154]}], "issues": [], "failures": []}, {"case_id": "PMC7102447_01", "article_id": "PMC7102447", "text": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.", "original_start": 0, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "severe respiratory distress", "span": [218, 245], "status": "confirmed", "evidence": "severe respiratory distress requiring emergent intubation", "evidence_span": [218, 275]}, {"id": "n2", "type": "Treatment", "label": "emergent intubation", "span": [256, 275], "status": "confirmed", "evidence": "severe respiratory distress requiring emergent intubation", "evidence_span": [218, 275]}, {"id": "n3", "type": "Diagnosis", "label": "hypertension", "span": [63, 75], "status": "confirmed", "evidence": "a past medical history significant for hypertension", "evidence_span": [24, 75]}, {"id": "n4", "type": "Diagnosis", "label": "asthma", "span": [77, 83], "status": "confirmed", "evidence": "a past medical history significant for hypertension, asthma", "evidence_span": [24, 83]}, {"id": "n5", "type": "Diagnosis", "label": "mitral valve replacement", "span": [122, 146], "status": "confirmed", "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior", "evidence_span": [89, 202]}, {"id": "n6", "type": "ExamResult", "label": "33 mm mosaic mitral porcine valve", "span": [154, 187], "status": "confirmed", "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior", "evidence_span": [89, 202]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "severe respiratory distress requiring emergent intubation", "evidence_span": [218, 275]}, {"source": "patient", "target": "n2", "type": "TREATED_WITH", "status": "confirmed", "evidence": "severe respiratory distress requiring emergent intubation", "evidence_span": [218, 275]}, {"source": "patient", "target": "n3", "type": "DIAGNOSED_WITH", "status": "confirmed", "evidence": "a past medical history significant for hypertension", "evidence_span": [24, 75]}, {"source": "patient", "target": "n4", "type": "DIAGNOSED_WITH", "status": "confirmed", "evidence": "a past medical history significant for hypertension, asthma", "evidence_span": [24, 83]}, {"source": "patient", "target": "n5", "type": "DIAGNOSED_WITH", "status": "confirmed", "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior", "evidence_span": [89, 202]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "1", "target": "2", "type": "TARGETS", "evidence": "severe respiratory distress requiring emergent intubation", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "3", "target": "5", "type": "LOCATED_AT", "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "4", "target": "5", "type": "LOCATED_AT", "evidence": "minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC3917415_01", "article_id": "PMC3917415", "text": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.", "original_start": 129, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "ExamResult", "label": "daily prednisolone dose", "span": [46, 69], "status": "confirmed", "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.", "evidence_span": [0, 129]}, {"id": "n2", "type": "ExamResult", "label": "50mg/day", "span": [103, 111], "status": "confirmed", "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.", "evidence_span": [0, 129]}], "edges": [], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "1", "target": "2", "type": "HAS_RESULT", "evidence": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC2817501_01", "article_id": "PMC2817501", "text": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "original_start": 265, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "left hemiparesis", "span": [34, 50], "status": "confirmed", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "evidence_span": [0, 120]}, {"id": "n2", "type": "ExamResult", "label": "blood pressure 120/80 mmHg", "span": [56, 82], "status": "confirmed", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "evidence_span": [0, 120]}, {"id": "n3", "type": "ExamResult", "label": "heart rate 92 beats/min", "span": [84, 107], "status": "confirmed", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "evidence_span": [0, 120]}, {"id": "n4", "type": "ExamResult", "label": "regular", "span": [112, 119], "status": "confirmed", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "evidence_span": [0, 120]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "evidence_span": [0, 120]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "e1", "target": "e2", "type": "REVEALS", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "e1", "target": "e3", "type": "REVEALS", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "status": "confirmed"}}, {"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "e1", "target": "e4", "type": "REVEALS", "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC3437073_01", "article_id": "PMC3437073", "text": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "original_start": 0, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Finding", "label": "a gradually increasing mass", "span": [34, 61], "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"id": "n2", "type": "Anatomy", "label": "left lateral lower chest", "span": [69, 93], "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"id": "n3", "type": "Anatomy", "label": "upper abdomen", "span": [98, 111], "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"id": "n4", "type": "ExamResult", "label": "one year", "span": [129, 137], "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}], "edges": [{"source": "patient", "target": "n1", "type": "HAS_FINDING", "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"source": "patient", "target": "n2", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"source": "patient", "target": "n3", "type": "RELATED_ANATOMY", "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"source": "n1", "target": "n2", "type": "LOCATED_AT", "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}, {"source": "n1", "target": "n3", "type": "LOCATED_AT", "status": "confirmed", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "evidence_span": [0, 138]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "4", "target": "1", "type": "HAS_RESULT", "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.", "status": "confirmed"}}], "failures": []}, {"case_id": "PMC11722600_01", "article_id": "PMC11722600", "text": "She had no fever or genitourinary symptoms.", "original_start": 177, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "no fever", "span": [8, 16], "status": "confirmed", "evidence": "She had no fever or genitourinary symptoms.", "evidence_span": [0, 43]}, {"id": "n2", "type": "Symptom", "label": "genitourinary symptoms", "span": [20, 42], "status": "confirmed", "evidence": "She had no fever or genitourinary symptoms.", "evidence_span": [0, 43]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "She had no fever or genitourinary symptoms.", "evidence_span": [0, 43]}, {"source": "patient", "target": "n2", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "She had no fever or genitourinary symptoms.", "evidence_span": [0, 43]}], "issues": [], "failures": []}, {"case_id": "PMC5833205_01", "article_id": "PMC5833205", "text": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.", "original_start": 0, "nodes": [{"id": "patient", "type": "Patient", "label": "Paciente"}, {"id": "n1", "type": "Symptom", "label": "progressive", "span": [66, 77], "status": "confirmed", "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.", "evidence_span": [0, 99]}, {"id": "n2", "type": "Finding", "label": "generalized swelling", "span": [78, 98], "status": "confirmed", "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.", "evidence_span": [0, 99]}], "edges": [{"source": "patient", "target": "n1", "type": "PRESENTS_WITH", "status": "confirmed", "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.", "evidence_span": [0, 99]}, {"source": "patient", "target": "n2", "type": "HAS_FINDING", "status": "confirmed", "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.", "evidence_span": [0, 99]}], "issues": [{"offset": 0, "error": "Tipos, direção ou estado incompatíveis", "item": {"source": "2", "target": "2", "type": "LOCATED_AT", "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.", "status": "confirmed"}}], "failures": []}]</script>
+<script>
+const graphs = JSON.parse(document.querySelector('#graphs').textContent)
+const element = id => document.getElementById(id)
+const labels = {Patient:'Paciente', Diagnosis:'Diagnóstico', Exam:'Exame', ExamResult:'Resultado',
+  Finding:'Achado', Outcome:'Desfecho', Anatomy:'Anatomia', Treatment:'Tratamento', Symptom:'Sintoma',
+  confirmed:'Confirmado', uncertain:'Incerto', negated:'Negado'}
+let selected = null
+let selectedEdge = null
+const canvas = element('graph')
+const context = canvas.getContext('2d')
+const nodeWidth = 156
+const nodeHeight = 43
+const laneStep = 185
+const rowStep = 64
+let zoom = 1
+let plotted = []
+function plotGraph(graph, visibleIds) {
+  const types = [...new Set(graph.nodes.map(node => node.type))]
+  const rows = new Map()
+  plotted = graph.nodes.map(node => {
+    const row = rows.get(node.type) || 0
+    rows.set(node.type, row + 1)
+    return {...node, x: 18 + types.indexOf(node.type) * laneStep, y: 45 + row * rowStep}
+  })
+  const width = Math.max(360, types.length * laneStep + 12)
+  const height = Math.max(160, 60 + Math.max(...rows.values()) * rowStep)
+  const ratio = window.devicePixelRatio || 1
+  canvas.style.width = Math.round(width * zoom) + 'px'
+  canvas.style.height = Math.round(height * zoom) + 'px'
+  canvas.width = Math.round(width * zoom * ratio)
+  canvas.height = Math.round(height * zoom * ratio)
+  context.setTransform(zoom * ratio, 0, 0, zoom * ratio, 0, 0)
+  const plottedById = new Map(plotted.map(node => [node.id, node]))
+  const patientEdges = element('patient-edges').checked
+  const states = {confirmed: '#226d64', uncertain: '#9a5c15', negated: '#a32943'}
+  const edges = graph.edges.filter(edge => patientEdges || edge.source !== 'patient')
+  for (const edge of edges) {
+    const source = plottedById.get(edge.source)
+    const target = plottedById.get(edge.target)
+    const forward = source.x <= target.x
+    const direction = forward ? 1 : -1
+    const x1 = source.x + (forward ? nodeWidth : 0)
+    const x2 = target.x + (forward ? 0 : nodeWidth)
+    const y1 = source.y + nodeHeight / 2
+    const y2 = target.y + nodeHeight / 2
+    const bend = Math.max(24, Math.abs(x2 - x1) * .35)
+    const active = selectedEdge === edge || selected === edge.target || selected === edge.source
+    context.globalAlpha = active ? 1 : (selected || selectedEdge ? .13 : (edge.source === 'patient' ? .27 : .7))
+    context.strokeStyle = context.fillStyle = states[edge.status] || '#4b6061'
+    context.lineWidth = active ? 2.6 : 1.4
+    context.setLineDash(edge.status === 'negated' ? [2, 4] : edge.status === 'uncertain' ? [7, 4] : [])
+    context.beginPath()
+    context.moveTo(x1, y1)
+    context.bezierCurveTo(x1+bend*direction, y1, x2-bend*direction, y2, x2, y2)
+    context.stroke()
+    context.beginPath()
+    context.moveTo(x2, y2)
+    context.lineTo(x2-7*direction, y2-4)
+    context.lineTo(x2-7*direction, y2+4)
+    context.fill()
+  }
+  context.setLineDash([])
+  context.globalAlpha = 1
+  context.font = '600 14px system-ui'
+  context.fillStyle = '#476364'
+  types.forEach((type, index) => context.fillText(labels[type] || type, 18 + index * laneStep, 24))
+  const focusIds = new Set([selected, selectedEdge?.source, selectedEdge?.target])
+  if (selected) {
+    for (const edge of edges) {
+      if (edge.source === selected) focusIds.add(edge.target)
+      if (edge.target === selected) focusIds.add(edge.source)
+    }
+  }
+  for (const node of plotted) {
+    const focused = focusIds.has(node.id)
+    context.globalAlpha = focused || visibleIds.has(node.id) ? 1 : .4
+    context.fillStyle = focused ? '#d6ebe4' : '#fff'
+    context.strokeStyle = focused ? '#176a61' : '#64817c'
+    context.lineWidth = focused ? 2 : 1
+    context.beginPath()
+    context.roundRect(node.x, node.y, nodeWidth, nodeHeight, 6)
+    context.fill()
+    context.stroke()
+    context.fillStyle = '#152f32'
+    context.font = '13px system-ui'
+    for (const [index, line] of labelLines(node.label).entries()) {
+      context.fillText(line, node.x + 8, node.y + 17 + 16 * index)
+    }
+  }
+  context.globalAlpha = 1
+  element('zoom-level').textContent = Math.round(zoom * 100) + '%'
+  element('graph-summary').textContent = graph.nodes.length + ' nós · ' + edges.length + ' relações exibidas de ' + graph.edges.length + '. Clique em um nó para destacar suas conexões.'
+}
+function labelLines(label) {
+  let first = label
+  while (first && context.measureText(first).width > nodeWidth - 16) first = first.slice(0, -1)
+  if (first === label) return [first]
+  const word = first.lastIndexOf(' ')
+  if (word > 0) first = first.slice(0, word)
+  let rest = label.slice(first.length).trimStart()
+  if (context.measureText(rest).width <= nodeWidth - 16) return [first, rest]
+  while (rest && context.measureText(rest + '…').width > nodeWidth - 16) rest = rest.slice(0, -1)
+  return [first, rest + '…']
+}
+function selectNode(id) {
+  selected = selected === id ? null : id
+  selectedEdge = null
+  draw()
+}
+function add(parent, tag, text) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  parent.append(node)
+  return node
+}
+function option(select, value, label) {
+  add(select, 'option', label).value = value
+}
+function showEvidence(claim, title) {
+  const panel = element('evidence')
+  panel.replaceChildren()
+  if (!claim) {
+    add(panel, 'p', 'Selecione uma entidade ou relação para ver a evidência.')
+    return
+  }
+  add(panel, 'strong', title)
+  add(panel, 'p', 'Estado: ' + (labels[claim.status] || 'Sem estado'))
+  if (claim.evidence) add(panel, 'blockquote', claim.evidence)
+}
+function draw() {
+  const graph = graphs[Number(element('cases').value)]
+  if (!graph) return
+  const query = element('query').value.trim().toLowerCase()
+  const type = element('types').value
+  const nodes = element('nodes')
+  const edges = element('edges')
+  nodes.replaceChildren()
+  edges.replaceChildren()
+  element('source').textContent = graph.text
+  const indexed = new Map(graph.nodes.map(node => [node.id, node]))
+  const visible = graph.nodes.filter(node => (!type || node.type === type) && node.label.toLowerCase().includes(query))
+  const visibleIds = new Set(visible.map(node => node.id))
+  plotGraph(graph, visibleIds)
+  for (const node of visible) {
+    const button = add(nodes, 'button', node.label + ' · ' + (labels[node.type] || node.type))
+    button.setAttribute('aria-pressed', String(selected === node.id))
+    button.onclick = () => selectNode(node.id)
+  }
+  if (!visible.length) add(nodes, 'p', 'Nenhuma entidade encontrada.')
+  for (const edge of graph.edges) {
+    if (selected && edge.source !== selected && edge.target !== selected) continue
+    if (!visibleIds.has(edge.source) && !visibleIds.has(edge.target)) continue
+    const origin = indexed.get(edge.source)
+    const destination = indexed.get(edge.target)
+    const title = origin.label + ' → ' + destination.label
+    const button = add(edges, 'button', '')
+    button.setAttribute('aria-pressed', String(selectedEdge === edge))
+    add(button, 'strong', title)
+    add(button, 'small', edge.type + ' · ' + labels[edge.status])
+    button.onclick = () => {
+      selectedEdge = edge
+      plotGraph(graph, visibleIds)
+      for (const item of edges.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button))
+      showEvidence(edge, title)
+    }
+  }
+  if (!edges.children.length) add(edges, 'p', 'Nenhuma relação encontrada para esta consulta.')
+  const claim = indexed.get(selected)
+  if (selectedEdge) {
+    showEvidence(selectedEdge, indexed.get(selectedEdge.source).label + ' → ' + indexed.get(selectedEdge.target).label)
+  } else {
+    showEvidence(claim, claim?.label)
+  }
+}
+function changeCase() {
+  selected = null
+  selectedEdge = null
+  const types = element('types')
+  types.replaceChildren()
+  option(types, '', 'Todos')
+  const graph = graphs[Number(element('cases').value)]
+  for (const type of new Set(graph?.nodes.map(node => node.type))) option(types, type, labels[type] || type)
+  draw()
+}
+graphs.forEach((graph, index) => option(element('cases'), index, graph.case_id))
+element('cases').onchange = changeCase
+element('types').onchange = element('query').oninput = () => { selected = null; selectedEdge = null; draw() }
+element('patient-edges').onchange = draw
+element('zoom-out').onclick = () => { zoom = Math.max(.25, zoom / 1.25); draw() }
+element('zoom-in').onclick = () => { zoom = Math.min(2.5, zoom * 1.25); draw() }
+element('zoom-fit').onclick = () => {
+  const types = new Set(plotted.map(node => node.type))
+  zoom = Math.min(1, element('graph-scroll').clientWidth / Math.max(360, types.size * laneStep + 12))
+  draw()
+}
+canvas.onclick = event => {
+  const x = event.offsetX / zoom
+  const y = event.offsetY / zoom
+  const node = plotted.find(item => item.x <= x && x <= item.x + nodeWidth && item.y <= y && y <= item.y + nodeHeight)
+  if (node) selectNode(node.id)
+}
+element('query').form.onsubmit = event => event.preventDefault()
+element('case-search').onsubmit = event => {
+  event.preventDefault()
+  const filters = [...new FormData(event.currentTarget)]
+    .map(([type, value]) => [type, value.trim().toLowerCase()])
+    .filter(([, value]) => value)
+  const results = element('matches')
+  results.replaceChildren()
+  graphs.forEach((graph, index) => {
+    const matches = new Map()
+    for (const [type, value] of filters) {
+      const found = graph.nodes.filter(node => node.type === type && node.label.toLowerCase().includes(value))
+      if (!found.length) return
+      matches.set(type, found)
+    }
+    let locations = []
+    if (matches.has('Finding') && matches.has('Anatomy')) {
+      locations = graph.edges.filter(edge => edge.type === 'LOCATED_AT'
+        && matches.get('Finding').some(node => node.id === edge.source)
+        && matches.get('Anatomy').some(node => node.id === edge.target))
+      if (!locations.length) return
+    }
+    const group = add(results, 'article', '')
+    const open = (node, edge) => {
+      element('cases').value = index
+      element('query').value = ''
+      changeCase()
+      selected = node?.id || null
+      selectedEdge = edge
+      draw()
+      element('graph-title').scrollIntoView()
+    }
+    add(group, 'h3', graph.case_id)
+    if (!matches.size) add(group, 'button', 'Abrir caso').onclick = () => open(null, null)
+    for (const edge of locations) {
+      const origin = matches.get('Finding').find(node => node.id === edge.source)
+      const target = matches.get('Anatomy').find(node => node.id === edge.target)
+      add(group, 'button', origin.label + ' → ' + target.label + ' · ' + labels[edge.status]).onclick = () => open(null, edge)
+      add(group, 'blockquote', edge.evidence)
+    }
+    for (const [type, nodes] of matches) {
+      if (locations.length && (type === 'Finding' || type === 'Anatomy')) continue
+      for (const node of nodes) {
+        add(group, 'button', labels[type] + ' · ' + node.label + ' · ' + labels[node.status]).onclick = () => open(node, null)
+        add(group, 'blockquote', node.evidence)
+      }
+    }
+  })
+  if (!results.children.length) add(results, 'p', 'Nenhum caso corresponde aos filtros.')
+}
+changeCase()
+element('zoom-fit').click()
+</script>
+</body>
+</html>

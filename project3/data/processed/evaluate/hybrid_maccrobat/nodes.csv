@@ -1,0 +1,61 @@
+case_id,article_id,id,type,label,span,status,evidence,evidence_span
+PMC11259348_01,PMC11259348,patient,Patient,Paciente,,,,
+PMC11259348_01,PMC11259348,n1,Symptom,fever,"[22, 27]",confirmed,"A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.","[0, 133]"
+PMC11259348_01,PMC11259348,n2,Symptom,loose stools,"[29, 41]",confirmed,"A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.","[0, 133]"
+PMC11259348_01,PMC11259348,n3,Symptom,dark color urine,"[47, 63]",confirmed,"A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.","[0, 133]"
+PMC11259348_01,PMC11259348,n4,Diagnosis,PCH,"[83, 86]",confirmed,"A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.","[0, 133]"
+PMC11259348_01,PMC11259348,n5,ExamResult,positive Donath-Landsteiner test,"[100, 132]",confirmed,"A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.","[0, 133]"
+PMC4630775_01,PMC4630775,patient,Patient,Paciente,,,,
+PMC4630775_01,PMC4630775,n1,Symptom,desquamation,"[27, 39]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC4630775_01,PMC4630775,n2,Finding,leathery appearance,"[58, 77]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC4630775_01,PMC4630775,n3,Anatomy,right dorsal hand,"[97, 114]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC4630775_01,PMC4630775,n4,Anatomy,circumferential forearm,"[119, 142]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC4630775_01,PMC4630775,n5,Finding,frank ischemia,"[148, 162]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC4630775_01,PMC4630775,n6,Anatomy,thumb,"[170, 175]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC9532611_01,PMC9532611,patient,Patient,Paciente,,,,
+PMC9532611_01,PMC9532611,n1,Symptom,hypokalemic,"[113, 124]",confirmed,"In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).","[0, 198]"
+PMC9532611_01,PMC9532611,n2,Symptom,weakness,"[138, 146]",confirmed,"In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).","[0, 198]"
+PMC9532611_01,PMC9532611,n3,Finding,hypertension,"[171, 183]",confirmed,"In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).","[0, 198]"
+PMC9532611_01,PMC9532611,n4,ExamResult,138/94 mmHg,"[185, 196]",confirmed,"In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).","[0, 198]"
+PMC9532611_01,PMC9532611,n5,ExamResult,1.8 mmol/l,"[126, 136]",confirmed,"In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).","[0, 198]"
+PMC5875137_01,PMC5875137,patient,Patient,Paciente,,,,
+PMC5875137_01,PMC5875137,n1,Finding,ascending aortic aneurysm,"[156, 181]",confirmed,"An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.","[0, 244]"
+PMC5875137_01,PMC5875137,n2,ExamResult,maximum diameter 6.5 cm,"[183, 206]",confirmed,"An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.","[0, 244]"
+PMC5875137_01,PMC5875137,n3,Exam,chest computed tomography (CT) scan,"[94, 129]",confirmed,"An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.","[0, 244]"
+PMC11783470_01,PMC11783470,patient,Patient,Paciente,,,,
+PMC11783470_01,PMC11783470,n1,Symptom,dysphagia,"[11, 20]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n2,Symptom,odynophagia,"[22, 33]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n3,Symptom,heartburn,"[35, 44]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n4,Symptom,nausea,"[46, 52]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n5,Symptom,vomiting,"[54, 62]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n6,Symptom,abdominal pain,"[64, 78]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n7,Symptom,altered bowel habits,"[80, 100]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n8,Symptom,melena,"[102, 108]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n9,Symptom,hematochezia,"[110, 122]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n10,Symptom,unintentional weight loss,"[128, 153]",negated,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC7102447_01,PMC7102447,patient,Patient,Paciente,,,,
+PMC7102447_01,PMC7102447,n1,Symptom,severe respiratory distress,"[218, 245]",confirmed,severe respiratory distress requiring emergent intubation,"[218, 275]"
+PMC7102447_01,PMC7102447,n2,Treatment,emergent intubation,"[256, 275]",confirmed,severe respiratory distress requiring emergent intubation,"[218, 275]"
+PMC7102447_01,PMC7102447,n3,Diagnosis,hypertension,"[63, 75]",confirmed,a past medical history significant for hypertension,"[24, 75]"
+PMC7102447_01,PMC7102447,n4,Diagnosis,asthma,"[77, 83]",confirmed,"a past medical history significant for hypertension, asthma","[24, 83]"
+PMC7102447_01,PMC7102447,n5,Diagnosis,mitral valve replacement,"[122, 146]",confirmed,minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior,"[89, 202]"
+PMC7102447_01,PMC7102447,n6,ExamResult,33 mm mosaic mitral porcine valve,"[154, 187]",confirmed,minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior,"[89, 202]"
+PMC3917415_01,PMC3917415,patient,Patient,Paciente,,,,
+PMC3917415_01,PMC3917415,n1,ExamResult,daily prednisolone dose,"[46, 69]",confirmed,She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.,"[0, 129]"
+PMC3917415_01,PMC3917415,n2,ExamResult,50mg/day,"[103, 111]",confirmed,She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.,"[0, 129]"
+PMC2817501_01,PMC2817501,patient,Patient,Paciente,,,,
+PMC2817501_01,PMC2817501,n1,Symptom,left hemiparesis,"[34, 50]",confirmed,"His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.","[0, 120]"
+PMC2817501_01,PMC2817501,n2,ExamResult,blood pressure 120/80 mmHg,"[56, 82]",confirmed,"His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.","[0, 120]"
+PMC2817501_01,PMC2817501,n3,ExamResult,heart rate 92 beats/min,"[84, 107]",confirmed,"His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.","[0, 120]"
+PMC2817501_01,PMC2817501,n4,ExamResult,regular,"[112, 119]",confirmed,"His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.","[0, 120]"
+PMC3437073_01,PMC3437073,patient,Patient,Paciente,,,,
+PMC3437073_01,PMC3437073,n1,Finding,a gradually increasing mass,"[34, 61]",confirmed,A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.,"[0, 138]"
+PMC3437073_01,PMC3437073,n2,Anatomy,left lateral lower chest,"[69, 93]",confirmed,A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.,"[0, 138]"
+PMC3437073_01,PMC3437073,n3,Anatomy,upper abdomen,"[98, 111]",confirmed,A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.,"[0, 138]"
+PMC3437073_01,PMC3437073,n4,ExamResult,one year,"[129, 137]",confirmed,A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.,"[0, 138]"
+PMC11722600_01,PMC11722600,patient,Patient,Paciente,,,,
+PMC11722600_01,PMC11722600,n1,Symptom,no fever,"[8, 16]",confirmed,She had no fever or genitourinary symptoms.,"[0, 43]"
+PMC11722600_01,PMC11722600,n2,Symptom,genitourinary symptoms,"[20, 42]",confirmed,She had no fever or genitourinary symptoms.,"[0, 43]"
+PMC5833205_01,PMC5833205,patient,Patient,Paciente,,,,
+PMC5833205_01,PMC5833205,n1,Symptom,progressive,"[66, 77]",confirmed,A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.,"[0, 99]"
+PMC5833205_01,PMC5833205,n2,Finding,generalized swelling,"[78, 98]",confirmed,A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.,"[0, 99]"
