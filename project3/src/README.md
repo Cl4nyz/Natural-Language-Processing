@@ -40,3 +40,23 @@ python project3/pipelines/run_p3.py evaluate --model qwen2.5:7b --maccrobat proj
 O comando grava `run.json`, `report.json` e uma pasta por variante em `project3/data/processed/evaluate/`. Cada pasta contém `graphs.json`, `nodes.csv`, `edges.csv` e `explorador.html`. Use `--out` para guardar execuções em diretórios distintos. `graphs.json` inclui itens rejeitados e falhas por janela. Falhas de chamada retornam código diferente de zero depois de exportar o diagnóstico. Resultados parciais devem ser identificados como tais.
 
 O pipeline lê os CSVs locais do MultiCaRe usados no projeto anterior. `--cases` e `--metadata` permitem usar cópias equivalentes contendo os IDs do protocolo.
+
+## Notebook de demonstração
+
+O notebook [`pipelines/notebooks/demo_projeto3.ipynb`](../pipelines/notebooks/demo_projeto3.ipynb) reproduz as tabelas e a figura do relatório a partir das saídas salvas. Ele não precisa do Ollama. Fora do Colab, instale as dependências e abra o notebook a partir da raiz do repositório.
+
+```bash
+python -m pip install pandas matplotlib networkx jupyter
+jupyter notebook project3/pipelines/notebooks/demo_projeto3.ipynb
+```
+
+As métricas relaxadas e a classificação de erros usadas no notebook estão em [`analysis.py`](analysis.py).
+
+## Confronto com o Projeto 2
+
+O script abaixo importa o pipeline do Projeto 2 sem alterá-lo, roda-o nos 11 excertos de `reference.json` e pontua o resultado com o mesmo avaliador do `evaluate`. Como o Projeto 2 não guarda posições, cada rótulo é localizado no excerto pela primeira ocorrência. As saídas vão para `project3/data/processed/baseline_p2/`.
+
+```bash
+python -m pip install nltk scikit-learn pandas networkx tabulate
+python project3/pipelines/p2_baseline.py
+```

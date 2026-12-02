@@ -1,4 +1,3 @@
 __pycache__/
 data/external/*.zip
 data/processed/extract/
-data/processed/evaluate/

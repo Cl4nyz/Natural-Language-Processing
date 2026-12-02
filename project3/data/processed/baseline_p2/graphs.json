@@ -1,0 +1,708 @@
+[
+  {
+    "case_id": "PMC11259348_01",
+    "article_id": "PMC11259348",
+    "text": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+    "original_start": 0,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Symptom",
+        "label": "fever",
+        "span": [
+          22,
+          27
+        ],
+        "status": "confirmed",
+        "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+        "evidence_span": [
+          0,
+          133
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.",
+        "evidence_span": [
+          0,
+          133
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC4630775_01",
+    "article_id": "PMC4630775",
+    "text": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+    "original_start": 126,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Finding",
+        "label": "frank ischemia",
+        "span": [
+          148,
+          162
+        ],
+        "status": "confirmed",
+        "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+        "evidence_span": [
+          0,
+          176
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "HAS_FINDING",
+        "status": "confirmed",
+        "evidence": "The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.",
+        "evidence_span": [
+          0,
+          176
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC9532611_01",
+    "article_id": "PMC9532611",
+    "text": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+    "original_start": 0,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Symptom",
+        "label": "weakness",
+        "span": [
+          138,
+          146
+        ],
+        "status": "confirmed",
+        "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+        "evidence_span": [
+          0,
+          198
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).",
+        "evidence_span": [
+          0,
+          198
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC5875137_01",
+    "article_id": "PMC5875137",
+    "text": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+    "original_start": 0,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Symptom",
+        "label": "chest",
+        "span": [
+          94,
+          99
+        ],
+        "status": "confirmed",
+        "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+        "evidence_span": [
+          0,
+          244
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Exam",
+        "label": "tomography",
+        "span": [
+          109,
+          119
+        ],
+        "status": "confirmed",
+        "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+        "evidence_span": [
+          0,
+          244
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+        "evidence_span": [
+          0,
+          244
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n2",
+        "type": "UNDERWENT_EXAM",
+        "status": "confirmed",
+        "evidence": "An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.",
+        "evidence_span": [
+          0,
+          244
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC11783470_01",
+    "article_id": "PMC11783470",
+    "text": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+    "original_start": 125,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Symptom",
+        "label": "dysphagia",
+        "span": [
+          11,
+          20
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Symptom",
+        "label": "odynophagia",
+        "span": [
+          22,
+          33
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n3",
+        "type": "Symptom",
+        "label": "nausea",
+        "span": [
+          46,
+          52
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n4",
+        "type": "Symptom",
+        "label": "abdominal pain",
+        "span": [
+          64,
+          78
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n5",
+        "type": "Diagnosis",
+        "label": "bowel habits",
+        "span": [
+          88,
+          100
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n6",
+        "type": "Symptom",
+        "label": "melena",
+        "span": [
+          102,
+          108
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n7",
+        "type": "Symptom",
+        "label": "hematochezia",
+        "span": [
+          110,
+          122
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "id": "n8",
+        "type": "Symptom",
+        "label": "unintentional weight loss",
+        "span": [
+          128,
+          153
+        ],
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n2",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n3",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n4",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n5",
+        "type": "DIAGNOSED_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n6",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n7",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n8",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.",
+        "evidence_span": [
+          0,
+          154
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC7102447_01",
+    "article_id": "PMC7102447",
+    "text": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+    "original_start": 0,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Treatment",
+        "label": "emergent intubation",
+        "span": [
+          256,
+          275
+        ],
+        "status": "confirmed",
+        "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+        "evidence_span": [
+          0,
+          276
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "TREATED_WITH",
+        "status": "confirmed",
+        "evidence": "A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.",
+        "evidence_span": [
+          0,
+          276
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC3917415_01",
+    "article_id": "PMC3917415",
+    "text": "She had been treated as an out-patient with a daily prednisolone dose of 7.5mg and cyclophosphamide of 50mg/day before the onset.",
+    "original_start": 129,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      }
+    ],
+    "edges": [],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC2817501_01",
+    "article_id": "PMC2817501",
+    "text": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+    "original_start": 265,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Treatment",
+        "label": "blood pressure 120/80 mmHg",
+        "span": [
+          56,
+          82
+        ],
+        "status": "confirmed",
+        "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+        "evidence_span": [
+          0,
+          120
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Anatomy",
+        "label": "heart rate 92 beats",
+        "span": [
+          84,
+          103
+        ],
+        "status": "confirmed",
+        "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+        "evidence_span": [
+          0,
+          120
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "TREATED_WITH",
+        "status": "confirmed",
+        "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+        "evidence_span": [
+          0,
+          120
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n2",
+        "type": "RELATED_ANATOMY",
+        "status": "confirmed",
+        "evidence": "His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.",
+        "evidence_span": [
+          0,
+          120
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC3437073_01",
+    "article_id": "PMC3437073",
+    "text": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+    "original_start": 0,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Finding",
+        "label": "mass",
+        "span": [
+          57,
+          61
+        ],
+        "status": "confirmed",
+        "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+        "evidence_span": [
+          0,
+          138
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Symptom",
+        "label": "left lateral lower chest",
+        "span": [
+          69,
+          93
+        ],
+        "status": "confirmed",
+        "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+        "evidence_span": [
+          0,
+          138
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "HAS_FINDING",
+        "status": "confirmed",
+        "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+        "evidence_span": [
+          0,
+          138
+        ]
+      },
+      {
+        "source": "patient",
+        "target": "n2",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.",
+        "evidence_span": [
+          0,
+          138
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC11722600_01",
+    "article_id": "PMC11722600",
+    "text": "She had no fever or genitourinary symptoms.",
+    "original_start": 177,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Symptom",
+        "label": "no fever",
+        "span": [
+          8,
+          16
+        ],
+        "status": "confirmed",
+        "evidence": "She had no fever or genitourinary symptoms.",
+        "evidence_span": [
+          0,
+          43
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "She had no fever or genitourinary symptoms.",
+        "evidence_span": [
+          0,
+          43
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  },
+  {
+    "case_id": "PMC5833205_01",
+    "article_id": "PMC5833205",
+    "text": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+    "original_start": 0,
+    "nodes": [
+      {
+        "id": "patient",
+        "type": "Patient",
+        "label": "Patient"
+      },
+      {
+        "id": "n1",
+        "type": "Symptom",
+        "label": "swelling",
+        "span": [
+          90,
+          98
+        ],
+        "status": "confirmed",
+        "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+        "evidence_span": [
+          0,
+          99
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "patient",
+        "target": "n1",
+        "type": "PRESENTS_WITH",
+        "status": "confirmed",
+        "evidence": "A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.",
+        "evidence_span": [
+          0,
+          99
+        ]
+      }
+    ],
+    "issues": [],
+    "failures": []
+  }
+]

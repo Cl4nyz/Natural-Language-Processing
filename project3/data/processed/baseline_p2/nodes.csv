@@ -1,0 +1,32 @@
+case_id,article_id,id,type,label,span,status,evidence,evidence_span
+PMC11259348_01,PMC11259348,patient,Patient,Patient,,,,
+PMC11259348_01,PMC11259348,n1,Symptom,fever,"[22, 27]",confirmed,"A child admitted with fever, loose stools, and dark color urine was diagnosed with PCH after having positive Donath-Landsteiner test.","[0, 133]"
+PMC4630775_01,PMC4630775,patient,Patient,Patient,,,,
+PMC4630775_01,PMC4630775,n1,Finding,frank ischemia,"[148, 162]",confirmed,The patient presented with desquamation of the palm and a leathery appearance of the skin to the right dorsal hand and circumferential forearm with frank ischemia to the thumb.,"[0, 176]"
+PMC9532611_01,PMC9532611,patient,Patient,Patient,,,,
+PMC9532611_01,PMC9532611,n1,Symptom,weakness,"[138, 146]",confirmed,"In the first family, the index patient (patient 1) was a 12-year-old female-phenotype patient who presented with hypokalemic (1.8 mmol/l) weakness that was accompanied by hypertension (138/94 mmHg).","[0, 198]"
+PMC5875137_01,PMC5875137,patient,Patient,Patient,,,,
+PMC5875137_01,PMC5875137,n1,Symptom,chest,"[94, 99]",confirmed,"An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.","[0, 244]"
+PMC5875137_01,PMC5875137,n2,Exam,tomography,"[109, 119]",confirmed,"An 83-year-old woman, during the diagnostic assessments for a breast cancer, was diagnosed by chest computed tomography (CT) scan as having an asymptomatic ascending aortic aneurysm (maximum diameter 6.5 cm), susceptible of surgical correction.","[0, 244]"
+PMC11783470_01,PMC11783470,patient,Patient,Patient,,,,
+PMC11783470_01,PMC11783470,n1,Symptom,dysphagia,"[11, 20]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n2,Symptom,odynophagia,"[22, 33]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n3,Symptom,nausea,"[46, 52]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n4,Symptom,abdominal pain,"[64, 78]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n5,Diagnosis,bowel habits,"[88, 100]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n6,Symptom,melena,"[102, 108]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n7,Symptom,hematochezia,"[110, 122]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC11783470_01,PMC11783470,n8,Symptom,unintentional weight loss,"[128, 153]",confirmed,"She denied dysphagia, odynophagia, heartburn, nausea, vomiting, abdominal pain, altered bowel habits, melena, hematochezia, and unintentional weight loss.","[0, 154]"
+PMC7102447_01,PMC7102447,patient,Patient,Patient,,,,
+PMC7102447_01,PMC7102447,n1,Treatment,emergent intubation,"[256, 275]",confirmed,"A 65-year-old male with a past medical history significant for hypertension, asthma, and minimally invasive bioprosthetic mitral valve replacement with a 33 mm mosaic mitral porcine valve one year prior presented with severe respiratory distress requiring emergent intubation.","[0, 276]"
+PMC3917415_01,PMC3917415,patient,Patient,Patient,,,,
+PMC2817501_01,PMC2817501,patient,Patient,Patient,,,,
+PMC2817501_01,PMC2817501,n1,Treatment,blood pressure 120/80 mmHg,"[56, 82]",confirmed,"His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.","[0, 120]"
+PMC2817501_01,PMC2817501,n2,Anatomy,heart rate 92 beats,"[84, 103]",confirmed,"His physical examination revealed left hemiparesis with blood pressure 120/80 mmHg, heart rate 92 beats/min and regular.","[0, 120]"
+PMC3437073_01,PMC3437073,patient,Patient,Patient,,,,
+PMC3437073_01,PMC3437073,n1,Finding,mass,"[57, 61]",confirmed,A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.,"[0, 138]"
+PMC3437073_01,PMC3437073,n2,Symptom,left lateral lower chest,"[69, 93]",confirmed,A 55-year-old male presented with a gradually increasing mass on the left lateral lower chest and upper abdomen over a period of one year.,"[0, 138]"
+PMC11722600_01,PMC11722600,patient,Patient,Patient,,,,
+PMC11722600_01,PMC11722600,n1,Symptom,no fever,"[8, 16]",confirmed,She had no fever or genitourinary symptoms.,"[0, 43]"
+PMC5833205_01,PMC5833205,patient,Patient,Patient,,,,
+PMC5833205_01,PMC5833205,n1,Symptom,swelling,"[90, 98]",confirmed,A previously healthy 20-month-old boy presented for evaluation of progressive generalized swelling.,"[0, 99]"

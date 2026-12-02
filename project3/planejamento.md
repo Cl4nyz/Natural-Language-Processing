@@ -39,9 +39,9 @@ O P1 extraiu entidades e relações com regras e vocabulário médico. O P2 intr
 
 ## Checklist da entrega
 
-- [ ] Preencher `project3/README.md` com títulos em português e inglês, slides, demonstração, metodologia, confronto com os projetos anteriores, fonte adicional, modelo lógico, análises possíveis, ferramentas, resultados, aplicação com capturas, uso do modelo de linguagem e referências. Incluir trabalhos estudados quando houver pesquisa bibliográfica.
-- [ ] Salvar notebook ou workflow em `pipelines/`, código da aplicação e instruções de instalação e execução em `src/`, e organizar entradas, intermediários e resultados em `data/`.
-- [ ] Colocar imagens em `assets/images/` e slides em PDF em `assets/slides/`. Conferir os links para o PDF, a demonstração e a aplicação.
+- [x] Preencher `project3/README.md` com títulos em português e inglês, slides, demonstração, metodologia, confronto com os projetos anteriores, fonte adicional, modelo lógico, análises possíveis, ferramentas, resultados, aplicação com capturas, uso do modelo de linguagem e referências. Incluir trabalhos estudados quando houver pesquisa bibliográfica.
+- [x] Salvar notebook ou workflow em `pipelines/`, código da aplicação e instruções de instalação e execução em `src/`, e organizar entradas, intermediários e resultados em `data/`.
+- [x] Colocar imagens em `assets/images/` e slides em PDF em `assets/slides/`. Conferir os links para o PDF, a demonstração e a aplicação.
 - [ ] Confirmar a participação dos integrantes no GitHub e incluir o endereço do repositório nos slides.
 
 O template alterna referências a “primeira entrega” e a `project2`. Este planejamento segue a indicação inicial de que o texto da Entrega 3 fica em `project3/README.md`. Os arquivos `breaking-sentences.md`, `guia-ideias.md` do P3 e o notebook de preparação da base completa, citados no enunciado, não aparecem neste checkout. O trabalho pode começar pela amostra local enquanto a equipe localiza esses materiais.
